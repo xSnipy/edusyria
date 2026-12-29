@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Block all other collections by default so attackers cannot create arbitrary data
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /reviews/{reviewId} {
+      // Public read access for campus ratings & comments
+      allow read: if true;
+
+      // Strictly validated create-only rule:
+      // - Required fields: institutionId, rating (int 1..5), createdAt (timestamp)
+      // - Optional fields only: authorName (<=40 chars), comment (<=400 chars), no links
+      // - Rejects extra/unknown fields, oversized payloads, invalid ratings, and arbitrary IDs
+      // (To pause/freeze all public writes completely, change this to: allow create: if false;)
+      allow create: if
+        reviewId.size() <= 40 &&
+        request.resource.data.keys().hasAll(['institutionId', 'rating', 'createdAt']) &&
+        request.resource.data.keys().hasOnly(['institutionId', 'rating', 'createdAt', 'authorName', 'comment']) &&
+        request.resource.data.institutionId is string &&
+        request.resource.data.institutionId.matches('^[a-z0-9-]{3,80}$') &&
+        request.resource.data.rating is int &&
+        request.resource.data.rating >= 1 &&
+        request.resource.data.rating <= 5 &&
+        request.resource.data.createdAt is timestamp &&
+        (!('authorName' in request.resource.data) || (
+          request.resource.data.authorName is string &&
+          request.resource.data.authorName.size() <= 40 &&
+          !request.resource.data.authorName.matches('(?is).*(https?://|www\\.|t\\.me/|wa\\.me/).*')
+        )) &&
+        (!('comment' in request.resource.data) || (
+          request.resource.data.comment is string &&
+          request.resource.data.comment.size() <= 400 &&
+          !request.resource.data.comment.matches('(?is).*(https?://|www\\.|t\\.me/|wa\\.me/).*')
+        ));
+
+      // Never allow anyone on the internet to edit or delete existing reviews
+      allow update, delete: if false;
+    }
+  }
+}
