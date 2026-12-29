@@ -1,7 +1,12 @@
-import type { ReviewStats } from '../types/review';
+import type {
+  ReviewStats,
+  StudentReview,
+  SubmitReviewInput,
+} from '../types/review';
 import {
-  canSubmitRating,
+  isCleanReviewText,
   recordRatingSubmission,
+  validateRatingSubmission,
   type RatingRejectionReason,
 } from './reviewModeration';
 
@@ -13,9 +18,9 @@ const FIREBASE_API_KEY =
 
 const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 
-// Persistent cache saves Firestore reads across page reloads & campus clicks
-const RATINGS_CACHE_KEY = 'edusyria:ratings_cache_v1';
-const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
+// Persistent 15-minute cache saves Firestore reads across page reloads & campus clicks
+const REVIEWS_CACHE_KEY = 'edusyria:reviews_cache_v2';
+const CACHE_TTL_MS = 15 * 60 * 1000;
 
 interface FirestoreValue {
   stringValue?: string;
@@ -28,20 +33,17 @@ interface FirestoreDocument {
   name: string;
   fields?: {
     institutionId?: FirestoreValue;
+    authorName?: FirestoreValue;
     rating?: FirestoreValue;
+    comment?: FirestoreValue;
     createdAt?: FirestoreValue;
     hidden?: FirestoreValue;
   };
 }
 
-interface RawStatEntry {
-  sum: number;
-  count: number;
-}
-
-interface CachedRatingsPayload {
+interface CachedReviewsPayload {
   fetchedAt: number;
-  stats: Record<string, RawStatEntry>;
+  reviews: StudentReview[];
 }
 
 export class RatingValidationError extends Error {
@@ -52,25 +54,25 @@ export class RatingValidationError extends Error {
   }
 }
 
-let memoryCache: CachedRatingsPayload | null = null;
-let inflightFetch: Promise<Record<string, RawStatEntry>> | null = null;
+let memoryCache: CachedReviewsPayload | null = null;
+let inflightFetch: Promise<StudentReview[]> | null = null;
 
 export function isDatabaseConfigured(): boolean {
   return FIREBASE_PROJECT_ID.length > 0 && FIREBASE_API_KEY.length > 0;
 }
 
-function readPersistentCache(): CachedRatingsPayload | null {
+function readPersistentCache(): CachedReviewsPayload | null {
   if (memoryCache && Date.now() - memoryCache.fetchedAt < CACHE_TTL_MS) {
     return memoryCache;
   }
   try {
-    const raw = localStorage.getItem(RATINGS_CACHE_KEY);
+    const raw = localStorage.getItem(REVIEWS_CACHE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as CachedRatingsPayload;
+    const parsed = JSON.parse(raw) as CachedReviewsPayload;
     if (
       parsed &&
       typeof parsed.fetchedAt === 'number' &&
-      parsed.stats &&
+      Array.isArray(parsed.reviews) &&
       Date.now() - parsed.fetchedAt < CACHE_TTL_MS
     ) {
       memoryCache = parsed;
@@ -82,37 +84,52 @@ function readPersistentCache(): CachedRatingsPayload | null {
   return null;
 }
 
-function writePersistentCache(stats: Record<string, RawStatEntry>): void {
-  const payload: CachedRatingsPayload = {
+function writePersistentCache(reviews: StudentReview[]): void {
+  const payload: CachedReviewsPayload = {
     fetchedAt: Date.now(),
-    stats,
+    reviews,
   };
   memoryCache = payload;
   try {
-    localStorage.setItem(RATINGS_CACHE_KEY, JSON.stringify(payload));
+    localStorage.setItem(REVIEWS_CACHE_KEY, JSON.stringify(payload));
   } catch {
     // ignore storage errors
   }
 }
 
-function toStatsMap(rawStats: Record<string, RawStatEntry>): Map<string, ReviewStats> {
-  const map = new Map<string, ReviewStats>();
-  for (const [id, { sum, count }] of Object.entries(rawStats)) {
-    if (count <= 0) continue;
-    map.set(id, {
-      rating: Math.round((sum / count) * 10) / 10,
-      reviewCount: count,
-    });
+function parseFirestoreDoc(doc: FirestoreDocument): StudentReview | null {
+  const f = doc.fields;
+  if (f?.hidden?.booleanValue === true) return null;
+
+  const institutionId = f?.institutionId?.stringValue;
+  const rating = Number(f?.rating?.integerValue ?? 0);
+  if (!institutionId || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return null;
   }
-  return map;
+
+  const authorName = f?.authorName?.stringValue?.trim() || undefined;
+  const comment = f?.comment?.stringValue?.trim() || undefined;
+  if (!isCleanReviewText(authorName, comment)) {
+    return null;
+  }
+
+  const id = doc.name.split('/').pop() ?? `${Date.now()}`;
+  return {
+    id,
+    institutionId,
+    authorName,
+    rating,
+    comment,
+    createdAt: f?.createdAt?.timestampValue ?? new Date().toISOString(),
+  };
 }
 
-async function fetchRawStats(forceRefresh = false): Promise<Record<string, RawStatEntry>> {
-  if (!isDatabaseConfigured()) return {};
+async function fetchAllReviewsCached(forceRefresh = false): Promise<StudentReview[]> {
+  if (!isDatabaseConfigured()) return [];
 
   if (!forceRefresh) {
     const cached = readPersistentCache();
-    if (cached) return cached.stats;
+    if (cached) return cached.reviews;
   }
 
   if (inflightFetch && !forceRefresh) {
@@ -120,7 +137,7 @@ async function fetchRawStats(forceRefresh = false): Promise<Record<string, RawSt
   }
 
   inflightFetch = (async () => {
-    const stats: Record<string, RawStatEntry> = {};
+    const collected: StudentReview[] = [];
     let pageToken = '';
 
     for (let page = 0; page < 10; page++) {
@@ -138,24 +155,19 @@ async function fetchRawStats(forceRefresh = false): Promise<Record<string, RawSt
       };
 
       for (const doc of data.documents ?? []) {
-        const f = doc.fields;
-        if (f?.hidden?.booleanValue === true) continue;
-        const instId = f?.institutionId?.stringValue;
-        const rating = Number(f?.rating?.integerValue ?? 0);
-        if (!instId || !Number.isInteger(rating) || rating < 1 || rating > 5) continue;
-
-        const prev = stats[instId] ?? { sum: 0, count: 0 };
-        prev.sum += rating;
-        prev.count += 1;
-        stats[instId] = prev;
+        const parsed = parseFirestoreDoc(doc);
+        if (parsed) collected.push(parsed);
       }
 
       if (!data.nextPageToken) break;
       pageToken = data.nextPageToken;
     }
 
-    writePersistentCache(stats);
-    return stats;
+    collected.sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+    writePersistentCache(collected);
+    return collected;
   })();
 
   try {
@@ -165,53 +177,83 @@ async function fetchRawStats(forceRefresh = false): Promise<Record<string, RawSt
   }
 }
 
-/**
- * Computes star-rating stats from the 15-minute persistent cache.
- */
+function computeStatsMap(reviews: StudentReview[]): Map<string, ReviewStats> {
+  const accum = new Map<string, { sum: number; count: number }>();
+  for (const r of reviews) {
+    const entry = accum.get(r.institutionId) ?? { sum: 0, count: 0 };
+    entry.sum += r.rating;
+    entry.count += 1;
+    accum.set(r.institutionId, entry);
+  }
+
+  const statsMap = new Map<string, ReviewStats>();
+  for (const [id, { sum, count }] of accum.entries()) {
+    statsMap.set(id, {
+      rating: Math.round((sum / count) * 10) / 10,
+      reviewCount: count,
+    });
+  }
+  return statsMap;
+}
+
 export async function fetchAllReviewStats(
   forceRefresh = false
 ): Promise<Map<string, ReviewStats>> {
   if (!isDatabaseConfigured()) return new Map();
   try {
-    const raw = await fetchRawStats(forceRefresh);
-    return toStatsMap(raw);
+    const all = await fetchAllReviewsCached(forceRefresh);
+    return computeStatsMap(all);
   } catch {
     return new Map();
   }
 }
 
-/**
- * Submits a 1–5 star rating to Firestore and optimistically updates the persistent cache
- * (0 extra Firestore re-reads).
- */
-export async function submitCampusRating(
+export async function fetchInstitutionReviews(
   institutionId: string,
-  rating: number
-): Promise<void> {
+  forceRefresh = false
+): Promise<StudentReview[]> {
+  if (!isDatabaseConfigured()) return [];
+  const all = await fetchAllReviewsCached(forceRefresh);
+  return all.filter((r) => r.institutionId === institutionId);
+}
+
+export async function submitCampusReview(
+  input: SubmitReviewInput
+): Promise<StudentReview> {
   if (!isDatabaseConfigured()) {
     throw new Error('Database not configured');
   }
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+  if (!Number.isInteger(input.rating) || input.rating < 1 || input.rating > 5) {
     throw new Error('Invalid rating');
   }
 
-  const check = canSubmitRating(institutionId);
+  const cleanName = input.authorName?.trim() ?? '';
+  const cleanComment = input.comment?.trim() ?? '';
+
+  const check = validateRatingSubmission(
+    input.institutionId,
+    cleanName,
+    cleanComment
+  );
   if (!check.ok) {
     throw new RatingValidationError(check.reason);
   }
+
+  const createdAt = new Date().toISOString();
+  const fields: Record<string, FirestoreValue> = {
+    institutionId: { stringValue: input.institutionId },
+    rating: { integerValue: String(input.rating) },
+    createdAt: { timestampValue: createdAt },
+  };
+  if (cleanName) fields.authorName = { stringValue: cleanName };
+  if (cleanComment) fields.comment = { stringValue: cleanComment };
 
   const res = await fetch(
     `${FIRESTORE_BASE}/reviews?key=${encodeURIComponent(FIREBASE_API_KEY)}`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        fields: {
-          institutionId: { stringValue: institutionId },
-          rating: { integerValue: String(rating) },
-          createdAt: { timestampValue: new Date().toISOString() },
-        },
-      }),
+      body: JSON.stringify({ fields }),
     }
   );
 
@@ -219,11 +261,21 @@ export async function submitCampusRating(
     throw new Error('Failed to save rating');
   }
 
-  recordRatingSubmission(institutionId, rating);
+  const doc = (await res.json()) as FirestoreDocument;
+  const created: StudentReview = parseFirestoreDoc(doc) ?? {
+    id: `${Date.now()}`,
+    institutionId: input.institutionId,
+    authorName: cleanName || undefined,
+    rating: input.rating,
+    comment: cleanComment || undefined,
+    createdAt,
+  };
 
-  // Optimistically update persistent cache so average & count update instantly with 0 reads
-  const current = { ...(readPersistentCache()?.stats ?? {}) };
-  const prev = current[institutionId] ?? { sum: 0, count: 0 };
-  current[institutionId] = { sum: prev.sum + rating, count: prev.count + 1 };
-  writePersistentCache(current);
+  recordRatingSubmission(input.institutionId, input.rating);
+
+  // Optimistic persistent cache update (0 extra Firestore reads)
+  const current = readPersistentCache()?.reviews ?? [];
+  writePersistentCache([created, ...current]);
+
+  return created;
 }

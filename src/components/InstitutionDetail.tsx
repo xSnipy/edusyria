@@ -19,11 +19,12 @@ import {
   Phone,
   RefreshCw,
   Search,
+  Send,
   Sparkles,
   Star,
   Wallet,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   FEE_TIER_LABELS,
   FUNDING_LABELS,
@@ -39,11 +40,12 @@ import {
 import { getUserCampusRating } from '../services/reviewModeration';
 import {
   RatingValidationError,
-  fetchAllReviewStats,
+  fetchInstitutionReviews,
   isDatabaseConfigured,
-  submitCampusRating,
+  submitCampusReview,
 } from '../services/reviewService';
 import type { Institution, Language } from '../types/institution';
+import type { StudentReview } from '../types/review';
 
 interface InstitutionDetailProps {
   language: Language;
@@ -73,16 +75,31 @@ export function InstitutionDetail({
   const t = UI_TEXT[language];
   const [majorSearch, setMajorSearch] = useState('');
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
+  const [selectedStar, setSelectedStar] = useState<number>(5);
   const [hoveredStar, setHoveredStar] = useState<number>(0);
+  const [authorName, setAuthorName] = useState('');
+  const [commentInput, setCommentInput] = useState('');
   const [userRating, setUserRating] = useState<number | null>(() =>
     getUserCampusRating(institution.id)
   );
+  const [reviews, setReviews] = useState<StudentReview[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [ratingStatus, setRatingStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [ratingErrorMsg, setRatingErrorMsg] = useState('');
 
   const dbConnected = isDatabaseConfigured();
+
+  useEffect(() => {
+    if (!dbConnected) return;
+    let cancelled = false;
+    fetchInstitutionReviews(institution.id, false).then((list) => {
+      if (!cancelled) setReviews(list);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [institution.id, dbConnected]);
   const BackIcon = language === 'ar' ? ArrowRight : ArrowLeft;
   const isPrivate = institution.fundingType === 'private';
   const siblingCampuses = useMemo(
@@ -112,24 +129,37 @@ export function InstitutionDetail({
     }
   };
 
-  const handleRate = async (stars: number) => {
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
     if (!dbConnected || submitting || userRating !== null) return;
     setSubmitting(true);
     setRatingStatus('idle');
     setRatingErrorMsg('');
     try {
-      await submitCampusRating(institution.id, stars);
-      setUserRating(stars);
+      const created = await submitCampusReview({
+        institutionId: institution.id,
+        rating: selectedStar,
+        authorName,
+        comment: commentInput,
+      });
+      setUserRating(selectedStar);
+      setReviews((prev) => [created, ...prev]);
+      setAuthorName('');
+      setCommentInput('');
       setRatingStatus('success');
       await onRatingUpdated(false);
     } catch (err) {
       setRatingStatus('error');
       if (err instanceof RatingValidationError) {
-        setRatingErrorMsg(
-          err.reason === 'already-rated'
-            ? t.alreadyRatedCampus
-            : t.ratingCooldown
-        );
+        const msgMap: Record<string, string> = {
+          'already-rated': t.alreadyRatedCampus,
+          'cooldown-global': t.ratingCooldown,
+          'too-long': t.ratingTooLong,
+          'links-blocked': t.ratingLinksBlocked,
+          'spam-pattern': t.ratingSpam,
+          profanity: t.ratingProfanity,
+        };
+        setRatingErrorMsg(msgMap[err.reason] ?? t.ratingError);
       } else {
         setRatingErrorMsg(t.ratingError);
       }
@@ -142,8 +172,9 @@ export function InstitutionDetail({
     if (!dbConnected || refreshing) return;
     setRefreshing(true);
     try {
-      await fetchAllReviewStats(true);
-      await onRatingUpdated(true);
+      const list = await fetchInstitutionReviews(institution.id, true);
+      setReviews(list);
+      await onRatingUpdated(false);
     } finally {
       setRefreshing(false);
     }
@@ -155,7 +186,11 @@ export function InstitutionDetail({
     )
     .join(' • ');
 
-  const displayStars = hoveredStar || userRating || 0;
+  const displayStars = userRating ?? (hoveredStar || selectedStar);
+  const commentedReviews = useMemo(
+    () => reviews.filter((r) => Boolean(r.comment)),
+    [reviews]
+  );
 
   return (
     <div className="flex h-full flex-col bg-white dark:bg-slate-900">
@@ -600,7 +635,7 @@ export function InstitutionDetail({
           </div>
         </section>
 
-        {/* Stars-Only Live Student Rating (1–5 ★) */}
+        {/* Student Rating (1–5 ★) + Optional Short Comment */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -634,53 +669,114 @@ export function InstitutionDetail({
               {t.dbNotConnectedNotice}
             </div>
           ) : (
-            <div className="flex flex-col items-start gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-800/50">
-              <div className="flex w-full flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
-                  {userRating !== null
-                    ? `${t.yourRatingSaved}: ${userRating} ★`
-                    : t.rateThisCampus}
-                </span>
+            <div className="space-y-3">
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-2.5 rounded-xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-800/50"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
+                    {userRating !== null
+                      ? `${t.yourRatingSaved}: ${userRating} ★`
+                      : t.rateThisCampus}
+                  </span>
 
-                <div
-                  className="flex items-center gap-1"
-                  onMouseLeave={() => setHoveredStar(0)}
-                  role="group"
-                  aria-label={t.rateThisCampus}
-                >
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                      key={star}
-                      type="button"
-                      disabled={submitting || userRating !== null}
-                      onMouseEnter={() => {
-                        if (userRating === null) setHoveredStar(star);
-                      }}
-                      onClick={() => handleRate(star)}
-                      className="rounded-md p-1 transition hover:scale-110 disabled:cursor-default disabled:hover:scale-100"
-                      aria-label={`${star} stars`}
-                    >
-                      <Star
-                        className={`h-5 w-5 transition ${
-                          star <= displayStars
-                            ? 'fill-amber-400 text-amber-400'
-                            : 'text-slate-300 dark:text-slate-600'
-                        }`}
+                  <div
+                    className="flex items-center gap-1"
+                    onMouseLeave={() => setHoveredStar(0)}
+                    role="group"
+                    aria-label={t.rateThisCampus}
+                  >
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        disabled={submitting || userRating !== null}
+                        onMouseEnter={() => {
+                          if (userRating === null) setHoveredStar(star);
+                        }}
+                        onClick={() => setSelectedStar(star)}
+                        className="rounded-md p-0.5 transition hover:scale-110 disabled:cursor-default disabled:hover:scale-100"
+                        aria-label={`${star} stars`}
+                      >
+                        <Star
+                          className={`h-5 w-5 transition ${
+                            star <= displayStars
+                              ? 'fill-amber-400 text-amber-400'
+                              : 'text-slate-300 dark:text-slate-600'
+                          }`}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {userRating === null && (
+                  <>
+                    <textarea
+                      rows={2}
+                      maxLength={400}
+                      value={commentInput}
+                      onChange={(e) => setCommentInput(e.target.value)}
+                      placeholder={t.commentPlaceholder}
+                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    />
+
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        maxLength={40}
+                        value={authorName}
+                        onChange={(e) => setAuthorName(e.target.value)}
+                        placeholder={t.yourNameOptional}
+                        className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                       />
-                    </button>
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50"
+                      >
+                        <Send className="h-3 w-3" />
+                        <span>{submitting ? t.submittingReview : t.submitReview}</span>
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {ratingStatus === 'success' && (
+                  <span className="block text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                    {t.ratingPosted}
+                  </span>
+                )}
+                {ratingStatus === 'error' && (
+                  <span className="block text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                    {ratingErrorMsg || t.ratingError}
+                  </span>
+                )}
+              </form>
+
+              {commentedReviews.length > 0 && (
+                <div className="space-y-2">
+                  {commentedReviews.map((rev) => (
+                    <div
+                      key={rev.id}
+                      className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 space-y-1 dark:border-slate-800 dark:bg-slate-800/40"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                          {rev.authorName || t.anonymousStudent}
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                          {rev.rating}
+                        </span>
+                      </div>
+                      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        {rev.comment}
+                      </p>
+                    </div>
                   ))}
                 </div>
-              </div>
-
-              {ratingStatus === 'success' && (
-                <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-                  {t.ratingPosted}
-                </span>
-              )}
-              {ratingStatus === 'error' && (
-                <span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
-                  {ratingErrorMsg || t.ratingError}
-                </span>
               )}
             </div>
           )}
