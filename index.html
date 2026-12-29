@@ -3,20 +3,225 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d9488" />
     <title>EduSyria — منصتك للجامعات السورية</title>
     <meta
       name="description"
-      content="EduSyria: Explore Syrian universities and higher institutes with interactive campus maps, majors, tuition fees, admission notes, and verified contact info."
+      content="Explore Syrian universities and higher institutes with interactive campus maps, majors, tuition fees, admission notes, and verified contact info."
     />
+
+    <!-- Open Graph / WhatsApp / Social Link Preview (square icon+text card on the left) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EduSyria" />
+    <meta property="og:url" content="https://xsnipy.github.io/edusyria/" />
+    <meta property="og:title" content="EduSyria — منصتك للجامعات السورية" />
+    <meta
+      property="og:description"
+      content="Explore Syrian universities and higher institutes with interactive campus maps, majors, tuition fees, admission notes, and verified contact info."
+    />
+    <meta
+      property="og:image"
+      content="https://xsnipy.github.io/edusyria/og-preview.png"
+    />
+    <meta
+      property="og:image:secure_url"
+      content="https://xsnipy.github.io/edusyria/og-preview.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="EduSyria — منصتك للجامعات السورية" />
+
+    <!-- Twitter / X / Messenger compact card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="EduSyria — منصتك للجامعات السورية" />
+    <meta
+      name="twitter:description"
+      content="Explore Syrian universities and higher institutes with interactive campus maps, majors, tuition fees, admission notes, and verified contact info."
+    />
+    <meta
+      name="twitter:image"
+      content="https://xsnipy.github.io/edusyria/og-preview.png"
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <script>
+      try {
+        if (localStorage.getItem('edusyria:theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+
+    <style>
+      #edu-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #f8fafc;
+        color: #09090b;
+        font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+        transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+      .dark #edu-splash {
+        background: #020617;
+        color: #f8fafc;
+      }
+      #edu-splash.edu-splash--out {
+        opacity: 0;
+        transform: scale(1.06);
+        pointer-events: none;
+      }
+      .edu-splash-emblem {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 84px;
+        height: 84px;
+        border-radius: 24px;
+        background: linear-gradient(145deg, #14b8a6 0%, #0d9488 65%, #0f766e 100%);
+        color: #ffffff;
+        box-shadow: 0 18px 38px -10px rgba(13, 148, 136, 0.42);
+        animation: eduSplashZoom 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+        will-change: transform, opacity;
+      }
+      .edu-splash-halo {
+        position: absolute;
+        inset: -10px;
+        border-radius: 30px;
+        border: 2px solid rgba(20, 184, 166, 0.35);
+        animation: eduSplashHalo 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        will-change: transform, opacity;
+      }
+      .edu-splash-title {
+        margin-top: 18px;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+        animation: eduSplashText 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+        will-change: transform, opacity;
+      }
+      .edu-splash-sub {
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #0d9488;
+        direction: rtl;
+        animation: eduSplashText 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+        will-change: transform, opacity;
+      }
+      .dark .edu-splash-sub {
+        color: #2dd4bf;
+      }
+      .edu-splash-track {
+        margin-top: 22px;
+        width: 112px;
+        height: 3px;
+        overflow: hidden;
+        border-radius: 9999px;
+        background: rgba(13, 148, 136, 0.16);
+        animation: eduSplashText 0.35s ease 0.2s both;
+      }
+      .edu-splash-bar {
+        width: 100%;
+        height: 100%;
+        border-radius: 9999px;
+        background: #0d9488;
+        transform-origin: left center;
+        animation: eduSplashBar 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+        will-change: transform;
+      }
+      @keyframes eduSplashZoom {
+        0% {
+          opacity: 0;
+          transform: scale(0.55);
+        }
+        70% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes eduSplashHalo {
+        0% {
+          opacity: 0;
+          transform: scale(0.75);
+        }
+        50% {
+          opacity: 0.7;
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.22);
+        }
+      }
+      @keyframes eduSplashText {
+        0% {
+          opacity: 0;
+          transform: translateY(8px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @keyframes eduSplashBar {
+        0% {
+          transform: scaleX(0.08);
+        }
+        100% {
+          transform: scaleX(1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edu-splash-emblem,
+        .edu-splash-halo,
+        .edu-splash-title,
+        .edu-splash-sub,
+        .edu-splash-track,
+        .edu-splash-bar {
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900">
+    <!-- Lightweight GPU-only startup splash screen (removed cleanly once React mounts) -->
+    <div id="edu-splash" role="status" aria-label="Loading EduSyria">
+      <div class="edu-splash-emblem">
+        <div class="edu-splash-halo" aria-hidden="true"></div>
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+          <path d="M22 10v6" />
+          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+        </svg>
+      </div>
+      <div class="edu-splash-title">EduSyria</div>
+      <div class="edu-splash-sub">منصتك للجامعات السورية</div>
+      <div class="edu-splash-track" aria-hidden="true">
+        <div class="edu-splash-bar"></div>
+      </div>
+    </div>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
