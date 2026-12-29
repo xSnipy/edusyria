@@ -1,0 +1,142 @@
+import {
+  Bookmark,
+  GitCompareArrows,
+  GraduationCap,
+  Languages,
+  Moon,
+  Sun,
+} from 'lucide-react';
+import { UI_TEXT } from '../i18n/translations';
+import type { Language } from '../types/institution';
+
+export type ThemeMode = 'light' | 'dark';
+
+interface HeaderProps {
+  language: Language;
+  onToggleLanguage: () => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+  onGoHome: () => void;
+  savedCount: number;
+  favoritesOnly: boolean;
+  onToggleFavoritesOnly: () => void;
+  compareCount: number;
+  onOpenCompare: () => void;
+  totalCount: number;
+}
+
+export function Header({
+  language,
+  onToggleLanguage,
+  theme,
+  onToggleTheme,
+  onGoHome,
+  savedCount,
+  favoritesOnly,
+  onToggleFavoritesOnly,
+  compareCount,
+  onOpenCompare,
+  totalCount,
+}: HeaderProps) {
+  const t = UI_TEXT[language];
+
+  return (
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur-sm transition-colors dark:border-slate-800 dark:bg-slate-900/95 sm:px-6">
+      {/* Brand (click to go home) */}
+      <button
+        type="button"
+        onClick={onGoHome}
+        className="group flex items-center gap-3 min-w-0 rounded-xl py-1 pe-2 text-start transition hover:opacity-85 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+        title={language === 'ar' ? 'العودة للرئيسية' : 'Back to home'}
+      >
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs transition-transform group-hover:scale-[1.03]">
+          <GraduationCap className="h-5 w-5" />
+        </div>
+        <div className="flex items-baseline gap-2.5 truncate">
+          <span className="text-lg font-bold tracking-tight text-black dark:text-white">
+            {t.brandName}
+          </span>
+          <span className="hidden text-xs font-medium text-slate-500 dark:text-slate-400 sm:inline">
+            • {language === 'en' ? 'منصتك للجامعات السورية' : t.brandTagline}
+          </span>
+        </div>
+      </button>
+
+      {/* Subtle status & quick actions */}
+      <div className="flex items-center gap-2">
+        <span className="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300 md:inline-flex">
+          {totalCount} {t.totalLoaded}
+        </span>
+
+        {/* Light / Dark Mode Toggle right next to Saved / Archive */}
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300 dark:hover:bg-slate-700"
+          title={theme === 'dark' ? t.switchToLight : t.switchToDark}
+          aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}
+        >
+          {theme === 'dark' ? (
+            <Sun className="h-4 w-4" />
+          ) : (
+            <Moon className="h-4 w-4" />
+          )}
+        </button>
+
+        {/* Saved / Archive filter shortcut */}
+        <button
+          type="button"
+          onClick={onToggleFavoritesOnly}
+          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+            favoritesOnly
+              ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+          }`}
+          title={t.savedOnly}
+        >
+          <Bookmark
+            className={`h-3.5 w-3.5 ${
+              favoritesOnly ? 'fill-rose-500 text-rose-500' : ''
+            }`}
+          />
+          <span className="hidden sm:inline">{t.savedOnly}</span>
+          {savedCount > 0 && (
+            <span className="rounded-full bg-slate-100 px-1.5 py-0.2 text-[11px] font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+              {savedCount}
+            </span>
+          )}
+        </button>
+
+        {/* Compare modal trigger */}
+        <button
+          type="button"
+          onClick={onOpenCompare}
+          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+            compareCount > 0
+              ? 'border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100/70 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60'
+              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+          }`}
+        >
+          <GitCompareArrows className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">{t.compare}</span>
+          {compareCount > 0 && (
+            <span className="rounded-full bg-teal-600 px-1.5 py-0.2 text-[11px] font-semibold text-white">
+              {compareCount}
+            </span>
+          )}
+        </button>
+
+        {/* Language Toggle */}
+        <button
+          type="button"
+          onClick={onToggleLanguage}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          aria-label="Toggle language"
+        >
+          <Languages className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+          <span>{language === 'en' ? 'العربية' : 'English'}</span>
+        </button>
+      </div>
+    </header>
+  );
+}
