@@ -3,7 +3,6 @@ import {
   GitCompareArrows,
   GraduationCap,
   Languages,
-  LogIn,
   LogOut,
   Moon,
   ShieldCheck,
@@ -29,7 +28,6 @@ interface HeaderProps {
   totalCount: number;
   authUser: AuthUser | null;
   isAdmin: boolean;
-  onSignIn: () => void;
   onSignOut: () => void;
   onOpenAdmin: () => void;
 }
@@ -48,7 +46,6 @@ export function Header({
   totalCount,
   authUser,
   isAdmin,
-  onSignIn,
   onSignOut,
   onOpenAdmin,
 }: HeaderProps) {
@@ -153,8 +150,8 @@ export function Header({
           </button>
         )}
 
-        {/* Gmail Account Button */}
-        {authUser ? (
+        {/* Signed-in Account Pill (only shown after signing in via rating/suggest) */}
+        {authUser && (
           <button
             type="button"
             onClick={onSignOut}
@@ -168,17 +165,6 @@ export function Header({
               {authUser.displayName}
             </span>
             <LogOut className="h-3.5 w-3.5 text-slate-400" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={onSignIn}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:px-2.5"
-            title={t.signInWithGmail}
-            aria-label={t.signInWithGmail}
-          >
-            <LogIn className="h-4 w-4 text-teal-600 dark:text-teal-400 sm:h-3.5 sm:w-3.5" />
-            <span className="hidden md:inline">Gmail</span>
           </button>
         )}
 

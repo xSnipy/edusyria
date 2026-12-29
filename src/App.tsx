@@ -313,7 +313,6 @@ export function App() {
         totalCount={catalog.items.length}
         authUser={authUser}
         isAdmin={isAdmin}
-        onSignIn={() => void handleSignIn().catch(() => {})}
         onSignOut={handleSignOut}
         onOpenAdmin={() =>
           setEditorModal({ mode: 'admin', institutionId: selectedId })

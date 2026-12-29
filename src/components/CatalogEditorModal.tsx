@@ -2,7 +2,6 @@ import {
   Check,
   CloudUpload,
   Inbox,
-  LogIn,
   Pencil,
   Plus,
   Trash2,
@@ -268,20 +267,6 @@ export function CatalogEditorModal({
             <div className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:bg-slate-800/70 dark:text-slate-100">
               {targetInst.name[language]}
             </div>
-
-            {!authUser && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/70 p-3 text-xs text-teal-900 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-200">
-                <span>{t.gmailRequiredHint}</span>
-                <button
-                  type="button"
-                  onClick={() => void onSignIn()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 font-semibold text-white hover:bg-teal-700"
-                >
-                  <LogIn className="h-3.5 w-3.5" />
-                  {t.signInWithGmail}
-                </button>
-              </div>
-            )}
 
             <div>
               <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">

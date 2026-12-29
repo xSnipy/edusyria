@@ -13,7 +13,6 @@ import {
   Heart,
   Info,
   LocateFixed,
-  LogIn,
   Mail,
   MapPin,
   Navigation,
@@ -822,21 +821,6 @@ export function InstitutionDetail({
                   </div>
                 </div>
 
-                {!authUser && userRating === null && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-teal-200/80 bg-white px-3 py-2 text-xs text-slate-600 dark:border-teal-900/70 dark:bg-slate-900 dark:text-slate-300">
-                    <span>{t.gmailRequiredHint}</span>
-                    <button
-                      type="button"
-                      disabled={signingIn}
-                      onClick={() => void triggerGmailPopup()}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50"
-                    >
-                      <LogIn className="h-3.5 w-3.5" />
-                      <span>{signingIn ? t.signingIn : t.signInWithGmail}</span>
-                    </button>
-                  </div>
-                )}
-
                 {authUser && (
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 lg:text-[11px]">
                     <span>
@@ -868,12 +852,18 @@ export function InstitutionDetail({
                   </div>
                 )}
 
-                {authUser && userRating === null && (
+                {userRating === null && (
                   <>
                     <textarea
                       rows={2}
                       maxLength={400}
                       value={commentInput}
+                      onFocus={(e) => {
+                        if (!authUser) {
+                          e.currentTarget.blur();
+                          void triggerGmailPopup();
+                        }
+                      }}
                       onChange={(e) => setCommentInput(e.target.value)}
                       placeholder={t.commentPlaceholder}
                       className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
@@ -884,17 +874,29 @@ export function InstitutionDetail({
                         type="text"
                         maxLength={40}
                         value={authorName}
+                        onFocus={(e) => {
+                          if (!authUser) {
+                            e.currentTarget.blur();
+                            void triggerGmailPopup();
+                          }
+                        }}
                         onChange={(e) => setAuthorName(e.target.value)}
-                        placeholder={authUser.displayName}
+                        placeholder={authUser?.displayName || t.yourNameOptional}
                         className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
                       />
                       <button
                         type="submit"
-                        disabled={submitting}
+                        disabled={submitting || signingIn}
                         className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50 lg:px-3 lg:py-1.5 lg:text-xs"
                       >
                         <Send className="h-3.5 w-3.5 lg:h-3 lg:w-3" />
-                        <span>{submitting ? t.submittingReview : t.submitReview}</span>
+                        <span>
+                          {signingIn
+                            ? t.signingIn
+                            : submitting
+                              ? t.submittingReview
+                              : t.submitReview}
+                        </span>
                       </button>
                     </div>
                   </>
