@@ -46,12 +46,12 @@ service cloud.firestore {
         && (!('authorName' in request.resource.data) || (
           request.resource.data.authorName is string &&
           request.resource.data.authorName.size() <= 40 &&
-          !request.resource.data.authorName.matches('(?is).*(https?://|www\\.|t\\.me/|wa\\.me/).*')
+          !request.resource.data.authorName.lower().matches('.*(http://|https://|www\\.|t\\.me/|wa\\.me/).*')
         ))
         && (!('comment' in request.resource.data) || (
           request.resource.data.comment is string &&
           request.resource.data.comment.size() <= 400 &&
-          !request.resource.data.comment.matches('(?is).*(https?://|www\\.|t\\.me/|wa\\.me/).*')
+          !request.resource.data.comment.lower().matches('.*(http://|https://|www\\.|t\\.me/|wa\\.me/).*')
         ));
 
       // Users can delete their own review; Admin can delete any review
@@ -70,7 +70,7 @@ service cloud.firestore {
         && request.resource.data.suggestedValue.size() >= 3
         && request.resource.data.suggestedValue.size() <= 600
         && request.resource.data.createdAt is timestamp
-        && !request.resource.data.suggestedValue.matches('(?is).*(https?://|www\\.|t\\.me/|wa\\.me/).*');
+        && !request.resource.data.suggestedValue.lower().matches('.*(http://|https://|www\\.|t\\.me/|wa\\.me/).*');
 
       allow read, update, delete: if isAdmin();
     }
