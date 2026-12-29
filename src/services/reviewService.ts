@@ -20,7 +20,8 @@ import {
 
 export { isDatabaseConfigured };
 
-// Persistent 15-minute cache saves Firestore reads across page reloads & campus clicks
+// In-tab 15-minute memory cache avoids extra Firestore reads when switching campuses;
+// full page reloads (F5) fetch fresh from Firestore, with localStorage kept as offline fallback.
 const REVIEWS_CACHE_KEY = 'edusyria:reviews_cache_v2';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
@@ -60,27 +61,26 @@ export class RatingValidationError extends Error {
 let memoryCache: CachedReviewsPayload | null = null;
 let inflightFetch: Promise<StudentReview[]> | null = null;
 
-function readPersistentCache(): CachedReviewsPayload | null {
+function readSessionCache(): CachedReviewsPayload | null {
   if (memoryCache && Date.now() - memoryCache.fetchedAt < CACHE_TTL_MS) {
     return memoryCache;
   }
+  return null;
+}
+
+function readOfflineFallback(): StudentReview[] {
+  if (memoryCache) return memoryCache.reviews;
   try {
     const raw = localStorage.getItem(REVIEWS_CACHE_KEY);
-    if (!raw) return null;
+    if (!raw) return [];
     const parsed = JSON.parse(raw) as CachedReviewsPayload;
-    if (
-      parsed &&
-      typeof parsed.fetchedAt === 'number' &&
-      Array.isArray(parsed.reviews) &&
-      Date.now() - parsed.fetchedAt < CACHE_TTL_MS
-    ) {
-      memoryCache = parsed;
-      return parsed;
+    if (parsed && Array.isArray(parsed.reviews)) {
+      return parsed.reviews;
     }
   } catch {
     // ignore corrupted cache
   }
-  return null;
+  return [];
 }
 
 function writePersistentCache(reviews: StudentReview[]): void {
@@ -129,7 +129,7 @@ async function fetchAllReviewsCached(forceRefresh = false): Promise<StudentRevie
   if (!isDatabaseConfigured()) return [];
 
   if (!forceRefresh) {
-    const cached = readPersistentCache();
+    const cached = readSessionCache();
     if (cached) return cached.reviews;
   }
 
@@ -211,8 +211,7 @@ export async function fetchAllReviewStats(
     const all = await fetchAllReviewsCached(forceRefresh);
     return computeStatsMap(all);
   } catch {
-    const fallback = readPersistentCache()?.reviews ?? [];
-    return computeStatsMap(fallback);
+    return computeStatsMap(readOfflineFallback());
   }
 }
 
@@ -225,8 +224,9 @@ export async function fetchInstitutionReviews(
     const all = await fetchAllReviewsCached(forceRefresh);
     return all.filter((r) => r.institutionId === institutionId);
   } catch {
-    const fallback = readPersistentCache()?.reviews ?? [];
-    return fallback.filter((r) => r.institutionId === institutionId);
+    return readOfflineFallback().filter(
+      (r) => r.institutionId === institutionId
+    );
   }
 }
 
@@ -304,8 +304,8 @@ export async function submitCampusReview(
 
   recordRatingSubmission(input.institutionId, input.rating, created.id);
 
-  // Optimistic persistent cache update (0 extra Firestore reads)
-  const current = (readPersistentCache()?.reviews ?? []).filter(
+  // Optimistic session cache update (0 extra Firestore reads)
+  const current = (readSessionCache()?.reviews ?? readOfflineFallback()).filter(
     (r) => r.id !== created.id
   );
   writePersistentCache([created, ...current]);
@@ -331,7 +331,7 @@ export async function deleteMyCampusReview(
     throw new Error('Failed to delete review');
   }
   clearCampusRatingHistory(institutionId);
-  const current = (readPersistentCache()?.reviews ?? []).filter(
+  const current = (readSessionCache()?.reviews ?? readOfflineFallback()).filter(
     (r) => r.id !== reviewDocId
   );
   writePersistentCache(current);

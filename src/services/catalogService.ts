@@ -38,22 +38,20 @@ export interface CatalogLoadResult {
 
 let memoryCatalog: CachedCatalogPayload | null = null;
 
-function readCatalogCache(): CachedCatalogPayload | null {
+function readSessionCatalog(): CachedCatalogPayload | null {
   if (memoryCatalog && Date.now() - memoryCatalog.fetchedAt < CATALOG_TTL_MS) {
     return memoryCatalog;
   }
+  return null;
+}
+
+function readOfflineCatalogFallback(): CachedCatalogPayload | null {
+  if (memoryCatalog) return memoryCatalog;
   try {
     const raw = localStorage.getItem(CATALOG_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as CachedCatalogPayload;
-    if (
-      parsed &&
-      typeof parsed.fetchedAt === 'number' &&
-      Array.isArray(parsed.items) &&
-      parsed.items.length > 0 &&
-      Date.now() - parsed.fetchedAt < CATALOG_TTL_MS
-    ) {
-      memoryCatalog = parsed;
+    if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
       return parsed;
     }
   } catch {
@@ -77,7 +75,7 @@ function writeCatalogCache(items: Institution[], fromFirestore: boolean): void {
 }
 
 export function getInitialCatalogSync(): CatalogLoadResult {
-  const cached = readCatalogCache();
+  const cached = readSessionCatalog() ?? readOfflineCatalogFallback();
   if (cached) {
     return {
       items: cached.items,
@@ -92,7 +90,7 @@ export function getInitialCatalogSync(): CatalogLoadResult {
 
 /**
  * Fetches the entire Syrian universities catalog in ONE single Firestore read.
- * Falls back cleanly to initial bundled dataset if `catalog/universities` hasn't been seeded yet.
+ * Full page reloads always re-sync with Firestore while keeping in-tab navigation cached.
  */
 export async function fetchCatalogFromFirestore(
   forceRefresh = false
@@ -102,7 +100,7 @@ export async function fetchCatalogFromFirestore(
   }
 
   if (!forceRefresh) {
-    const cached = readCatalogCache();
+    const cached = readSessionCatalog();
     if (cached && cached.fromFirestore) {
       return { items: cached.items, source: 'firestore' };
     }
@@ -130,7 +128,7 @@ export async function fetchCatalogFromFirestore(
     writeCatalogCache(parsed, true);
     return { items: parsed, source: 'firestore' };
   } catch {
-    const cached = readCatalogCache();
+    const cached = readOfflineCatalogFallback();
     if (cached) {
       return {
         items: cached.items,
