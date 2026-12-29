@@ -1,4 +1,4 @@
-# EduSyria — منصتك للجامعات السورية
+# EduSyria — للجامعات السورية
 
 An interactive, bilingual (**Arabic RTL / English LTR**) web directory and campus map for Syrian universities and higher institutes.
 

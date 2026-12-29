@@ -141,7 +141,7 @@ export const UI_TEXT: Record<Language, Record<string, string>> = {
   },
   ar: {
     brandName: 'EduSyria',
-    brandTagline: 'منصتك للجامعات السورية',
+    brandTagline: 'للجامعات السورية',
     tabAll: 'الكل',
     tabPublic: 'حكومية',
     tabPrivate: 'خاصة',

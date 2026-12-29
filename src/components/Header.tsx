@@ -57,7 +57,7 @@ export function Header({
             {t.brandName}
           </span>
           <span className="hidden text-xs font-medium text-slate-500 dark:text-slate-400 sm:inline">
-            • {language === 'en' ? 'منصتك للجامعات السورية' : t.brandTagline}
+            • {language === 'en' ? 'للجامعات السورية' : t.brandTagline}
           </span>
         </div>
       </button>
