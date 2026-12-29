@@ -1,7 +1,7 @@
 import L from 'leaflet';
-import { Compass, Info, LocateFixed, Navigation, Star, X } from 'lucide-react';
+import { Compass, LocateFixed } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
-import { FUNDING_LABELS, GOVERNORATES, UI_TEXT } from '../i18n/translations';
+import { GOVERNORATES, UI_TEXT } from '../i18n/translations';
 import { getGoogleMapsDirectionsUrl } from '../services/institutionService';
 import type {
   FundingTab,
@@ -10,14 +10,14 @@ import type {
   Language,
 } from '../types/institution';
 
+export type MobileSheetSnap = 'peek' | 'half' | 'full';
+
 interface SyriaMapProps {
   language: Language;
   institutions: Institution[];
   selectedInstitution: Institution | null;
   onSelectInstitution: (inst: Institution) => void;
-  onClearSelection: () => void;
-  onOpenDetails: () => void;
-  isVisible: boolean;
+  mobileSheetSnap: MobileSheetSnap;
   activeFundingTab: FundingTab;
   activeGovernorate: GovernorateId | 'all';
   onSelectGovernorate: (gov: GovernorateId | 'all') => void;
@@ -144,9 +144,7 @@ export function SyriaMap({
   institutions,
   selectedInstitution,
   onSelectInstitution,
-  onClearSelection,
-  onOpenDetails,
-  isVisible,
+  mobileSheetSnap,
   activeFundingTab,
   activeGovernorate,
   onSelectGovernorate,
@@ -160,9 +158,9 @@ export function SyriaMap({
   const markerMapRef = useRef<Map<string, { marker: L.Marker; inst: Institution }>>(new Map());
   const prevSelectedIdRef = useRef<string | null>(null);
   const lastSizeRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
-  const needsInitialCenterRef = useRef(false);
   const onSelectRef = useRef(onSelectInstitution);
   const selectedRef = useRef<Institution | null>(selectedInstitution);
+  const snapRef = useRef<MobileSheetSnap>(mobileSheetSnap);
 
   useEffect(() => {
     onSelectRef.current = onSelectInstitution;
@@ -171,6 +169,25 @@ export function SyriaMap({
   useEffect(() => {
     selectedRef.current = selectedInstitution;
   }, [selectedInstitution]);
+
+  useEffect(() => {
+    snapRef.current = mobileSheetSnap;
+  }, [mobileSheetSnap]);
+
+  // Offset center on mobile so the target pin lands cleanly in the visible top map area above the sheet
+  const getAdjustedCenter = useCallback(
+    (map: L.Map, latLng: L.LatLngExpression, zoom: number, snap: MobileSheetSnap) => {
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        return L.latLng(latLng);
+      }
+      const h = mapContainerRef.current?.clientHeight || window.innerHeight - 56;
+      const effectiveSnap = snap === 'full' ? 'half' : snap;
+      const coveredPx = effectiveSnap === 'peek' ? 64 : Math.round(h * 0.54);
+      const offsetY = Math.round(coveredPx / 2);
+      return map.unproject(map.project(latLng, zoom).add([0, offsetY]), zoom);
+    },
+    []
+  );
 
   const focusInstitutionOnMap = useCallback(
     (inst: Institution, animate: boolean) => {
@@ -185,14 +202,7 @@ export function SyriaMap({
       const rawLatLng = L.latLng(inst.coordinates.lat, inst.coordinates.lng);
       const currentZoom = map.getZoom();
       const targetZoom = Math.max(currentZoom, 14);
-
-      // On phones, shift map center slightly lower so the pin rests cleanly above the bottom card
-      const targetCenter = isDesktop
-        ? rawLatLng
-        : map.unproject(
-            map.project(rawLatLng, targetZoom).add([0, 75]),
-            targetZoom
-          );
+      const targetCenter = getAdjustedCenter(map, rawLatLng, targetZoom, snapRef.current);
 
       const pixelDistance = map
         .latLngToContainerPoint(rawLatLng)
@@ -219,7 +229,7 @@ export function SyriaMap({
         map.closePopup();
       }
     },
-    []
+    [getAdjustedCenter]
   );
 
   // Initialize Leaflet Map once with smooth zoom/tile settings
@@ -227,9 +237,6 @@ export function SyriaMap({
     if (!mapContainerRef.current || mapInstanceRef.current) return;
 
     const container = mapContainerRef.current;
-    needsInitialCenterRef.current =
-      container.clientWidth === 0 || container.clientHeight === 0;
-
     const initialView = getDefaultMapView();
     const map = L.map(container, {
       center: initialView.center,
@@ -244,6 +251,15 @@ export function SyriaMap({
       fadeAnimation: true,
       markerZoomAnimation: true,
     });
+
+    // Shift initial Syria view up on phones so all governorates sit cleanly above the bottom sheet
+    if (!window.matchMedia('(min-width: 1024px)').matches) {
+      map.setView(
+        getAdjustedCenter(map, initialView.center, initialView.zoom, snapRef.current),
+        initialView.zoom,
+        { animate: false }
+      );
+    }
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
@@ -260,29 +276,16 @@ export function SyriaMap({
     mapInstanceRef.current = map;
     markersLayerRef.current = layerGroup;
 
-    // Only invalidateSize when dimensions actually change (e.g. mobile List/Map toggle or window resize)
+    // Only invalidateSize when dimensions actually change (e.g. window resize or rotation)
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry) return;
       const w = Math.round(entry.contentRect.width);
       const h = Math.round(entry.contentRect.height);
       if (w <= 0 || h <= 0) return;
-      const wasHidden = lastSizeRef.current.w === 0 || lastSizeRef.current.h === 0;
       if (lastSizeRef.current.w === w && lastSizeRef.current.h === h) return;
       lastSizeRef.current = { w, h };
       map.invalidateSize({ animate: false });
-
-      if (wasHidden) {
-        if (selectedRef.current) {
-          focusInstitutionOnMap(selectedRef.current, false);
-        } else if (needsInitialCenterRef.current) {
-          needsInitialCenterRef.current = false;
-          const def = getDefaultMapView();
-          map.setView(def.center, def.zoom, {
-            animate: false,
-          });
-        }
-      }
     });
     resizeObserver.observe(container);
 
@@ -292,36 +295,7 @@ export function SyriaMap({
       mapInstanceRef.current = null;
       markersLayerRef.current = null;
     };
-  }, [focusInstitutionOnMap]);
-
-  // Re-sync Leaflet dimensions & position right after toggling to mobile Map view
-  useEffect(() => {
-    if (!isVisible) return;
-    const map = mapInstanceRef.current;
-    if (!map) return;
-
-    let timerId: number | null = null;
-    const rafId = requestAnimationFrame(() => {
-      map.invalidateSize({ animate: false });
-      if (selectedRef.current) {
-        focusInstitutionOnMap(selectedRef.current, false);
-      } else if (needsInitialCenterRef.current) {
-        needsInitialCenterRef.current = false;
-        const def = getDefaultMapView();
-        map.setView(def.center, def.zoom, {
-          animate: false,
-        });
-      }
-      timerId = window.setTimeout(() => {
-        map.invalidateSize({ animate: false });
-      }, 90);
-    });
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      if (timerId !== null) window.clearTimeout(timerId);
-    };
-  }, [isVisible, focusInstitutionOnMap]);
+  }, [getAdjustedCenter]);
 
   // Build markers ONLY when filtered list or language changes (never tear down all markers on selection!)
   useEffect(() => {
@@ -413,11 +387,15 @@ export function SyriaMap({
     if (size.x <= 0 || size.y <= 0) return;
     map.closePopup();
     const def = getDefaultMapView();
-    map.setView(def.center, def.zoom, {
-      animate: true,
-      duration: 0.5,
-    });
-  }, [resetTrigger]);
+    map.setView(
+      getAdjustedCenter(map, def.center, def.zoom, snapRef.current),
+      def.zoom,
+      {
+        animate: true,
+        duration: 0.5,
+      }
+    );
+  }, [resetTrigger, getAdjustedCenter]);
 
   // Fly to governorate when user clicks a governorate chip on the map
   const handleGovernorateClick = (gov: GovernorateId | 'all') => {
@@ -429,16 +407,24 @@ export function SyriaMap({
 
     if (gov === 'all') {
       const def = getDefaultMapView();
-      map.setView(def.center, def.zoom, {
-        animate: true,
-        duration: 0.5,
-      });
+      map.setView(
+        getAdjustedCenter(map, def.center, def.zoom, snapRef.current),
+        def.zoom,
+        {
+          animate: true,
+          duration: 0.5,
+        }
+      );
     } else {
       const target = GOVERNORATES[gov];
-      map.setView(target.center, target.zoom, {
-        animate: true,
-        duration: 0.55,
-      });
+      map.setView(
+        getAdjustedCenter(map, target.center, target.zoom, snapRef.current),
+        target.zoom,
+        {
+          animate: true,
+          duration: 0.55,
+        }
+      );
     }
   };
 
@@ -448,17 +434,19 @@ export function SyriaMap({
     const size = map.getSize();
     if (size.x <= 0 || size.y <= 0) return;
     const def = getDefaultMapView();
-    map.setView(def.center, def.zoom, {
-      animate: true,
-      duration: 0.5,
-    });
+    map.setView(
+      getAdjustedCenter(map, def.center, def.zoom, snapRef.current),
+      def.zoom,
+      {
+        animate: true,
+        duration: 0.5,
+      }
+    );
   };
 
   return (
     <div
-      className={`relative isolate h-full w-full bg-slate-100 dark:bg-slate-950 ${
-        selectedInstitution ? 'edu-map-has-card' : ''
-      }`}
+      className={`relative isolate h-full w-full bg-slate-100 dark:bg-slate-950 edu-map-snap-${mobileSheetSnap}`}
     >
       {/* Floating Governorate Quick-Jump Bar */}
       <div className="edu-no-scrollbar pointer-events-none absolute inset-x-3 top-3 z-[1000] flex items-center gap-1.5 overflow-x-auto pb-1">
@@ -494,82 +482,14 @@ export function SyriaMap({
       {/* Leaflet Canvas */}
       <div ref={mapContainerRef} className="relative z-0 h-full w-full" />
 
-      {/* Mobile Bottom Campus Preview Card when a pin is tapped on phones */}
-      {selectedInstitution && (
-        <div className="pointer-events-auto absolute inset-x-3 bottom-[76px] z-[1000] rounded-2xl border border-slate-200 bg-white/98 p-3.5 shadow-xl dark:border-slate-700 dark:bg-slate-900/98 lg:hidden">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0 flex-1 space-y-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span
-                  className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
-                    selectedInstitution.fundingType === 'private'
-                      ? 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
-                      : selectedInstitution.fundingType === 'virtual'
-                        ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                        : 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'
-                  }`}
-                >
-                  {FUNDING_LABELS[selectedInstitution.fundingType][language]}
-                </span>
-                {selectedInstitution.reviewCount > 0 ? (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                    {selectedInstitution.rating.toFixed(1)}
-                  </span>
-                ) : (
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                    {t.noReviewsYet}
-                  </span>
-                )}
-              </div>
-
-              <h3 className="text-base font-bold leading-snug text-slate-900 dark:text-slate-100">
-                {selectedInstitution.name[language]}
-              </h3>
-
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {selectedInstitution.city[language]} •{' '}
-                {selectedInstitution.fees.summary[language]}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={onClearSelection}
-              className="shrink-0 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-              aria-label={t.close}
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={onOpenDetails}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
-            >
-              <Info className="h-4 w-4" />
-              <span>{t.viewDetails}</span>
-            </button>
-
-            <a
-              href={getGoogleMapsDirectionsUrl(selectedInstitution, language)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700"
-            >
-              <Navigation className="h-4 w-4" />
-              <span>{t.directions}</span>
-            </a>
-          </div>
-        </div>
-      )}
-
-      {/* Bottom-left Floating Reset & Legend */}
+      {/* Bottom-left Floating Reset & Legend (tracks mobile sheet top edge cleanly) */}
       <div
-        className={`pointer-events-none absolute bottom-20 left-3 z-[1000] flex flex-wrap items-center gap-2 lg:bottom-4 ${
-          selectedInstitution ? 'hidden lg:flex' : 'flex'
+        className={`pointer-events-none absolute left-3 z-[1000] flex-wrap items-center gap-2 transition-all duration-300 lg:bottom-4 lg:flex ${
+          mobileSheetSnap === 'peek'
+            ? 'bottom-[74px] flex'
+            : mobileSheetSnap === 'half'
+              ? 'bottom-[calc(54%+10px)] flex'
+              : 'hidden'
         }`}
       >
         <button

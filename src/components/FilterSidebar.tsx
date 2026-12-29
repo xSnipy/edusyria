@@ -287,7 +287,7 @@ export function FilterSidebar({
       </div>
 
       {/* Scrollable University Cards */}
-      <div className="edu-scroll flex-1 overflow-y-auto bg-slate-50/50 p-3 pb-24 space-y-2.5 dark:bg-slate-950/60 lg:pb-3">
+      <div className="edu-scroll flex-1 overflow-y-auto bg-slate-50/50 p-3 pb-6 space-y-2.5 dark:bg-slate-950/60 lg:pb-3">
         {institutions.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-12 text-center dark:border-slate-800 dark:bg-slate-900">
             <Building2 className="mb-3 h-8 w-8 text-slate-300 dark:text-slate-600" />

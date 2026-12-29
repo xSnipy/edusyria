@@ -263,7 +263,7 @@ export function InstitutionDetail({
       </div>
 
       {/* Scrollable Body */}
-      <div className="edu-scroll flex-1 overflow-y-auto p-4 pb-24 sm:p-5 sm:pb-24 lg:pb-5 space-y-5">
+      <div className="edu-scroll flex-1 overflow-y-auto p-4 pb-8 sm:p-5 sm:pb-8 lg:pb-5 space-y-5">
         {/* Hero Card */}
         <section className="space-y-3">
           <div className="flex flex-wrap items-center gap-1.5">

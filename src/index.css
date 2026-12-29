@@ -169,13 +169,18 @@
   display: none;
 }
 
-/* Keep Leaflet bottom controls & attribution clear of the mobile floating switcher pill */
+/* Keep Leaflet bottom controls & attribution clear of the Google-Maps-style mobile bottom sheet */
 @media (max-width: 1023px) {
-  .leaflet-bottom {
-    bottom: 72px !important;
+  .edu-map-snap-peek .leaflet-bottom {
+    bottom: 74px !important;
+    transition: bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .edu-map-has-card .leaflet-bottom {
-    bottom: 14px !important;
+  .edu-map-snap-half .leaflet-bottom {
+    bottom: calc(54% + 8px) !important;
+    transition: bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .edu-map-snap-full .leaflet-bottom {
+    bottom: 12px !important;
     opacity: 0;
     pointer-events: none;
   }
