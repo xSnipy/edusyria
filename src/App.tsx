@@ -77,12 +77,19 @@ export function App() {
     () => new Map()
   );
 
-  const refreshReviewStats = () => {
-    fetchAllReviewStats().then((map) => setReviewStats(map));
+  const refreshReviewStats = async (forceRefresh = false) => {
+    const map = await fetchAllReviewStats(forceRefresh);
+    setReviewStats(map);
   };
 
   useEffect(() => {
-    refreshReviewStats();
+    let cancelled = false;
+    fetchAllReviewStats(false).then((map) => {
+      if (!cancelled) setReviewStats(map);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Sync HTML dir/lang attributes for seamless RTL/LTR
@@ -223,7 +230,7 @@ export function App() {
                   setMobileView('map');
                 }}
                 onSelectInstitution={handleSelectInstitution}
-                onReviewSubmitted={refreshReviewStats}
+                onRatingUpdated={refreshReviewStats}
                 isFavorite={favoriteIds.has(selectedInstitution.id)}
                 onToggleFavorite={handleToggleFavorite}
                 isCompared={compareIds.includes(selectedInstitution.id)}

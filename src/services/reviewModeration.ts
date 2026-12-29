@@ -1,109 +1,54 @@
-const COOLDOWN_KEY = 'edusyria:review_cooldown_v1';
-const GLOBAL_COOLDOWN_MS = 60 * 1000; // 1 minute between posts per browser
-const CAMPUS_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 1 review per campus per 24h per browser
+const RATING_HISTORY_KEY = 'edusyria:user_ratings_v1';
+const GLOBAL_COOLDOWN_MS = 30 * 1000; // 30 seconds between rating different campuses
 
-const LINK_OR_HANDLE_PATTERN =
-  /(https?:\/\/|www\.|t\.me\/|wa\.me\/|\b[a-z0-9-]+\.(com|net|org|sy|io|xyz|tk)\b)/i;
+export type RatingRejectionReason = 'cooldown-global' | 'already-rated';
 
-const REPEATED_CHARS_PATTERN = /(.)\1{6,}/;
-
-// Keep list strictly to clear abuse/slurs/spam terms to avoid false positives on normal student reviews
-const BLOCKED_TERMS_PATTERN =
-  /\b(fuck|shit|bitch|asshole|bastard|whore|slut|retard|scam|crypto|casino|porn|sex)\b|(كسم|شرموط|منيك|قحبة|عرص|ابن الكلب|حيوان|تافهين|احتيال|نصب)/i;
-
-export type ModerationRejectionReason =
-  | 'too-short'
-  | 'too-long'
-  | 'links-blocked'
-  | 'spam-pattern'
-  | 'profanity'
-  | 'cooldown-global'
-  | 'cooldown-campus';
-
-export interface ModerationResult {
-  ok: boolean;
-  reason?: ModerationRejectionReason;
-}
-
-interface CooldownRecord {
+interface UserRatingHistory {
   lastPostAt?: number;
-  byCampus?: Record<string, number>;
+  /** Map of institutionId -> star rating (1..5) submitted by this browser */
+  ratings?: Record<string, number>;
 }
 
-function readCooldown(): CooldownRecord {
+function readHistory(): UserRatingHistory {
   try {
-    const raw = localStorage.getItem(COOLDOWN_KEY);
+    const raw = localStorage.getItem(RATING_HISTORY_KEY);
     if (!raw) return {};
-    return JSON.parse(raw) as CooldownRecord;
+    return JSON.parse(raw) as UserRatingHistory;
   } catch {
     return {};
   }
 }
 
-export function recordReviewSubmission(institutionId: string): void {
+export function getUserCampusRating(institutionId: string): number | null {
+  const history = readHistory();
+  const val = history.ratings?.[institutionId];
+  return typeof val === 'number' && val >= 1 && val <= 5 ? val : null;
+}
+
+export function canSubmitRating(
+  institutionId: string
+): { ok: true } | { ok: false; reason: RatingRejectionReason } {
+  const history = readHistory();
+  if (history.ratings?.[institutionId]) {
+    return { ok: false, reason: 'already-rated' };
+  }
+  if (history.lastPostAt && Date.now() - history.lastPostAt < GLOBAL_COOLDOWN_MS) {
+    return { ok: false, reason: 'cooldown-global' };
+  }
+  return { ok: true };
+}
+
+export function recordRatingSubmission(institutionId: string, rating: number): void {
   try {
-    const now = Date.now();
-    const record = readCooldown();
-    const byCampus = { ...(record.byCampus ?? {}), [institutionId]: now };
-    // Prune expired campus entries (> 24h)
-    for (const [id, ts] of Object.entries(byCampus)) {
-      if (now - ts > CAMPUS_COOLDOWN_MS) delete byCampus[id];
-    }
+    const history = readHistory();
     localStorage.setItem(
-      COOLDOWN_KEY,
-      JSON.stringify({ lastPostAt: now, byCampus })
+      RATING_HISTORY_KEY,
+      JSON.stringify({
+        lastPostAt: Date.now(),
+        ratings: { ...(history.ratings ?? {}), [institutionId]: rating },
+      })
     );
   } catch {
     // ignore storage errors
   }
-}
-
-export function validateReviewSubmission(
-  institutionId: string,
-  authorName: string,
-  majorName: string,
-  comment: string
-): ModerationResult {
-  const name = authorName.trim();
-  const body = comment.trim();
-  const combined = `${name} ${majorName.trim()} ${body}`;
-
-  if (name.length < 2 || body.length < 5) {
-    return { ok: false, reason: 'too-short' };
-  }
-  if (name.length > 60 || majorName.trim().length > 80 || body.length > 800) {
-    return { ok: false, reason: 'too-long' };
-  }
-  if (LINK_OR_HANDLE_PATTERN.test(combined)) {
-    return { ok: false, reason: 'links-blocked' };
-  }
-  if (REPEATED_CHARS_PATTERN.test(name) || REPEATED_CHARS_PATTERN.test(body)) {
-    return { ok: false, reason: 'spam-pattern' };
-  }
-  if (BLOCKED_TERMS_PATTERN.test(combined)) {
-    return { ok: false, reason: 'profanity' };
-  }
-
-  const now = Date.now();
-  const cooldown = readCooldown();
-  if (cooldown.lastPostAt && now - cooldown.lastPostAt < GLOBAL_COOLDOWN_MS) {
-    return { ok: false, reason: 'cooldown-global' };
-  }
-  const lastCampusAt = cooldown.byCampus?.[institutionId];
-  if (lastCampusAt && now - lastCampusAt < CAMPUS_COOLDOWN_MS) {
-    return { ok: false, reason: 'cooldown-campus' };
-  }
-
-  return { ok: true };
-}
-
-/**
- * Also filters out any spam/troll reviews already stored before stricter rules were applied.
- */
-export function isCleanReviewText(authorName: string, comment: string): boolean {
-  const combined = `${authorName} ${comment}`;
-  if (LINK_OR_HANDLE_PATTERN.test(combined)) return false;
-  if (REPEATED_CHARS_PATTERN.test(comment)) return false;
-  if (BLOCKED_TERMS_PATTERN.test(combined)) return false;
-  return true;
 }

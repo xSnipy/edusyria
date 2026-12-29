@@ -15,17 +15,15 @@ import {
   LocateFixed,
   Mail,
   MapPin,
-  MessageSquare,
   Navigation,
   Phone,
   RefreshCw,
   Search,
-  Send,
   Sparkles,
   Star,
   Wallet,
 } from 'lucide-react';
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState } from 'react';
 import {
   FEE_TIER_LABELS,
   FUNDING_LABELS,
@@ -38,14 +36,14 @@ import {
   getGoogleMapsDirectionsUrl,
   getSiblingCampuses,
 } from '../services/institutionService';
+import { getUserCampusRating } from '../services/reviewModeration';
 import {
-  ReviewValidationError,
-  fetchInstitutionReviews,
+  RatingValidationError,
+  fetchAllReviewStats,
   isDatabaseConfigured,
-  submitInstitutionReview,
+  submitCampusRating,
 } from '../services/reviewService';
 import type { Institution, Language } from '../types/institution';
-import type { StudentReview } from '../types/review';
 
 interface InstitutionDetailProps {
   language: Language;
@@ -53,7 +51,7 @@ interface InstitutionDetailProps {
   onBack: () => void;
   onZoomToPin: () => void;
   onSelectInstitution: (inst: Institution) => void;
-  onReviewSubmitted: () => void;
+  onRatingUpdated: (forceRefresh?: boolean) => Promise<void> | void;
   isFavorite: boolean;
   onToggleFavorite: (id: string) => void;
   isCompared: boolean;
@@ -66,7 +64,7 @@ export function InstitutionDetail({
   onBack,
   onZoomToPin,
   onSelectInstitution,
-  onReviewSubmitted,
+  onRatingUpdated,
   isFavorite,
   onToggleFavorite,
   isCompared,
@@ -75,104 +73,16 @@ export function InstitutionDetail({
   const t = UI_TEXT[language];
   const [majorSearch, setMajorSearch] = useState('');
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
-  const [authorName, setAuthorName] = useState('');
-  const [majorName, setMajorName] = useState('');
-  const [ratingInput, setRatingInput] = useState(5);
-  const [commentInput, setCommentInput] = useState('');
+  const [hoveredStar, setHoveredStar] = useState<number>(0);
+  const [userRating, setUserRating] = useState<number | null>(() =>
+    getUserCampusRating(institution.id)
+  );
   const [submitting, setSubmitting] = useState(false);
-  const [reviewStatus, setReviewStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [reviewErrorMsg, setReviewErrorMsg] = useState('');
-  const [reviewStarFilter, setReviewStarFilter] = useState<'all' | '5' | '4' | '3' | 'low'>('all');
-  const [reviewSort, setReviewSort] = useState<'newest' | 'highest' | 'lowest'>('newest');
+  const [refreshing, setRefreshing] = useState(false);
+  const [ratingStatus, setRatingStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [ratingErrorMsg, setRatingErrorMsg] = useState('');
+
   const dbConnected = isDatabaseConfigured();
-  const [reviews, setReviews] = useState<StudentReview[]>([]);
-  const [loadingReviews, setLoadingReviews] = useState(dbConnected);
-
-  const visibleReviews = useMemo(() => {
-    const filtered = reviews.filter((r) => {
-      if (reviewStarFilter === 'all') return true;
-      if (reviewStarFilter === 'low') return r.rating <= 2;
-      return r.rating === Number(reviewStarFilter);
-    });
-    return [...filtered].sort((a, b) => {
-      if (reviewSort === 'highest') return b.rating - a.rating;
-      if (reviewSort === 'lowest') return a.rating - b.rating;
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-    });
-  }, [reviews, reviewStarFilter, reviewSort]);
-
-  const handleRefreshReviews = async () => {
-    if (!dbConnected || loadingReviews) return;
-    setLoadingReviews(true);
-    try {
-      const list = await fetchInstitutionReviews(institution.id, true);
-      setReviews(list);
-      onReviewSubmitted();
-    } catch {
-      // keep existing cached reviews
-    } finally {
-      setLoadingReviews(false);
-    }
-  };
-
-  useEffect(() => {
-    if (!dbConnected) return;
-    let cancelled = false;
-    fetchInstitutionReviews(institution.id)
-      .then((list) => {
-        if (!cancelled) setReviews(list);
-      })
-      .catch(() => {
-        if (!cancelled) setReviews([]);
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingReviews(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [institution.id, dbConnected]);
-
-  const handleReviewSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!dbConnected || submitting) return;
-    setSubmitting(true);
-    setReviewStatus('idle');
-    setReviewErrorMsg('');
-    try {
-      const created = await submitInstitutionReview({
-        institutionId: institution.id,
-        authorName,
-        majorName,
-        rating: ratingInput,
-        comment: commentInput,
-      });
-      setReviews((prev) => [created, ...prev]);
-      setAuthorName('');
-      setMajorName('');
-      setCommentInput('');
-      setRatingInput(5);
-      setReviewStatus('success');
-      onReviewSubmitted();
-    } catch (err) {
-      setReviewStatus('error');
-      if (err instanceof ReviewValidationError) {
-        const map: Record<string, string> = {
-          'links-blocked': t.reviewErrLinks,
-          'spam-pattern': t.reviewErrSpam,
-          profanity: t.reviewErrProfanity,
-          'cooldown-global': t.reviewErrCooldownGlobal,
-          'cooldown-campus': t.reviewErrCooldownCampus,
-        };
-        setReviewErrorMsg(map[err.reason] ?? t.reviewError);
-      } else {
-        setReviewErrorMsg(t.reviewError);
-      }
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   const BackIcon = language === 'ar' ? ArrowRight : ArrowLeft;
   const isPrivate = institution.fundingType === 'private';
   const siblingCampuses = useMemo(
@@ -202,11 +112,50 @@ export function InstitutionDetail({
     }
   };
 
+  const handleRate = async (stars: number) => {
+    if (!dbConnected || submitting || userRating !== null) return;
+    setSubmitting(true);
+    setRatingStatus('idle');
+    setRatingErrorMsg('');
+    try {
+      await submitCampusRating(institution.id, stars);
+      setUserRating(stars);
+      setRatingStatus('success');
+      await onRatingUpdated(false);
+    } catch (err) {
+      setRatingStatus('error');
+      if (err instanceof RatingValidationError) {
+        setRatingErrorMsg(
+          err.reason === 'already-rated'
+            ? t.alreadyRatedCampus
+            : t.ratingCooldown
+        );
+      } else {
+        setRatingErrorMsg(t.ratingError);
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleRefresh = async () => {
+    if (!dbConnected || refreshing) return;
+    setRefreshing(true);
+    try {
+      await fetchAllReviewStats(true);
+      await onRatingUpdated(true);
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
   const langLabels = institution.languages
     .map((code) =>
       code === 'ar' ? t.langAr : code === 'en' ? t.langEn : t.langFr
     )
     .join(' • ');
+
+  const displayStars = hoveredStar || userRating || 0;
 
   return (
     <div className="flex h-full flex-col bg-white dark:bg-slate-900">
@@ -651,25 +600,29 @@ export function InstitutionDetail({
           </div>
         </section>
 
-        {/* Real Student Reviews */}
+        {/* Stars-Only Live Student Rating (1–5 ★) */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
-              <MessageSquare className="h-4 w-4 text-teal-600 dark:text-teal-400" />
-              <span>
-                {t.studentReviews} ({reviews.length || institution.reviewCount})
-              </span>
+              <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+              <span>{t.studentReviews}</span>
+              {institution.reviewCount > 0 && (
+                <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">
+                  ({institution.rating.toFixed(1)} • {institution.reviewCount})
+                </span>
+              )}
             </h2>
+
             {dbConnected && (
               <button
                 type="button"
-                onClick={handleRefreshReviews}
-                disabled={loadingReviews}
+                onClick={handleRefresh}
+                disabled={refreshing}
                 className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 title={t.refreshReviews}
               >
                 <RefreshCw
-                  className={`h-3 w-3 ${loadingReviews ? 'animate-spin' : ''}`}
+                  className={`h-3 w-3 ${refreshing ? 'animate-spin' : ''}`}
                 />
                 <span>{t.refreshReviews}</span>
               </button>
@@ -681,175 +634,55 @@ export function InstitutionDetail({
               {t.dbNotConnectedNotice}
             </div>
           ) : (
-            <>
-              <form
-                onSubmit={handleReviewSubmit}
-                className="space-y-2.5 rounded-xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-800/50"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                    {t.writeReview}
-                  </span>
-                  <div className="flex items-center gap-1" role="group" aria-label="Rating">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <button
-                        key={star}
-                        type="button"
-                        onClick={() => setRatingInput(star)}
-                        className="p-0.5"
-                        aria-label={`${star} stars`}
-                      >
-                        <Star
-                          className={`h-4 w-4 transition ${
-                            star <= ratingInput
-                              ? 'fill-amber-400 text-amber-400'
-                              : 'text-slate-300 dark:text-slate-600'
-                          }`}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                </div>
+            <div className="flex flex-col items-start gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-800/50">
+              <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
+                  {userRating !== null
+                    ? `${t.yourRatingSaved}: ${userRating} ★`
+                    : t.rateThisCampus}
+                </span>
 
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <input
-                    type="text"
-                    required
-                    minLength={2}
-                    maxLength={60}
-                    value={authorName}
-                    onChange={(e) => setAuthorName(e.target.value)}
-                    placeholder={t.yourName}
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-                  />
-                  <input
-                    type="text"
-                    maxLength={80}
-                    value={majorName}
-                    onChange={(e) => setMajorName(e.target.value)}
-                    placeholder={t.yourMajor}
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-                  />
-                </div>
-
-                <textarea
-                  required
-                  minLength={5}
-                  maxLength={800}
-                  rows={2}
-                  value={commentInput}
-                  onChange={(e) => setCommentInput(e.target.value)}
-                  placeholder={t.yourComment}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-                />
-
-                <div className="flex items-center justify-between gap-2">
-                  {reviewStatus === 'success' && (
-                    <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-                      {t.reviewPosted}
-                    </span>
-                  )}
-                  {reviewStatus === 'error' && (
-                    <span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
-                      {reviewErrorMsg || t.reviewError}
-                    </span>
-                  )}
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="ms-auto inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50"
-                  >
-                    <Send className="h-3 w-3" />
-                    <span>{submitting ? t.submittingReview : t.submitReview}</span>
-                  </button>
-                </div>
-              </form>
-
-              {loadingReviews ? (
-                <p className="text-xs text-slate-400">Loading reviews...</p>
-              ) : reviews.length === 0 ? (
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {t.noReviewsYet}
-                </p>
-              ) : (
-                <>
-                  {/* Review Rating Filter & Sort */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <div className="flex flex-wrap items-center gap-1">
-                      {(
-                        [
-                          { id: 'all', label: t.reviewFilterAll },
-                          { id: '5', label: '5★' },
-                          { id: '4', label: '4★' },
-                          { id: '3', label: '3★' },
-                          { id: 'low', label: '1–2★' },
-                        ] as const
-                      ).map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setReviewStarFilter(opt.id)}
-                          className={`rounded-md px-2 py-0.5 text-[11px] font-medium transition ${
-                            reviewStarFilter === opt.id
-                              ? 'bg-slate-900 text-white dark:bg-teal-600'
-                              : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
-                    </div>
-
-                    <select
-                      value={reviewSort}
-                      onChange={(e) =>
-                        setReviewSort(
-                          e.target.value as 'newest' | 'highest' | 'lowest'
-                        )
-                      }
-                      className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                <div
+                  className="flex items-center gap-1"
+                  onMouseLeave={() => setHoveredStar(0)}
+                  role="group"
+                  aria-label={t.rateThisCampus}
+                >
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      disabled={submitting || userRating !== null}
+                      onMouseEnter={() => {
+                        if (userRating === null) setHoveredStar(star);
+                      }}
+                      onClick={() => handleRate(star)}
+                      className="rounded-md p-1 transition hover:scale-110 disabled:cursor-default disabled:hover:scale-100"
+                      aria-label={`${star} stars`}
                     >
-                      <option value="newest">{t.reviewSortNewest}</option>
-                      <option value="highest">{t.reviewSortHighest}</option>
-                      <option value="lowest">{t.reviewSortLowest}</option>
-                    </select>
-                  </div>
+                      <Star
+                        className={`h-5 w-5 transition ${
+                          star <= displayStars
+                            ? 'fill-amber-400 text-amber-400'
+                            : 'text-slate-300 dark:text-slate-600'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-                  {visibleReviews.length === 0 ? (
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {t.noMatchingReviews}
-                    </p>
-                  ) : (
-                    <div className="space-y-2">
-                      {visibleReviews.map((rev) => (
-                        <div
-                          key={rev.id}
-                          className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 space-y-1 dark:border-slate-800 dark:bg-slate-800/40"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                              {rev.authorName}
-                              {rev.majorName && (
-                                <span className="ms-1.5 font-normal text-slate-500 dark:text-slate-400">
-                                  • {rev.majorName}
-                                </span>
-                              )}
-                            </div>
-                            <span className="inline-flex items-center gap-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">
-                              <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                              {rev.rating}
-                            </span>
-                          </div>
-                          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                            {rev.comment}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </>
+              {ratingStatus === 'success' && (
+                <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                  {t.ratingPosted}
+                </span>
               )}
-            </>
+              {ratingStatus === 'error' && (
+                <span className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                  {ratingErrorMsg || t.ratingError}
+                </span>
+              )}
+            </div>
           )}
         </section>
       </div>

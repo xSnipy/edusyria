@@ -7,7 +7,7 @@ An interactive, bilingual (**Arabic RTL / English LTR**) web directory and campu
 - **Interactive Leaflet Map**: Color-coded pins (`Public`, `Private`, `Virtual`), governorate quick-jump bar, smooth zoom-to-pin, and Google Maps GPS directions.
 - **Instant Filtering & Comparison**: Filter by Public/Private, governorate, fee tier, and search by Arabic or English name/major; bookmark favorites and compare up to 3 campuses side by side.
 - **Light & Dark Mode**: Full dark theme with dark-mode map styling.
-- **Live Student Reviews (Firebase Firestore)**: Persistent 15-minute client cache to minimize reads, star filtering, and anti-troll/spam moderation.
+- **Live 1–5★ Student Ratings (Firebase Firestore)**: Stars-only tap-to-rate system (zero text trolls) with a persistent 15-minute `localStorage` cache to minimize reads.
 
 ## Local Development
 ```bash
