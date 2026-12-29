@@ -147,8 +147,10 @@ async function fetchAllReviewsCached(forceRefresh = false): Promise<StudentRevie
       url.searchParams.set('key', FIREBASE_API_KEY);
       if (pageToken) url.searchParams.set('pageToken', pageToken);
 
-      const res = await fetch(url.toString());
-      if (!res.ok) break;
+      const res = await fetch(url.toString(), { cache: 'no-store' });
+      if (!res.ok) {
+        throw new Error(`Firestore read failed (${res.status})`);
+      }
 
       const data = (await res.json()) as {
         documents?: FirestoreDocument[];
@@ -167,7 +169,10 @@ async function fetchAllReviewsCached(forceRefresh = false): Promise<StudentRevie
     collected.sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
-    pruneDeletedCampusRatings(new Set(collected.map((r) => r.institutionId)));
+    pruneDeletedCampusRatings(
+      new Set(collected.map((r) => r.institutionId)),
+      new Set(collected.map((r) => r.id))
+    );
     writePersistentCache(collected);
     return collected;
   })();
@@ -206,7 +211,8 @@ export async function fetchAllReviewStats(
     const all = await fetchAllReviewsCached(forceRefresh);
     return computeStatsMap(all);
   } catch {
-    return new Map();
+    const fallback = readPersistentCache()?.reviews ?? [];
+    return computeStatsMap(fallback);
   }
 }
 
@@ -215,8 +221,13 @@ export async function fetchInstitutionReviews(
   forceRefresh = false
 ): Promise<StudentReview[]> {
   if (!isDatabaseConfigured()) return [];
-  const all = await fetchAllReviewsCached(forceRefresh);
-  return all.filter((r) => r.institutionId === institutionId);
+  try {
+    const all = await fetchAllReviewsCached(forceRefresh);
+    return all.filter((r) => r.institutionId === institutionId);
+  } catch {
+    const fallback = readPersistentCache()?.reviews ?? [];
+    return fallback.filter((r) => r.institutionId === institutionId);
+  }
 }
 
 export async function submitCampusReview(
@@ -273,7 +284,7 @@ export async function submitCampusReview(
     createdAt,
   };
 
-  recordRatingSubmission(input.institutionId, input.rating);
+  recordRatingSubmission(input.institutionId, input.rating, created.id);
 
   // Optimistic persistent cache update (0 extra Firestore reads)
   const current = readPersistentCache()?.reviews ?? [];

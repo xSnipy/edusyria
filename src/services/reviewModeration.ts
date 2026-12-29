@@ -17,9 +17,11 @@ export type RatingRejectionReason =
   | 'spam-pattern'
   | 'profanity';
 
+export type StoredCampusRating = number | { rating: number; reviewId?: string };
+
 interface UserRatingHistory {
   lastPostAt?: number;
-  ratings?: Record<string, number>;
+  ratings?: Record<string, StoredCampusRating>;
 }
 
 function readHistory(): UserRatingHistory {
@@ -32,10 +34,14 @@ function readHistory(): UserRatingHistory {
   }
 }
 
+function extractStarRating(entry: StoredCampusRating | undefined): number | null {
+  const num = typeof entry === 'number' ? entry : entry?.rating;
+  return typeof num === 'number' && num >= 1 && num <= 5 ? num : null;
+}
+
 export function getUserCampusRating(institutionId: string): number | null {
   const history = readHistory();
-  const val = history.ratings?.[institutionId];
-  return typeof val === 'number' && val >= 1 && val <= 5 ? val : null;
+  return extractStarRating(history.ratings?.[institutionId]);
 }
 
 export function validateRatingSubmission(
@@ -76,14 +82,21 @@ export function validateRatingSubmission(
   return { ok: true };
 }
 
-export function recordRatingSubmission(institutionId: string, rating: number): void {
+export function recordRatingSubmission(
+  institutionId: string,
+  rating: number,
+  reviewId?: string
+): void {
   try {
     const history = readHistory();
     localStorage.setItem(
       RATING_HISTORY_KEY,
       JSON.stringify({
         lastPostAt: Date.now(),
-        ratings: { ...(history.ratings ?? {}), [institutionId]: rating },
+        ratings: {
+          ...(history.ratings ?? {}),
+          [institutionId]: reviewId ? { rating, reviewId } : rating,
+        },
       })
     );
   } catch {
@@ -92,18 +105,25 @@ export function recordRatingSubmission(institutionId: string, rating: number): v
 }
 
 /**
- * If an admin deleted all reviews for a campus in Firestore, clear that campus's
- * local "already rated" lock on fresh server sync so it never gets stuck.
+ * Clears any locally locked campus rating whose Firestore document was deleted
+ * by an admin, on fresh server sync so the form never stays stuck.
  */
-export function pruneDeletedCampusRatings(activeInstitutionIds: Set<string>): void {
+export function pruneDeletedCampusRatings(
+  activeInstitutionIds: Set<string>,
+  activeReviewIds: Set<string>
+): void {
   try {
     const history = readHistory();
     if (!history.ratings) return;
     let changed = false;
-    const nextRatings: Record<string, number> = {};
-    for (const [id, rating] of Object.entries(history.ratings)) {
-      if (activeInstitutionIds.has(id)) {
-        nextRatings[id] = rating;
+    const nextRatings: Record<string, StoredCampusRating> = {};
+    for (const [id, entry] of Object.entries(history.ratings)) {
+      const reviewId = typeof entry === 'object' && entry !== null ? entry.reviewId : undefined;
+      const stillExists = reviewId
+        ? activeReviewIds.has(reviewId)
+        : activeInstitutionIds.has(id);
+      if (stillExists) {
+        nextRatings[id] = entry;
       } else {
         changed = true;
       }
