@@ -91,6 +91,34 @@ export function recordRatingSubmission(institutionId: string, rating: number): v
   }
 }
 
+/**
+ * If an admin deleted all reviews for a campus in Firestore, clear that campus's
+ * local "already rated" lock on fresh server sync so it never gets stuck.
+ */
+export function pruneDeletedCampusRatings(activeInstitutionIds: Set<string>): void {
+  try {
+    const history = readHistory();
+    if (!history.ratings) return;
+    let changed = false;
+    const nextRatings: Record<string, number> = {};
+    for (const [id, rating] of Object.entries(history.ratings)) {
+      if (activeInstitutionIds.has(id)) {
+        nextRatings[id] = rating;
+      } else {
+        changed = true;
+      }
+    }
+    if (changed) {
+      localStorage.setItem(
+        RATING_HISTORY_KEY,
+        JSON.stringify({ ...history, ratings: nextRatings })
+      );
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function isCleanReviewText(authorName?: string, comment?: string): boolean {
   const combined = `${authorName ?? ''} ${comment ?? ''}`.trim();
   if (!combined) return true;

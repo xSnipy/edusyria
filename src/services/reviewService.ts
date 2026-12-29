@@ -5,6 +5,7 @@ import type {
 } from '../types/review';
 import {
   isCleanReviewText,
+  pruneDeletedCampusRatings,
   recordRatingSubmission,
   validateRatingSubmission,
   type RatingRejectionReason,
@@ -166,6 +167,7 @@ async function fetchAllReviewsCached(forceRefresh = false): Promise<StudentRevie
     collected.sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
+    pruneDeletedCampusRatings(new Set(collected.map((r) => r.institutionId)));
     writePersistentCache(collected);
     return collected;
   })();

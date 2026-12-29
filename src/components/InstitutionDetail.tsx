@@ -94,7 +94,10 @@ export function InstitutionDetail({
     if (!dbConnected) return;
     let cancelled = false;
     fetchInstitutionReviews(institution.id, false).then((list) => {
-      if (!cancelled) setReviews(list);
+      if (!cancelled) {
+        setReviews(list);
+        setUserRating(getUserCampusRating(institution.id));
+      }
     });
     return () => {
       cancelled = true;
@@ -174,6 +177,7 @@ export function InstitutionDetail({
     try {
       const list = await fetchInstitutionReviews(institution.id, true);
       setReviews(list);
+      setUserRating(getUserCampusRating(institution.id));
       await onRatingUpdated(false);
     } finally {
       setRefreshing(false);
