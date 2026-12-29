@@ -633,7 +633,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     id: 'uni-svu',
     slug: 'syrian-virtual-university',
     category: 'university',
-    fundingType: 'virtual',
+    fundingType: 'public',
     name: { en: 'Syrian Virtual University (SVU)', ar: 'الجامعة الافتراضية السورية' },
     shortName: 'SVU',
     governorate: 'damascus',

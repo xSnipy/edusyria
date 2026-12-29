@@ -37,22 +37,15 @@ function getDefaultMapView(): { center: [number, number]; zoom: number } {
 
 // Cache reusable base DivIcons by fundingType so marker creation does zero redundant string/icon work
 const SVG_GRAD = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>`;
-const SVG_GLOBE = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`;
 
 function getPinIcon(fundingType: Institution['fundingType'], isSelected: boolean): L.DivIcon {
-  const bg =
-    fundingType === 'private'
-      ? '#0284c7'
-      : fundingType === 'virtual'
-        ? '#d97706'
-        : '#0d9488';
-  const svgIcon = fundingType === 'virtual' ? SVG_GLOBE : SVG_GRAD;
+  const bg = fundingType === 'private' ? '#0284c7' : '#0d9488';
 
   return L.divIcon({
     className: 'edu-pin-wrapper',
     html: `<div class="edu-pin ${
       isSelected ? 'edu-pin--selected' : ''
-    }" style="background:${bg}">${svgIcon}</div>`,
+    }" style="background:${bg}">${SVG_GRAD}</div>`,
     iconSize: [32, 32],
     iconAnchor: [16, 16],
     popupAnchor: [0, -18],
@@ -517,14 +510,6 @@ export function SyriaMap({
               }`}
             />
             {t.legendPrivate}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              className={`h-2.5 w-2.5 rounded-full ${
-                activeFundingTab === 'private' ? 'bg-amber-600/35' : 'bg-amber-600'
-              }`}
-            />
-            {t.legendVirtual}
           </span>
           <span className="inline-flex items-center gap-1 text-slate-400">
             <Compass className="h-3.5 w-3.5" />

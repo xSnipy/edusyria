@@ -21,7 +21,6 @@ export const GOVERNORATES: Record<
 export const FUNDING_LABELS: Record<FundingType, { en: string; ar: string }> = {
   public: { en: 'Public', ar: 'حكومية' },
   private: { en: 'Private', ar: 'خاصة' },
-  virtual: { en: 'Virtual / Public', ar: 'افتراضية / حكومية' },
 };
 
 export const FEE_TIER_LABELS: Record<FeeTier, { en: string; ar: string }> = {
@@ -52,7 +51,6 @@ export const UI_TEXT: Record<Language, Record<string, string>> = {
     tabPrivate: 'Private',
     legendPublic: 'Public',
     legendPrivate: 'Private',
-    legendVirtual: 'Virtual',
     searchPlaceholderUni: 'Search universities, majors, campuses (e.g. Medicine, Hamak)...',
     allGovernorates: 'All Governorates',
     fundingType: 'Type',
@@ -184,7 +182,6 @@ export const UI_TEXT: Record<Language, Record<string, string>> = {
     tabPrivate: 'خاصة',
     legendPublic: 'حكومية',
     legendPrivate: 'خاصة',
-    legendVirtual: 'افتراضية',
     searchPlaceholderUni: 'ابحث عن جامعة، كلية، اختصاص (مثل الطب، الهمك)...',
     allGovernorates: 'كل المحافظات',
     fundingType: 'النوع',

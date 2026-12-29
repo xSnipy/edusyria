@@ -488,7 +488,6 @@ export function CatalogEditorModal({
                         >
                           <option value="public">Public</option>
                           <option value="private">Private</option>
-                          <option value="virtual">Virtual</option>
                         </select>
                       </label>
                       <label className="space-y-1">

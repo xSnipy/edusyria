@@ -1,6 +1,6 @@
 export type Language = 'en' | 'ar';
 
-export type FundingType = 'public' | 'private' | 'virtual';
+export type FundingType = 'public' | 'private';
 
 export type FundingTab = 'all' | 'public' | 'private';
 
