@@ -273,6 +273,9 @@ export function App() {
               institutions={filteredInstitutions}
               selectedInstitution={selectedInstitution}
               onSelectInstitution={handleSelectInstitution}
+              onClearSelection={() => setSelectedId(null)}
+              onOpenDetails={() => setMobileView('list')}
+              isVisible={mobileView === 'map'}
               activeFundingTab={filter.fundingTab}
               activeGovernorate={filter.governorate}
               onSelectGovernorate={handleSelectGovernorateFromMap}
@@ -283,18 +286,18 @@ export function App() {
         </section>
 
         {/* Mobile Floating List / Map Switcher */}
-        <div className="fixed bottom-5 left-1/2 z-[500] -translate-x-1/2 lg:hidden">
-          <div className="flex items-center rounded-full border border-slate-200 bg-slate-900/95 p-1 text-xs font-semibold text-white shadow-lg backdrop-blur-sm dark:border-slate-700 dark:bg-slate-800/95">
+        <div className="fixed bottom-4 left-1/2 z-[500] -translate-x-1/2 lg:hidden">
+          <div className="flex items-center rounded-full border border-slate-200 bg-slate-900/95 p-1 text-sm font-semibold text-white shadow-lg backdrop-blur-sm dark:border-slate-700 dark:bg-slate-800/95">
             <button
               type="button"
               onClick={() => setMobileView('list')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition ${
+              className={`inline-flex items-center gap-2 rounded-full px-5 py-2 transition ${
                 mobileView === 'list'
                   ? 'bg-white text-slate-900'
                   : 'text-slate-200'
               }`}
             >
-              <List className="h-3.5 w-3.5" />
+              <List className="h-4 w-4" />
               <span>{t.listView}</span>
             </button>
             <button
@@ -305,13 +308,13 @@ export function App() {
                   setFocusTrigger((n) => n + 1);
                 }
               }}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition ${
+              className={`inline-flex items-center gap-2 rounded-full px-5 py-2 transition ${
                 mobileView === 'map'
                   ? 'bg-white text-slate-900'
                   : 'text-slate-200'
               }`}
             >
-              <MapIcon className="h-3.5 w-3.5" />
+              <MapIcon className="h-4 w-4" />
               <span>{t.mapView}</span>
             </button>
           </div>

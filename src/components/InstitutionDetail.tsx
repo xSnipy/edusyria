@@ -199,11 +199,11 @@ export function InstitutionDetail({
   return (
     <div className="flex h-full flex-col bg-white dark:bg-slate-900">
       {/* Sticky Top Action Bar */}
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-900 sm:px-4 sm:py-3">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 lg:py-1.5 lg:text-xs"
         >
           <BackIcon className="h-4 w-4" />
           <span>{t.backToList}</span>
@@ -213,7 +213,7 @@ export function InstitutionDetail({
           <button
             type="button"
             onClick={onZoomToPin}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-2 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60 lg:py-1.5"
           >
             <LocateFixed className="h-3.5 w-3.5" />
             <span>{t.zoomOnMap}</span>
@@ -223,7 +223,7 @@ export function InstitutionDetail({
             href={getGoogleMapsDirectionsUrl(institution, language)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-teal-600 dark:hover:bg-teal-500 lg:py-1.5"
             title={t.openInGoogleMaps}
           >
             <Navigation className="h-3.5 w-3.5" />
@@ -233,7 +233,7 @@ export function InstitutionDetail({
           <button
             type="button"
             onClick={() => onToggleCompare(institution.id)}
-            className={`inline-flex items-center justify-center rounded-lg border p-1.5 transition ${
+            className={`inline-flex items-center justify-center rounded-lg border p-2 transition lg:p-1.5 ${
               isCompared
                 ? 'border-teal-300 bg-teal-50 text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
                 : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -241,13 +241,13 @@ export function InstitutionDetail({
             title={isCompared ? t.inCompare : t.addToCompare}
             aria-label={isCompared ? t.inCompare : t.addToCompare}
           >
-            <GitCompareArrows className="h-3.5 w-3.5" />
+            <GitCompareArrows className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
           </button>
 
           <button
             type="button"
             onClick={() => onToggleFavorite(institution.id)}
-            className={`inline-flex items-center justify-center rounded-lg border p-1.5 transition ${
+            className={`inline-flex items-center justify-center rounded-lg border p-2 transition lg:p-1.5 ${
               isFavorite
                 ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-400'
                 : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -256,7 +256,7 @@ export function InstitutionDetail({
             aria-label={isFavorite ? t.saved : t.save}
           >
             <Heart
-              className={`h-3.5 w-3.5 ${isFavorite ? 'fill-rose-500 text-rose-500' : ''}`}
+              className={`h-4 w-4 lg:h-3.5 lg:w-3.5 ${isFavorite ? 'fill-rose-500 text-rose-500' : ''}`}
             />
           </button>
         </div>
@@ -268,7 +268,7 @@ export function InstitutionDetail({
         <section className="space-y-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+              className={`rounded-md px-2 py-0.5 text-xs font-semibold lg:text-[11px] ${
                 isPrivate
                   ? 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
                   : 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'
@@ -276,7 +276,7 @@ export function InstitutionDetail({
             >
               {FUNDING_LABELS[institution.fundingType][language]}
             </span>
-            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300 lg:text-[11px]">
               {t.founded} {institution.foundedYear}
             </span>
           </div>
@@ -285,7 +285,7 @@ export function InstitutionDetail({
             <h1 className="text-xl font-bold leading-snug text-slate-900 dark:text-slate-50">
               {institution.name[language]}
             </h1>
-            <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-sm font-medium text-slate-500 dark:text-slate-400 lg:text-xs">
               {language === 'en' ? institution.name.ar : institution.name.en}
             </p>
           </div>
@@ -293,22 +293,22 @@ export function InstitutionDetail({
           {/* Rating & City Strip */}
           <div className="flex flex-wrap items-center gap-3 pt-0.5">
             {institution.reviewCount > 0 ? (
-              <div className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              <div className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-2.5 py-1 text-sm font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 lg:text-xs">
+                <Star className="h-4 w-4 fill-amber-400 text-amber-400 lg:h-3.5 lg:w-3.5" />
                 <span>{institution.rating.toFixed(1)}</span>
                 <span className="font-normal text-amber-700/80 dark:text-amber-300/80">
                   ({institution.reviewCount.toLocaleString()} {t.reviews})
                 </span>
               </div>
             ) : (
-              <div className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                <Star className="h-3.5 w-3.5 text-slate-400" />
+              <div className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-1 text-sm font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400 lg:text-xs">
+                <Star className="h-4 w-4 text-slate-400 lg:h-3.5 lg:w-3.5" />
                 <span>{t.noReviewsYet}</span>
               </div>
             )}
 
-            <div className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
-              <MapPin className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+            <div className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300 lg:text-xs">
+              <MapPin className="h-4 w-4 text-teal-600 dark:text-teal-400 lg:h-3.5 lg:w-3.5" />
               <span>
                 {institution.city[language]} •{' '}
                 {GOVERNORATES[institution.governorate][language]}
@@ -316,24 +316,24 @@ export function InstitutionDetail({
             </div>
           </div>
 
-          <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 lg:text-sm">
             {institution.briefing[language]}
           </p>
 
           {/* Key Highlights */}
           {institution.highlights.length > 0 && (
-            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 space-y-1.5 dark:border-slate-800 dark:bg-slate-800/50">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                <Sparkles className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 space-y-2 dark:border-slate-800 dark:bg-slate-800/50 lg:p-3 lg:space-y-1.5">
+              <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200 lg:text-xs">
+                <Sparkles className="h-4 w-4 text-teal-600 dark:text-teal-400 lg:h-3.5 lg:w-3.5" />
                 <span>{t.highlights}</span>
               </div>
-              <ul className="space-y-1">
+              <ul className="space-y-1.5 lg:space-y-1">
                 {institution.highlights.map((h, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300"
+                    className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300 lg:text-xs"
                   >
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500 lg:mt-1.5" />
                     <span>{h[language]}</span>
                   </li>
                 ))}
@@ -343,9 +343,9 @@ export function InstitutionDetail({
 
           {/* Other Campuses / Colleges of the same University */}
           {siblingCampuses.length > 0 && (
-            <div className="rounded-xl border border-teal-200/70 bg-teal-50/40 p-3 space-y-2 dark:border-teal-900/70 dark:bg-teal-950/30">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-teal-900 dark:text-teal-300">
-                <Building2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+            <div className="rounded-xl border border-teal-200/70 bg-teal-50/40 p-3.5 space-y-2 dark:border-teal-900/70 dark:bg-teal-950/30 lg:p-3">
+              <div className="flex items-center gap-1.5 text-sm font-semibold text-teal-900 dark:text-teal-300 lg:text-xs">
+                <Building2 className="h-4 w-4 text-teal-600 dark:text-teal-400 lg:h-3.5 lg:w-3.5" />
                 <span>{t.otherCampuses}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -354,7 +354,7 @@ export function InstitutionDetail({
                     key={sibling.id}
                     type="button"
                     onClick={() => onSelectInstitution(sibling)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-teal-800 transition hover:border-teal-600 hover:bg-teal-600 hover:text-white dark:border-teal-800 dark:bg-slate-900 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-teal-800 transition hover:border-teal-600 hover:bg-teal-600 hover:text-white dark:border-teal-800 dark:bg-slate-900 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white lg:py-1 lg:text-[11px]"
                   >
                     <MapPin className="h-3 w-3 shrink-0" />
                     <span>
@@ -370,21 +370,21 @@ export function InstitutionDetail({
         {/* Quick Specs Grid */}
         <section className="grid grid-cols-2 gap-2.5">
           <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800 dark:bg-slate-800/40">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500 lg:text-[11px]">
               <Globe className="h-3.5 w-3.5" />
               <span>{t.languages}</span>
             </div>
-            <p className="mt-1 text-xs font-semibold text-slate-800 dark:text-slate-100">
+            <p className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100 lg:text-xs">
               {langLabels}
             </p>
           </div>
 
           <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800 dark:bg-slate-800/40">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500 lg:text-[11px]">
               <Wallet className="h-3.5 w-3.5" />
               <span>{t.feesOverview}</span>
             </div>
-            <p className="mt-1 text-xs font-semibold text-teal-800 dark:text-teal-300">
+            <p className="mt-1 text-sm font-semibold text-teal-800 dark:text-teal-300 lg:text-xs">
               {FEE_TIER_LABELS[institution.fees.tier][language]}
             </p>
           </div>
@@ -393,11 +393,11 @@ export function InstitutionDetail({
         {/* Tuition & Fees Breakdown */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
               <Wallet className="h-4 w-4 text-teal-600 dark:text-teal-400" />
               <span>{t.feesOverview}</span>
             </h2>
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300 lg:px-2 lg:text-[11px]">
               {institution.fees.summary[language]}
             </span>
           </div>
@@ -407,11 +407,11 @@ export function InstitutionDetail({
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {institution.fees.annualRangeSyp && (
                 <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/70">
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 lg:text-[11px]">
                     {t.feesSyp}
                   </div>
                   <div
-                    className="mt-0.5 text-xs font-bold text-slate-900 dark:text-slate-100"
+                    className="mt-0.5 text-sm font-bold text-slate-900 dark:text-slate-100 lg:text-xs"
                     dir={
                       language === 'ar' &&
                       !/\d/.test(institution.fees.annualRangeSyp)
@@ -425,11 +425,11 @@ export function InstitutionDetail({
               )}
               {institution.fees.annualRangeUsd && (
                 <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/70">
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 lg:text-[11px]">
                     {t.feesUsd}
                   </div>
                   <div
-                    className="mt-0.5 text-xs font-bold text-slate-900 dark:text-slate-100"
+                    className="mt-0.5 text-sm font-bold text-slate-900 dark:text-slate-100 lg:text-xs"
                     dir="ltr"
                   >
                     {institution.fees.annualRangeUsd}
@@ -439,11 +439,11 @@ export function InstitutionDetail({
             </div>
           )}
 
-          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 lg:text-xs">
             {institution.fees.notes[language]}
           </p>
 
-          <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
+          <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs text-slate-500 dark:bg-slate-800/60 dark:text-slate-400 lg:text-[11px]">
             <Info className="h-3.5 w-3.5 shrink-0 text-slate-400" />
             <span>
               {institution.dataStatus === 'official-info'
@@ -455,11 +455,11 @@ export function InstitutionDetail({
 
         {/* Admission & Acceptance */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
+          <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
             <GraduationCap className="h-4 w-4 text-teal-600 dark:text-teal-400" />
             <span>{t.admissionReq}</span>
           </h2>
-          <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+          <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 lg:text-xs">
             {institution.admissionNote[language]}
           </p>
         </section>
@@ -467,7 +467,7 @@ export function InstitutionDetail({
         {/* Majors Offered */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
               <BookOpen className="h-4 w-4 text-teal-600 dark:text-teal-400" />
               <span>
                 {t.majorsOffered} ({institution.majorsOrTracks.length})
@@ -477,13 +477,13 @@ export function InstitutionDetail({
 
           {institution.majorsOrTracks.length > 4 && (
             <div className="relative">
-              <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+              <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500 lg:start-2.5 lg:h-3.5 lg:w-3.5" />
               <input
                 type="text"
                 value={majorSearch}
                 onChange={(e) => setMajorSearch(e.target.value)}
                 placeholder={t.searchMajors}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pe-3 ps-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pe-3 ps-9 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 lg:py-1.5 lg:ps-8 lg:text-xs"
               />
             </div>
           )}
@@ -495,15 +495,15 @@ export function InstitutionDetail({
                 className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-800/50"
               >
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                  <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 lg:text-xs">
                     {item.name[language]}
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 lg:text-[11px]">
                     {item.degreeOrStage[language]}
                   </div>
                 </div>
                 {item.durationYears && (
-                  <span className="shrink-0 rounded-md border border-slate-200/80 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="shrink-0 rounded-md border border-slate-200/80 bg-white px-2 py-0.5 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 lg:text-[11px]">
                     {item.durationYears} {t.durationYears}
                   </span>
                 )}
@@ -515,14 +515,14 @@ export function InstitutionDetail({
         {/* Campus & Facilities */}
         {institution.facilities.length > 0 && (
           <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
               {t.facilities}
             </h2>
             <div className="flex flex-wrap gap-1.5">
               {institution.facilities.map((fac, idx) => (
                 <span
                   key={idx}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 lg:text-xs"
                 >
                   {fac[language]}
                 </span>
@@ -533,12 +533,12 @@ export function InstitutionDetail({
 
         {/* Contact Details */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
+          <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
             <Phone className="h-4 w-4 text-teal-600 dark:text-teal-400" />
             <span>{t.contactDetails}</span>
           </h2>
 
-          <div className="space-y-2.5 text-xs">
+          <div className="space-y-2.5 text-sm lg:text-xs">
             {/* Phone numbers */}
             {institution.contact.phones.length > 0 ? (
               institution.contact.phones.map((phone) => (
@@ -642,11 +642,11 @@ export function InstitutionDetail({
         {/* Student Rating (1–5 ★) + Optional Short Comment */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
               <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
               <span>{t.studentReviews}</span>
               {institution.reviewCount > 0 && (
-                <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">
+                <span className="text-sm font-semibold text-amber-700 dark:text-amber-300 lg:text-xs">
                   ({institution.rating.toFixed(1)} • {institution.reviewCount})
                 </span>
               )}
@@ -657,11 +657,11 @@ export function InstitutionDetail({
                 type="button"
                 onClick={handleRefresh}
                 disabled={refreshing}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 lg:px-2 lg:py-1 lg:text-[11px]"
                 title={t.refreshReviews}
               >
                 <RefreshCw
-                  className={`h-3 w-3 ${refreshing ? 'animate-spin' : ''}`}
+                  className={`h-3.5 w-3.5 lg:h-3 lg:w-3 ${refreshing ? 'animate-spin' : ''}`}
                 />
                 <span>{t.refreshReviews}</span>
               </button>
@@ -669,7 +669,7 @@ export function InstitutionDetail({
           </div>
 
           {!dbConnected ? (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/80 p-3 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
+            <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/80 p-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300 lg:text-xs">
               {t.dbNotConnectedNotice}
             </div>
           ) : (
@@ -679,14 +679,14 @@ export function InstitutionDetail({
                 className="space-y-2.5 rounded-xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-800/50"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
+                  <span className="text-sm font-medium text-slate-700 dark:text-slate-200 lg:text-xs">
                     {userRating !== null
                       ? `${t.yourRatingSaved}: ${userRating} ★`
                       : t.rateThisCampus}
                   </span>
 
                   <div
-                    className="flex items-center gap-1"
+                    className="flex items-center gap-1.5 lg:gap-1"
                     onMouseLeave={() => setHoveredStar(0)}
                     role="group"
                     aria-label={t.rateThisCampus}
@@ -700,11 +700,11 @@ export function InstitutionDetail({
                           if (userRating === null) setHoveredStar(star);
                         }}
                         onClick={() => setSelectedStar(star)}
-                        className="rounded-md p-0.5 transition hover:scale-110 disabled:cursor-default disabled:hover:scale-100"
+                        className="rounded-md p-1 transition hover:scale-110 disabled:cursor-default disabled:hover:scale-100 lg:p-0.5"
                         aria-label={`${star} stars`}
                       >
                         <Star
-                          className={`h-5 w-5 transition ${
+                          className={`h-6 w-6 transition lg:h-5 lg:w-5 ${
                             star <= displayStars
                               ? 'fill-amber-400 text-amber-400'
                               : 'text-slate-300 dark:text-slate-600'
@@ -723,7 +723,7 @@ export function InstitutionDetail({
                       value={commentInput}
                       onChange={(e) => setCommentInput(e.target.value)}
                       placeholder={t.commentPlaceholder}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
                     />
 
                     <div className="flex items-center gap-2">
@@ -733,14 +733,14 @@ export function InstitutionDetail({
                         value={authorName}
                         onChange={(e) => setAuthorName(e.target.value)}
                         placeholder={t.yourNameOptional}
-                        className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                        className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
                       />
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50 lg:px-3 lg:py-1.5 lg:text-xs"
                       >
-                        <Send className="h-3 w-3" />
+                        <Send className="h-3.5 w-3.5 lg:h-3 lg:w-3" />
                         <span>{submitting ? t.submittingReview : t.submitReview}</span>
                       </button>
                     </div>
@@ -748,12 +748,12 @@ export function InstitutionDetail({
                 )}
 
                 {ratingStatus === 'success' && (
-                  <span className="block text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="block text-xs font-medium text-emerald-700 dark:text-emerald-400 lg:text-[11px]">
                     {t.ratingPosted}
                   </span>
                 )}
                 {ratingStatus === 'error' && (
-                  <span className="block text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                  <span className="block text-xs font-medium text-rose-600 dark:text-rose-400 lg:text-[11px]">
                     {ratingErrorMsg || t.ratingError}
                   </span>
                 )}
@@ -767,15 +767,15 @@ export function InstitutionDetail({
                       className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 space-y-1 dark:border-slate-800 dark:bg-slate-800/40"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 lg:text-xs">
                           {rev.authorName || t.anonymousStudent}
                         </span>
-                        <span className="inline-flex items-center gap-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">
-                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                        <span className="inline-flex items-center gap-0.5 text-sm font-bold text-amber-700 dark:text-amber-300 lg:text-xs">
+                          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400 lg:h-3 lg:w-3" />
                           {rev.rating}
                         </span>
                       </div>
-                      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 lg:text-xs">
                         {rev.comment}
                       </p>
                     </div>

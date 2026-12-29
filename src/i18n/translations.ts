@@ -137,6 +137,7 @@ export const UI_TEXT: Record<Language, Record<string, string>> = {
     anonymousStudent: 'Student',
     refreshReviews: 'Refresh',
     dbNotConnectedNotice: 'Database not connected yet — add your Firebase config to enable live student ratings.',
+    viewDetails: 'View details',
   },
   ar: {
     brandName: 'EduSyria',
@@ -231,5 +232,6 @@ export const UI_TEXT: Record<Language, Record<string, string>> = {
     anonymousStudent: 'طالب',
     refreshReviews: 'تحديث',
     dbNotConnectedNotice: 'قاعدة البيانات غير مربوطة بعد — أضف إعدادات Firebase لتفعيل التقييمات المباشرة.',
+    viewDetails: 'عرض التفاصيل',
   },
 };
