@@ -1,10 +1,21 @@
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FilterSidebar } from './components/FilterSidebar';
 import { Header, type ThemeMode } from './components/Header';
 import type { MobileSheetSnap } from './components/SyriaMap';
-import { SYRIA_INSTITUTIONS } from './data/syriaInstitutions';
 import { UI_TEXT } from './i18n/translations';
+import {
+  isAdminUser,
+  signInWithGmailPopup,
+  signOutAccount,
+  subscribeAuthState,
+  type AuthUser,
+} from './services/authService';
+import {
+  fetchCatalogFromFirestore,
+  getInitialCatalogSync,
+  type CatalogLoadResult,
+} from './services/catalogService';
 import {
   filterInstitutions,
   getFundingTabCounts,
@@ -29,6 +40,11 @@ const InstitutionDetail = lazy(() =>
 );
 const CompareModal = lazy(() =>
   import('./components/CompareModal').then((m) => ({ default: m.CompareModal }))
+);
+const CatalogEditorModal = lazy(() =>
+  import('./components/CatalogEditorModal').then((m) => ({
+    default: m.CatalogEditorModal,
+  }))
 );
 
 const INITIAL_FILTER: InstitutionFilter = {
@@ -79,11 +95,22 @@ export function App() {
     return new Set();
   });
 
+  const [catalog, setCatalog] = useState<CatalogLoadResult>(() =>
+    getInitialCatalogSync()
+  );
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [editorModal, setEditorModal] = useState<{
+    mode: 'suggest' | 'admin';
+    institutionId: string | null;
+  } | null>(null);
+
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
   const [reviewStats, setReviewStats] = useState<Map<string, ReviewStats>>(
     () => new Map()
   );
+
+  const isAdmin = useMemo(() => isAdminUser(authUser), [authUser]);
 
   const refreshReviewStats = async (forceRefresh = false) => {
     const map = await fetchAllReviewStats(forceRefresh);
@@ -92,12 +119,29 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
+    fetchCatalogFromFirestore(false).then((res) => {
+      if (!cancelled) setCatalog(res);
+    });
     fetchAllReviewStats(false).then((map) => {
       if (!cancelled) setReviewStats(map);
     });
+    const unsubAuth = subscribeAuthState((user) => {
+      if (!cancelled) setAuthUser(user);
+    });
     return () => {
       cancelled = true;
+      unsubAuth();
     };
+  }, []);
+
+  const handleSignIn = useCallback(async (): Promise<AuthUser | null> => {
+    const user = await signInWithGmailPopup();
+    setAuthUser(user);
+    return user;
+  }, []);
+
+  const handleSignOut = useCallback(() => {
+    void signOutAccount().then(() => setAuthUser(null));
   }, []);
 
   // Sync HTML dir/lang attributes for seamless RTL/LTR
@@ -125,24 +169,34 @@ export function App() {
     }
   }, [favoriteIds]);
 
-  const fundingTabCounts = useMemo(() => getFundingTabCounts(), []);
+  const fundingTabCounts = useMemo(
+    () => getFundingTabCounts(catalog.items),
+    [catalog.items]
+  );
 
   const filteredInstitutions = useMemo(
-    () => filterInstitutions(filter, favoriteIds, language, reviewStats),
-    [filter, favoriteIds, language, reviewStats]
+    () =>
+      filterInstitutions(
+        catalog.items,
+        filter,
+        favoriteIds,
+        language,
+        reviewStats
+      ),
+    [catalog.items, filter, favoriteIds, language, reviewStats]
   );
 
   const selectedInstitution = useMemo(
-    () => getInstitutionById(selectedId, reviewStats),
-    [selectedId, reviewStats]
+    () => getInstitutionById(catalog.items, selectedId, reviewStats),
+    [catalog.items, selectedId, reviewStats]
   );
 
   const compareItems = useMemo(
     () =>
       compareIds
-        .map((id) => getInstitutionById(id, reviewStats))
+        .map((id) => getInstitutionById(catalog.items, id, reviewStats))
         .filter((item): item is Institution => item !== null),
-    [compareIds, reviewStats]
+    [catalog.items, compareIds, reviewStats]
   );
 
   const handleChangeFilter = (patch: Partial<InstitutionFilter>) => {
@@ -256,7 +310,14 @@ export function App() {
         }
         compareCount={compareIds.length}
         onOpenCompare={() => setCompareOpen(true)}
-        totalCount={SYRIA_INSTITUTIONS.length}
+        totalCount={catalog.items.length}
+        authUser={authUser}
+        isAdmin={isAdmin}
+        onSignIn={() => void handleSignIn().catch(() => {})}
+        onSignOut={handleSignOut}
+        onOpenAdmin={() =>
+          setEditorModal({ mode: 'admin', institutionId: selectedId })
+        }
       />
 
       {/* Main Split Workspace (Google Maps mobile sheet + desktop side-by-side) */}
@@ -364,6 +425,17 @@ export function App() {
                   key={selectedInstitution.id}
                   language={language}
                   institution={selectedInstitution}
+                  allInstitutions={catalog.items}
+                  authUser={authUser}
+                  isAdmin={isAdmin}
+                  onSignIn={handleSignIn}
+                  onSignOut={handleSignOut}
+                  onOpenSuggestEdit={(id) =>
+                    setEditorModal({ mode: 'suggest', institutionId: id })
+                  }
+                  onOpenAdminEdit={(id) =>
+                    setEditorModal({ mode: 'admin', institutionId: id })
+                  }
                   onBack={() => setSelectedId(null)}
                   onZoomToPin={() => {
                     setMobileSheetSnap('half');
@@ -383,6 +455,7 @@ export function App() {
                 filter={filter}
                 onChangeFilter={handleChangeFilter}
                 onResetFilters={handleResetFilters}
+                allInstitutions={catalog.items}
                 institutions={filteredInstitutions}
                 fundingTabCounts={fundingTabCounts}
                 selectedId={selectedId}
@@ -407,6 +480,26 @@ export function App() {
             onRemoveItem={handleToggleCompare}
             onClearAll={() => setCompareIds([])}
             onSelectInstitution={handleSelectInstitution}
+          />
+        </Suspense>
+      )}
+
+      {editorModal && (
+        <Suspense fallback={null}>
+          <CatalogEditorModal
+            key={`${editorModal.mode}:${editorModal.institutionId ?? 'root'}`}
+            language={language}
+            mode={editorModal.mode}
+            isOpen={Boolean(editorModal)}
+            onClose={() => setEditorModal(null)}
+            catalogItems={catalog.items}
+            catalogSource={catalog.source}
+            initialInstitutionId={editorModal.institutionId}
+            authUser={authUser}
+            onSignIn={handleSignIn}
+            onCatalogUpdated={(nextItems) =>
+              setCatalog({ items: nextItems, source: 'firestore' })
+            }
           />
         </Suspense>
       )}

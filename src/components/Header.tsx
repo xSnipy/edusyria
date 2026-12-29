@@ -3,10 +3,14 @@ import {
   GitCompareArrows,
   GraduationCap,
   Languages,
+  LogIn,
+  LogOut,
   Moon,
+  ShieldCheck,
   Sun,
 } from 'lucide-react';
 import { UI_TEXT } from '../i18n/translations';
+import type { AuthUser } from '../services/authService';
 import type { Language } from '../types/institution';
 
 export type ThemeMode = 'light' | 'dark';
@@ -23,6 +27,11 @@ interface HeaderProps {
   compareCount: number;
   onOpenCompare: () => void;
   totalCount: number;
+  authUser: AuthUser | null;
+  isAdmin: boolean;
+  onSignIn: () => void;
+  onSignOut: () => void;
+  onOpenAdmin: () => void;
 }
 
 export function Header({
@@ -37,6 +46,11 @@ export function Header({
   compareCount,
   onOpenCompare,
   totalCount,
+  authUser,
+  isAdmin,
+  onSignIn,
+  onSignOut,
+  onOpenAdmin,
 }: HeaderProps) {
   const t = UI_TEXT[language];
 
@@ -125,6 +139,48 @@ export function Header({
             </span>
           )}
         </button>
+
+        {/* Admin Catalog Editor (only visible to signed-in Admin Gmail) */}
+        {isAdmin && (
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-2 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300 sm:py-1.5"
+            title={t.adminPanel}
+          >
+            <ShieldCheck className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+            <span className="hidden md:inline">{t.adminPanel}</span>
+          </button>
+        )}
+
+        {/* Gmail Account Button */}
+        {authUser ? (
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:px-2.5 sm:py-1.5"
+            title={`${t.signedInAs} ${authUser.email} — ${t.signOut}`}
+          >
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-teal-600 text-[10px] font-bold text-white">
+              {authUser.displayName.charAt(0).toUpperCase()}
+            </span>
+            <span className="hidden max-w-[90px] truncate md:inline">
+              {authUser.displayName}
+            </span>
+            <LogOut className="h-3.5 w-3.5 text-slate-400" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={onSignIn}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:px-2.5 sm:py-1.5"
+            title={t.signInWithGmail}
+            aria-label={t.signInWithGmail}
+          >
+            <LogIn className="h-4 w-4 text-teal-600 dark:text-teal-400 sm:h-3.5 sm:w-3.5" />
+            <span className="hidden md:inline">Gmail</span>
+          </button>
+        )}
 
         {/* Language Toggle */}
         <button

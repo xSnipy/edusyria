@@ -1,4 +1,3 @@
-import { SYRIA_INSTITUTIONS } from '../data/syriaInstitutions';
 import { GOVERNORATES } from '../i18n/translations';
 import type {
   FeeTier,
@@ -16,11 +15,9 @@ const FEE_RANK: Record<FeeTier, number> = {
   high: 3,
 };
 
-// Precomputed search index for instant, zero-lag client filtering (mobile-ready pattern)
-const SEARCH_INDEX = new Map<string, string>();
-for (const inst of SYRIA_INSTITUTIONS) {
+function buildSearchText(inst: Institution): string {
   const gov = GOVERNORATES[inst.governorate];
-  const tokens = [
+  return [
     inst.name.en,
     inst.name.ar,
     inst.shortName ?? '',
@@ -36,18 +33,19 @@ for (const inst of SYRIA_INSTITUTIONS) {
   ]
     .join(' ')
     .toLowerCase();
-  SEARCH_INDEX.set(inst.id, tokens);
 }
 
-export function getFundingTabCounts(): Record<FundingTab, number> {
+export function getFundingTabCounts(
+  institutions: Institution[]
+): Record<FundingTab, number> {
   let publicCount = 0;
   let privateCount = 0;
-  for (const item of SYRIA_INSTITUTIONS) {
+  for (const item of institutions) {
     if (item.fundingType === 'private') privateCount++;
     else publicCount++;
   }
   return {
-    all: SYRIA_INSTITUTIONS.length,
+    all: institutions.length,
     public: publicCount,
     private: privateCount,
   };
@@ -70,11 +68,12 @@ export function applyLiveReviewStats(
 }
 
 export function getInstitutionById(
+  institutions: Institution[],
   id: string | null,
   statsMap?: Map<string, ReviewStats>
 ): Institution | null {
   if (!id) return null;
-  const found = SYRIA_INSTITUTIONS.find((item) => item.id === id) ?? null;
+  const found = institutions.find((item) => item.id === id) ?? null;
   if (!found) return null;
   const live = statsMap?.get(found.id);
   return live
@@ -82,9 +81,12 @@ export function getInstitutionById(
     : found;
 }
 
-export function getSiblingCampuses(institution: Institution): Institution[] {
+export function getSiblingCampuses(
+  institutions: Institution[],
+  institution: Institution
+): Institution[] {
   if (!institution.parentGroupId) return [];
-  return SYRIA_INSTITUTIONS.filter(
+  return institutions.filter(
     (item) =>
       item.parentGroupId === institution.parentGroupId &&
       item.id !== institution.id
@@ -92,6 +94,7 @@ export function getSiblingCampuses(institution: Institution): Institution[] {
 }
 
 export function filterInstitutions(
+  institutions: Institution[],
   filter: InstitutionFilter,
   favoriteIds: Set<string>,
   language: Language,
@@ -100,8 +103,8 @@ export function filterInstitutions(
   const query = filter.search.trim().toLowerCase();
 
   const source = statsMap
-    ? applyLiveReviewStats(SYRIA_INSTITUTIONS, statsMap)
-    : SYRIA_INSTITUTIONS;
+    ? applyLiveReviewStats(institutions, statsMap)
+    : institutions;
 
   const filtered = source.filter((inst) => {
     if (filter.fundingTab === 'public' && inst.fundingType === 'private') return false;
@@ -112,7 +115,7 @@ export function filterInstitutions(
     if (filter.favoritesOnly && !favoriteIds.has(inst.id)) return false;
 
     if (query.length > 0) {
-      const hay = SEARCH_INDEX.get(inst.id) ?? '';
+      const hay = buildSearchText(inst);
       const parts = query.split(/\s+/);
       for (const part of parts) {
         if (!hay.includes(part)) return false;
@@ -142,9 +145,9 @@ export function filterInstitutions(
   });
 }
 
-export function getAvailableGovernorates() {
+export function getAvailableGovernorates(institutions: Institution[]) {
   const set = new Set<Institution['governorate']>();
-  for (const inst of SYRIA_INSTITUTIONS) {
+  for (const inst of institutions) {
     set.add(inst.governorate);
   }
   return Array.from(set);

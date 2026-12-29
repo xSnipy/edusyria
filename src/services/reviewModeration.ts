@@ -47,10 +47,11 @@ export function getUserCampusRating(institutionId: string): number | null {
 export function validateRatingSubmission(
   institutionId: string,
   authorName: string,
-  comment: string
+  comment: string,
+  allowOverwrite = false
 ): { ok: true } | { ok: false; reason: RatingRejectionReason } {
   const history = readHistory();
-  if (history.ratings?.[institutionId]) {
+  if (!allowOverwrite && history.ratings?.[institutionId]) {
     return { ok: false, reason: 'already-rated' };
   }
   if (history.lastPostAt && Date.now() - history.lastPostAt < GLOBAL_COOLDOWN_MS) {
@@ -134,6 +135,21 @@ export function pruneDeletedCampusRatings(
         JSON.stringify({ ...history, ratings: nextRatings })
       );
     }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function clearCampusRatingHistory(institutionId: string): void {
+  try {
+    const history = readHistory();
+    if (!history.ratings || !(institutionId in history.ratings)) return;
+    const nextRatings = { ...history.ratings };
+    delete nextRatings[institutionId];
+    localStorage.setItem(
+      RATING_HISTORY_KEY,
+      JSON.stringify({ ...history, ratings: nextRatings })
+    );
   } catch {
     // ignore storage errors
   }

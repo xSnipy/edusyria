@@ -3,43 +3,76 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Block all other collections by default so attackers cannot create arbitrary data
+    // Replace YOUR_ADMIN_GMAIL@gmail.com below with your exact Gmail address before clicking Publish!
+    function isSignedInGmail() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedInGmail()
+        && request.auth.token.email == 'YOUR_ADMIN_GMAIL@gmail.com';
+    }
+
+    // Deny all unknown collections by default
     match /{document=**} {
       allow read, write: if false;
     }
 
+    // Single-document Syrian university catalog (1 read per user, Admin-only edits)
+    match /catalog/universities {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasAll(['itemsJson', 'count', 'updatedAt', 'updatedBy'])
+        && request.resource.data.itemsJson is string
+        && request.resource.data.count is int;
+    }
+
+    // Verified Gmail reviews: max 1 document per Gmail user per campus via ID `${institutionId}_${uid}`
     match /reviews/{reviewId} {
-      // Public read access for campus ratings & comments
       allow read: if true;
 
-      // Strictly validated create-only rule:
-      // - Required fields: institutionId, rating (int 1..5), createdAt (timestamp)
-      // - Optional fields only: authorName (<=40 chars), comment (<=400 chars), no links
-      // - Rejects extra/unknown fields, oversized payloads, invalid ratings, and arbitrary IDs
-      // (To pause/freeze all public writes completely, change this to: allow create: if false;)
-      allow create: if
-        reviewId.size() <= 40 &&
-        request.resource.data.keys().hasAll(['institutionId', 'rating', 'createdAt']) &&
-        request.resource.data.keys().hasOnly(['institutionId', 'rating', 'createdAt', 'authorName', 'comment']) &&
-        request.resource.data.institutionId is string &&
-        request.resource.data.institutionId.matches('^[a-z0-9-]{3,80}$') &&
-        request.resource.data.rating is int &&
-        request.resource.data.rating >= 1 &&
-        request.resource.data.rating <= 5 &&
-        request.resource.data.createdAt is timestamp &&
-        (!('authorName' in request.resource.data) || (
+      allow create, update: if isSignedInGmail()
+        && reviewId == (request.resource.data.institutionId + '_' + request.auth.uid)
+        && request.resource.data.keys().hasAll(['institutionId', 'authorUid', 'rating', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['institutionId', 'authorUid', 'authorName', 'rating', 'comment', 'createdAt'])
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.institutionId is string
+        && request.resource.data.institutionId.matches('^[a-z0-9-]{3,80}$')
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.createdAt is timestamp
+        && (!('authorName' in request.resource.data) || (
           request.resource.data.authorName is string &&
           request.resource.data.authorName.size() <= 40 &&
           !request.resource.data.authorName.matches('(?is).*(https?://|www\\.|t\\.me/|wa\\.me/).*')
-        )) &&
-        (!('comment' in request.resource.data) || (
+        ))
+        && (!('comment' in request.resource.data) || (
           request.resource.data.comment is string &&
           request.resource.data.comment.size() <= 400 &&
           !request.resource.data.comment.matches('(?is).*(https?://|www\\.|t\\.me/|wa\\.me/).*')
         ));
 
-      // Never allow anyone on the internet to edit or delete existing reviews
-      allow update, delete: if false;
+      // Users can delete their own review; Admin can delete any review
+      allow delete: if isAdmin()
+        || (isSignedInGmail() && resource.data.authorUid == request.auth.uid);
+    }
+
+    // Community fix suggestions: any signed-in Gmail user can submit; only Admin can read/manage
+    match /edit_suggestions/{suggestionId} {
+      allow create: if isSignedInGmail()
+        && request.resource.data.keys().hasAll(['institutionId', 'institutionName', 'field', 'suggestedValue', 'authorUid', 'authorName', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['institutionId', 'institutionName', 'field', 'suggestedValue', 'note', 'authorUid', 'authorName', 'authorEmail', 'createdAt'])
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.institutionId is string
+        && request.resource.data.suggestedValue is string
+        && request.resource.data.suggestedValue.size() >= 3
+        && request.resource.data.suggestedValue.size() <= 600
+        && request.resource.data.createdAt is timestamp
+        && !request.resource.data.suggestedValue.matches('(?is).*(https?://|www\\.|t\\.me/|wa\\.me/).*');
+
+      allow read, update, delete: if isAdmin();
     }
   }
 }

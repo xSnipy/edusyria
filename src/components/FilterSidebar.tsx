@@ -36,6 +36,7 @@ interface FilterSidebarProps {
   filter: InstitutionFilter;
   onChangeFilter: (patch: Partial<InstitutionFilter>) => void;
   onResetFilters: () => void;
+  allInstitutions: Institution[];
   institutions: Institution[];
   fundingTabCounts: Record<FundingTab, number>;
   selectedId: string | null;
@@ -67,6 +68,7 @@ export function FilterSidebar({
   filter,
   onChangeFilter,
   onResetFilters,
+  allInstitutions,
   institutions,
   fundingTabCounts,
   selectedId,
@@ -79,7 +81,7 @@ export function FilterSidebar({
   const t = UI_TEXT[language];
   const [showMoreFilters, setShowMoreFilters] = useState(false);
 
-  const availableGovernorates = getAvailableGovernorates();
+  const availableGovernorates = getAvailableGovernorates(allInstitutions);
 
   const hasActiveFilters =
     filter.search.trim() !== '' ||

@@ -13,15 +13,18 @@ import {
   Heart,
   Info,
   LocateFixed,
+  LogIn,
   Mail,
   MapPin,
   Navigation,
+  Pencil,
   Phone,
   RefreshCw,
   Search,
   Send,
   Sparkles,
   Star,
+  Trash2,
   Wallet,
 } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
@@ -32,6 +35,7 @@ import {
   UI_TEXT,
   localizeFeeRange,
 } from '../i18n/translations';
+import type { AuthUser } from '../services/authService';
 import {
   getGoogleMapsCoordinatesUrl,
   getGoogleMapsDirectionsUrl,
@@ -40,6 +44,7 @@ import {
 import { getUserCampusRating } from '../services/reviewModeration';
 import {
   RatingValidationError,
+  deleteMyCampusReview,
   fetchInstitutionReviews,
   isDatabaseConfigured,
   submitCampusReview,
@@ -50,6 +55,13 @@ import type { StudentReview } from '../types/review';
 interface InstitutionDetailProps {
   language: Language;
   institution: Institution;
+  allInstitutions: Institution[];
+  authUser: AuthUser | null;
+  isAdmin: boolean;
+  onSignIn: () => Promise<AuthUser | null>;
+  onSignOut: () => void;
+  onOpenSuggestEdit: (institutionId: string) => void;
+  onOpenAdminEdit: (institutionId: string) => void;
   onBack: () => void;
   onZoomToPin: () => void;
   onSelectInstitution: (inst: Institution) => void;
@@ -63,6 +75,13 @@ interface InstitutionDetailProps {
 export function InstitutionDetail({
   language,
   institution,
+  allInstitutions,
+  authUser,
+  isAdmin,
+  onSignIn,
+  onSignOut,
+  onOpenSuggestEdit,
+  onOpenAdminEdit,
   onBack,
   onZoomToPin,
   onSelectInstitution,
@@ -84,11 +103,17 @@ export function InstitutionDetail({
   );
   const [reviews, setReviews] = useState<StudentReview[]>([]);
   const [submitting, setSubmitting] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [ratingStatus, setRatingStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [ratingStatus, setRatingStatus] = useState<'idle' | 'success' | 'deleted' | 'error'>('idle');
   const [ratingErrorMsg, setRatingErrorMsg] = useState('');
 
   const dbConnected = isDatabaseConfigured();
+
+  const myExistingReview = useMemo(
+    () => (authUser ? reviews.find((r) => r.authorUid === authUser.uid) ?? null : null),
+    [reviews, authUser]
+  );
 
   useEffect(() => {
     if (!dbConnected) return;
@@ -96,18 +121,22 @@ export function InstitutionDetail({
     fetchInstitutionReviews(institution.id, false).then((list) => {
       if (!cancelled) {
         setReviews(list);
-        setUserRating(getUserCampusRating(institution.id));
+        const mine = authUser
+          ? list.find((r) => r.authorUid === authUser.uid)
+          : undefined;
+        setUserRating(mine ? mine.rating : getUserCampusRating(institution.id));
       }
     });
     return () => {
       cancelled = true;
     };
-  }, [institution.id, dbConnected]);
+  }, [institution.id, dbConnected, authUser]);
+
   const BackIcon = language === 'ar' ? ArrowRight : ArrowLeft;
   const isPrivate = institution.fundingType === 'private';
   const siblingCampuses = useMemo(
-    () => getSiblingCampuses(institution),
-    [institution]
+    () => getSiblingCampuses(allInstitutions, institution),
+    [allInstitutions, institution]
   );
 
   const filteredMajors = useMemo(() => {
@@ -132,21 +161,59 @@ export function InstitutionDetail({
     }
   };
 
+  const triggerGmailPopup = async (): Promise<AuthUser | null> => {
+    if (authUser) return authUser;
+    if (signingIn) return null;
+    setSigningIn(true);
+    setRatingStatus('idle');
+    setRatingErrorMsg('');
+    try {
+      return await onSignIn();
+    } catch (err) {
+      setRatingStatus('error');
+      setRatingErrorMsg(
+        err instanceof Error ? err.message : t.ratingError
+      );
+      return null;
+    } finally {
+      setSigningIn(false);
+    }
+  };
+
+  const handleStarClick = async (star: number) => {
+    if (submitting || userRating !== null) return;
+    setSelectedStar(star);
+    if (!authUser) {
+      await triggerGmailPopup();
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!dbConnected || submitting || userRating !== null) return;
+    if (!dbConnected || submitting) return;
     setSubmitting(true);
     setRatingStatus('idle');
     setRatingErrorMsg('');
     try {
-      const created = await submitCampusReview({
-        institutionId: institution.id,
-        rating: selectedStar,
-        authorName,
-        comment: commentInput,
-      });
+      const user = authUser ?? (await triggerGmailPopup());
+      if (!user) {
+        setSubmitting(false);
+        return;
+      }
+      const created = await submitCampusReview(
+        {
+          institutionId: institution.id,
+          rating: selectedStar,
+          authorName: authorName || user.displayName,
+          comment: commentInput,
+        },
+        user
+      );
       setUserRating(selectedStar);
-      setReviews((prev) => [created, ...prev]);
+      setReviews((prev) => [
+        created,
+        ...prev.filter((r) => r.id !== created.id),
+      ]);
       setAuthorName('');
       setCommentInput('');
       setRatingStatus('success');
@@ -164,8 +231,29 @@ export function InstitutionDetail({
         };
         setRatingErrorMsg(msgMap[err.reason] ?? t.ratingError);
       } else {
-        setRatingErrorMsg(t.ratingError);
+        setRatingErrorMsg(err instanceof Error ? err.message : t.ratingError);
       }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDeleteMyReview = async () => {
+    if (!authUser || submitting) return;
+    setSubmitting(true);
+    setRatingStatus('idle');
+    setRatingErrorMsg('');
+    try {
+      await deleteMyCampusReview(institution.id, authUser);
+      setUserRating(null);
+      setReviews((prev) =>
+        prev.filter((r) => r.authorUid !== authUser.uid)
+      );
+      setRatingStatus('deleted');
+      await onRatingUpdated(false);
+    } catch {
+      setRatingStatus('error');
+      setRatingErrorMsg(t.ratingError);
     } finally {
       setSubmitting(false);
     }
@@ -177,7 +265,10 @@ export function InstitutionDetail({
     try {
       const list = await fetchInstitutionReviews(institution.id, true);
       setReviews(list);
-      setUserRating(getUserCampusRating(institution.id));
+      const mine = authUser
+        ? list.find((r) => r.authorUid === authUser.uid)
+        : undefined;
+      setUserRating(mine ? mine.rating : getUserCampusRating(institution.id));
       await onRatingUpdated(false);
     } finally {
       setRefreshing(false);
@@ -242,6 +333,22 @@ export function InstitutionDetail({
             aria-label={isCompared ? t.inCompare : t.addToCompare}
           >
             <GitCompareArrows className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              isAdmin
+                ? onOpenAdminEdit(institution.id)
+                : onOpenSuggestEdit(institution.id)
+            }
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 lg:py-1.5"
+            title={isAdmin ? t.editCampus : t.suggestEdit}
+          >
+            <Pencil className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">
+              {isAdmin ? t.editCampus : t.suggestEdit}
+            </span>
           </button>
 
           <button
@@ -699,7 +806,7 @@ export function InstitutionDetail({
                         onMouseEnter={() => {
                           if (userRating === null) setHoveredStar(star);
                         }}
-                        onClick={() => setSelectedStar(star)}
+                        onClick={() => void handleStarClick(star)}
                         className="rounded-md p-1 transition hover:scale-110 disabled:cursor-default disabled:hover:scale-100 lg:p-0.5"
                         aria-label={`${star} stars`}
                       >
@@ -715,7 +822,53 @@ export function InstitutionDetail({
                   </div>
                 </div>
 
-                {userRating === null && (
+                {!authUser && userRating === null && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-teal-200/80 bg-white px-3 py-2 text-xs text-slate-600 dark:border-teal-900/70 dark:bg-slate-900 dark:text-slate-300">
+                    <span>{t.gmailRequiredHint}</span>
+                    <button
+                      type="button"
+                      disabled={signingIn}
+                      onClick={() => void triggerGmailPopup()}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50"
+                    >
+                      <LogIn className="h-3.5 w-3.5" />
+                      <span>{signingIn ? t.signingIn : t.signInWithGmail}</span>
+                    </button>
+                  </div>
+                )}
+
+                {authUser && (
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 lg:text-[11px]">
+                    <span>
+                      {t.signedInAs}{' '}
+                      <strong className="text-slate-700 dark:text-slate-200">
+                        {authUser.displayName}
+                      </strong>
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {(userRating !== null || myExistingReview) && (
+                        <button
+                          type="button"
+                          disabled={submitting}
+                          onClick={() => void handleDeleteMyReview()}
+                          className="inline-flex items-center gap-1 font-medium text-rose-600 hover:underline dark:text-rose-400"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                          <span>{t.deleteReview}</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={onSignOut}
+                        className="font-medium text-slate-500 hover:underline dark:text-slate-400"
+                      >
+                        {t.signOut}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {authUser && userRating === null && (
                   <>
                     <textarea
                       rows={2}
@@ -732,7 +885,7 @@ export function InstitutionDetail({
                         maxLength={40}
                         value={authorName}
                         onChange={(e) => setAuthorName(e.target.value)}
-                        placeholder={t.yourNameOptional}
+                        placeholder={authUser.displayName}
                         className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
                       />
                       <button
@@ -750,6 +903,11 @@ export function InstitutionDetail({
                 {ratingStatus === 'success' && (
                   <span className="block text-xs font-medium text-emerald-700 dark:text-emerald-400 lg:text-[11px]">
                     {t.ratingPosted}
+                  </span>
+                )}
+                {ratingStatus === 'deleted' && (
+                  <span className="block text-xs font-medium text-slate-600 dark:text-slate-300 lg:text-[11px]">
+                    {t.reviewDeleted}
                   </span>
                 )}
                 {ratingStatus === 'error' && (

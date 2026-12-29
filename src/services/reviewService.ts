@@ -3,7 +3,14 @@ import type {
   StudentReview,
   SubmitReviewInput,
 } from '../types/review';
+import { getFreshIdToken, type AuthUser } from './authService';
 import {
+  FIREBASE_API_KEY,
+  FIRESTORE_BASE,
+  isDatabaseConfigured,
+} from './firebaseConfig';
+import {
+  clearCampusRatingHistory,
   isCleanReviewText,
   pruneDeletedCampusRatings,
   recordRatingSubmission,
@@ -11,13 +18,7 @@ import {
   type RatingRejectionReason,
 } from './reviewModeration';
 
-// Firebase Web config injected at build time via .env (local) or GitHub Secrets (production)
-const FIREBASE_PROJECT_ID =
-  (import.meta.env.VITE_FIREBASE_PROJECT_ID as string | undefined)?.trim() ?? '';
-const FIREBASE_API_KEY =
-  (import.meta.env.VITE_FIREBASE_API_KEY as string | undefined)?.trim() ?? '';
-
-const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
+export { isDatabaseConfigured };
 
 // Persistent 15-minute cache saves Firestore reads across page reloads & campus clicks
 const REVIEWS_CACHE_KEY = 'edusyria:reviews_cache_v2';
@@ -34,6 +35,7 @@ interface FirestoreDocument {
   name: string;
   fields?: {
     institutionId?: FirestoreValue;
+    authorUid?: FirestoreValue;
     authorName?: FirestoreValue;
     rating?: FirestoreValue;
     comment?: FirestoreValue;
@@ -57,10 +59,6 @@ export class RatingValidationError extends Error {
 
 let memoryCache: CachedReviewsPayload | null = null;
 let inflightFetch: Promise<StudentReview[]> | null = null;
-
-export function isDatabaseConfigured(): boolean {
-  return FIREBASE_PROJECT_ID.length > 0 && FIREBASE_API_KEY.length > 0;
-}
 
 function readPersistentCache(): CachedReviewsPayload | null {
   if (memoryCache && Date.now() - memoryCache.fetchedAt < CACHE_TTL_MS) {
@@ -108,6 +106,7 @@ function parseFirestoreDoc(doc: FirestoreDocument): StudentReview | null {
     return null;
   }
 
+  const authorUid = f?.authorUid?.stringValue?.trim() || undefined;
   const authorName = f?.authorName?.stringValue?.trim() || undefined;
   const comment = f?.comment?.stringValue?.trim() || undefined;
   if (!isCleanReviewText(authorName, comment)) {
@@ -118,6 +117,7 @@ function parseFirestoreDoc(doc: FirestoreDocument): StudentReview | null {
   return {
     id,
     institutionId,
+    authorUid,
     authorName,
     rating,
     comment,
@@ -230,8 +230,13 @@ export async function fetchInstitutionReviews(
   }
 }
 
+/**
+ * Saves or updates a signed-in Gmail user's single review per campus
+ * using deterministic doc ID `${institutionId}_${user.uid}` (enforced in Firestore Rules).
+ */
 export async function submitCampusReview(
-  input: SubmitReviewInput
+  input: SubmitReviewInput,
+  user: AuthUser
 ): Promise<StudentReview> {
   if (!isDatabaseConfigured()) {
     throw new Error('Database not configured');
@@ -240,45 +245,58 @@ export async function submitCampusReview(
     throw new Error('Invalid rating');
   }
 
-  const cleanName = input.authorName?.trim() ?? '';
+  const cleanName = (input.authorName?.trim() || user.displayName).slice(0, 40);
   const cleanComment = input.comment?.trim() ?? '';
 
   const check = validateRatingSubmission(
     input.institutionId,
     cleanName,
-    cleanComment
+    cleanComment,
+    true
   );
   if (!check.ok) {
     throw new RatingValidationError(check.reason);
   }
 
+  const idToken = await getFreshIdToken();
+  const reviewDocId = `${input.institutionId}_${user.uid}`;
   const createdAt = new Date().toISOString();
+
   const fields: Record<string, FirestoreValue> = {
     institutionId: { stringValue: input.institutionId },
+    authorUid: { stringValue: user.uid },
+    authorName: { stringValue: cleanName },
     rating: { integerValue: String(input.rating) },
     createdAt: { timestampValue: createdAt },
   };
-  if (cleanName) fields.authorName = { stringValue: cleanName };
   if (cleanComment) fields.comment = { stringValue: cleanComment };
 
   const res = await fetch(
-    `${FIRESTORE_BASE}/reviews?key=${encodeURIComponent(FIREBASE_API_KEY)}`,
+    `${FIRESTORE_BASE}/reviews/${encodeURIComponent(reviewDocId)}?key=${encodeURIComponent(FIREBASE_API_KEY)}`,
     {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
       body: JSON.stringify({ fields }),
     }
   );
 
   if (!res.ok) {
-    throw new Error('Failed to save rating');
+    throw new Error(
+      res.status === 403
+        ? 'Permission denied — verify Firestore Rules & Google Sign-In.'
+        : 'Failed to save rating'
+    );
   }
 
   const doc = (await res.json()) as FirestoreDocument;
   const created: StudentReview = parseFirestoreDoc(doc) ?? {
-    id: `${Date.now()}`,
+    id: reviewDocId,
     institutionId: input.institutionId,
-    authorName: cleanName || undefined,
+    authorUid: user.uid,
+    authorName: cleanName,
     rating: input.rating,
     comment: cleanComment || undefined,
     createdAt,
@@ -287,8 +305,34 @@ export async function submitCampusReview(
   recordRatingSubmission(input.institutionId, input.rating, created.id);
 
   // Optimistic persistent cache update (0 extra Firestore reads)
-  const current = readPersistentCache()?.reviews ?? [];
+  const current = (readPersistentCache()?.reviews ?? []).filter(
+    (r) => r.id !== created.id
+  );
   writePersistentCache([created, ...current]);
 
   return created;
+}
+
+export async function deleteMyCampusReview(
+  institutionId: string,
+  user: AuthUser
+): Promise<void> {
+  if (!isDatabaseConfigured()) return;
+  const idToken = await getFreshIdToken();
+  const reviewDocId = `${institutionId}_${user.uid}`;
+  const res = await fetch(
+    `${FIRESTORE_BASE}/reviews/${encodeURIComponent(reviewDocId)}?key=${encodeURIComponent(FIREBASE_API_KEY)}`,
+    {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${idToken}` },
+    }
+  );
+  if (!res.ok && res.status !== 404) {
+    throw new Error('Failed to delete review');
+  }
+  clearCampusRatingHistory(institutionId);
+  const current = (readPersistentCache()?.reviews ?? []).filter(
+    (r) => r.id !== reviewDocId
+  );
+  writePersistentCache(current);
 }
