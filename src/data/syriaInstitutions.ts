@@ -703,9 +703,10 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     majorsOrTracks: [
       { name: { en: 'Veterinary Medicine', ar: 'الطب البيطري' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
-      { name: { en: 'Human Medicine & Dentistry', ar: 'الطب البشري وطب الأسنان' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 6 },
-      { name: { en: 'Architecture & Agriculture', ar: 'الهندسة المعمارية والزراعة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
-      { name: { en: 'Economics, Arts & Nursing', ar: 'الاقتصاد والآداب والتمريض' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
+      { name: { en: 'Human Medicine, Dentistry & Pharmacy', ar: 'الطب البشري وطب الأسنان والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 6 },
+      { name: { en: 'Civil, Electrical/Mechanical & Informatics Engineering', ar: 'الهندسة المدنية والميكانيكية والكهربائية والمعلوماتية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Architecture & Agricultural Engineering', ar: 'الهندسة المعمارية والزراعية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Economics, Sciences, Nursing, Education & Arts', ar: 'الاقتصاد والعلوم والتمريض والتربية والآداب والشريعة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'free',
@@ -743,16 +744,16 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2015,
     briefing: {
-      en: 'Public coastal university offering Human Medicine, Pharmacy, Information & Communications Technology Engineering, Tourism, and Economics.',
-      ar: 'جامعة حكومية ساحلية تضم الطب البشري والصيدلة وهندسة تكنولوجيا المعلومات والاتصالات والسياحة والاقتصاد.',
+      en: 'Public coastal university offering Human Medicine, Dentistry, Pharmacy, Information & Communications Technology Engineering, Architecture, Technical Engineering, Sciences, Tourism, and Economics.',
+      ar: 'جامعة حكومية ساحلية تضم الطب البشري وطب الأسنان والصيدلة وهندسة تكنولوجيا المعلومات والاتصالات والعمارة والهندسة التقنية والعلوم والسياحة والاقتصاد.',
     },
     highlights: [
       { en: 'Information & Communications Tech Engineering', ar: 'كلية هندسة تكنولوجيا المعلومات والاتصالات' },
     ],
     majorsOrTracks: [
-      { name: { en: 'Human Medicine & Pharmacy', ar: 'الطب البشري والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 6 },
-      { name: { en: 'Information & Communications Engineering', ar: 'هندسة تكنولوجيا المعلومات والاتصالات' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
-      { name: { en: 'Tourism, Economics, Arts & Education', ar: 'السياحة والاقتصاد والآداب والتربية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
+      { name: { en: 'Human Medicine, Dentistry & Pharmacy', ar: 'الطب البشري وطب الأسنان والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 6 },
+      { name: { en: 'ICT, Architecture & Technical Engineering', ar: 'هندسة تكنولوجيا المعلومات والعمارة والهندسة التقنية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Sciences, Tourism, Economics, Arts & Education', ar: 'العلوم والسياحة والاقتصاد والآداب والتربية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'free',
@@ -847,9 +848,10 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
       { en: 'Petroleum & Petrochemical Engineering specializations', ar: 'تخصصات الهندسة البترولية والبتروكيميائية' },
     ],
     majorsOrTracks: [
-      { name: { en: 'Human Medicine', ar: 'الطب البشري' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 6 },
-      { name: { en: 'Petroleum & Petrochemical Engineering', ar: 'هندسة البترول والبتروكيمياء' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
-      { name: { en: 'Agriculture, Law, Economics & Arts', ar: 'الزراعة والحقوق والاقتصاد والآداب' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
+      { name: { en: 'Human Medicine, Dentistry (Hasakah) & Pharmacy (Raqqa)', ar: 'الطب البشري وطب الأسنان (الحسكة) والصيدلة (الرقة)' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 6 },
+      { name: { en: 'Petrochemical, Civil, Mechanical & Electrical Engineering', ar: 'الهندسة البتروكيميائية والمدنية والميكانيكية والكهربائية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Agriculture, Veterinary Medicine & Nursing', ar: 'الهندسة الزراعية والطب البيطري والتمريض' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Sciences, Law, Economics, Education & Arts', ar: 'العلوم والحقوق والاقتصاد والتربية والآداب' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'free',
@@ -957,6 +959,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     majorsOrTracks: [
       { name: { en: 'Human Medicine, Dentistry & Pharmacy', ar: 'الطب البشري وطب الأسنان والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 6 },
       { name: { en: 'Engineering & Applied Arts / Architecture', ar: 'الهندسة والفنون التطبيقية والعمارة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Health Sciences (Nutrition & Dental Prosthetics)', ar: 'العلوم الصحية (التغذية والتعويضات السنية)' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
       { name: { en: 'Business, Diplomacy, Media & Law', ar: 'الأعمال، العلوم الدبلوماسية، الإعلام، الحقوق' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
@@ -996,14 +999,14 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2005,
     briefing: {
-      en: 'Private university on the Damascus–Daraa M5 Highway known for Pharmacy, Informatics & Civil Engineering, Architecture, Fine Arts, Business Administration, and Law.',
-      ar: 'جامعة خاصة على أوتوستراد درعا (غباغب)، تشتهر بكليات الصيدلة والهندسة المعلوماتية والمدنية والعمارة والفنون الجميلة وإدارة الأعمال والحقوق.',
+      en: 'Private university on the Damascus–Daraa M5 Highway known for Dentistry, Pharmacy, Informatics & Civil Engineering, Architecture, Fine Arts, Business Administration, and Law.',
+      ar: 'جامعة خاصة على أوتوستراد درعا (غباغب)، تشتهر بكليات طب الأسنان والصيدلة والهندسة المعلوماتية والمدنية والعمارة والفنون الجميلة وإدارة الأعمال والحقوق.',
     },
     highlights: [
-      { en: 'Strong Pharmacy, Architecture & Fine Arts faculties', ar: 'تميز في الصيدلة والعمارة والفنون الجميلة' },
+      { en: 'Strong Dentistry, Pharmacy, Architecture & Fine Arts faculties', ar: 'تميز في طب الأسنان والصيدلة والعمارة والفنون الجميلة' },
     ],
     majorsOrTracks: [
-      { name: { en: 'Pharmacy', ar: 'الصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Dentistry & Pharmacy', ar: 'طب الأسنان والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
       { name: { en: 'Informatics & Civil Engineering', ar: 'الهندسة المعلوماتية والمدنية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
       { name: { en: 'Architecture & Fine Arts', ar: 'العمارة والفنون الجميلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
       { name: { en: 'Business Administration & Law', ar: 'إدارة الأعمال والحقوق' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
@@ -1431,8 +1434,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2017,
     briefing: {
-      en: 'Modern private campus in Maarat Saidnaya north of Damascus offering Dentistry, Pharmacy, Civil & Architecture Engineering, Computer & Communications Engineering, and Administrative & Economic Sciences.',
-      ar: 'جامعة خاصة حديثة في معرة صيدنايا شمال دمشق، تتميز ببنية تحتية حديثة وكليات طب الأسنان والصيدلة والهندسة المدنية والمعمارية والحاسوب والاتصالات والعلوم الإدارية.',
+      en: 'Modern private campus in Maarat Saidnaya north of Damascus offering Dentistry, Pharmacy, Civil & Architecture Engineering, Computer & Communications Engineering, Law, English & Translation, and Administrative Sciences.',
+      ar: 'جامعة خاصة حديثة في معرة صيدنايا شمال دمشق، تضم كليات طب الأسنان والصيدلة والهندسة المدنية والمعمارية والحاسوب والاتصالات والحقوق والآداب والترجمة والعلوم الإدارية.',
     },
     highlights: [
       { en: 'Modern hillside campus in Maarat Saidnaya', ar: 'حرم جامعي حديث في معرة صيدنايا' },
@@ -1441,7 +1444,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
       { name: { en: 'Dentistry & Pharmacy', ar: 'طب الأسنان والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
       { name: { en: 'Civil & Architecture Engineering', ar: 'الهندسة المدنية والمعمارية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
       { name: { en: 'Computer & Communications Engineering', ar: 'هندسة الحاسوب والاتصالات' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
-      { name: { en: 'Administrative & Economic Sciences', ar: 'العلوم الإدارية والاقتصادية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
+      { name: { en: 'Law, Administrative Sciences & English/Translation', ar: 'الحقوق والعلوم الإدارية واللغة الإنجليزية والترجمة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'medium',
@@ -1577,16 +1580,16 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2005,
     briefing: {
-      en: 'Private university in Wadi al-Nasara (Homs Governorate) offering Dentistry, Pharmacy, Informatics & Civil Engineering, Architecture, and Administrative Sciences.',
-      ar: 'جامعة خاصة في منطقة وادي النضارة بريف حمص، تضم كليات طب الأسنان والصيدلة والهندسة المعلوماتية والمدنية والعمارة والعلوم الإدارية.',
+      en: 'Private university in Wadi al-Nasara (Homs Governorate) offering Dentistry, Pharmacy, Informatics & Civil Engineering, Architecture, Law, Administrative Sciences, and Cosmetology.',
+      ar: 'جامعة خاصة في منطقة وادي النضارة بريف حمص، تضم كليات طب الأسنان والصيدلة والهندسة المعلوماتية والمدنية والعمارة والحقوق والعلوم الإدارية وعلوم التجميل.',
     },
     highlights: [
       { en: 'Mountain valley campus in Wadi al-Nasara', ar: 'موقع جبلي هادئ في وادي النضارة' },
     ],
     majorsOrTracks: [
       { name: { en: 'Dentistry & Pharmacy', ar: 'طب الأسنان والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
-      { name: { en: 'Informatics & Civil Engineering', ar: 'الهندسة المعلوماتية والمدنية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
-      { name: { en: 'Architecture & Administrative Sciences', ar: 'العمارة والعلوم الإدارية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Informatics, Civil & Architectural Engineering', ar: 'الهندسة المعلوماتية والمدنية والمعمارية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Administrative Sciences, Law & Cosmetology', ar: 'العلوم الإدارية والحقوق وعلوم التجميل' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'medium',
@@ -1624,22 +1627,24 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2008,
     briefing: {
-      en: 'Health-sciences and pharmacy focused private university in Al-Hawash (Wadi al-Nasara, Homs), well-known for Dentistry, Pharmacy, Physical Therapy, and Cosmetology.',
-      ar: 'جامعة خاصة متخصصة بالعلوم الصحية والصيدلانية في الحواش بمحافظة حمص، تشتهر بطب الأسنان والصيدلة والعلاج الفيزيائي وعلوم التجميل.',
+      en: 'Private university in Al-Hawash (Wadi al-Nasara, Homs) offering Human Medicine, Dentistry, Pharmacy, Nursing, Civil/Architecture/Informatics Engineering, Cosmetology & Nutrition, Law, Entrepreneurship, and Languages.',
+      ar: 'جامعة خاصة في الحواش (وادي النضارة، حمص)، تضم الطب البشري وطب الأسنان والصيدلة والتمريض والهندسة المدنية والمعمارية والمعلوماتية والتجميل والتغذية والحقوق وريادة الأعمال واللغات.',
     },
     highlights: [
-      { en: 'Specialized in Health & Rehabilitation Sciences', ar: 'تخصص متميز في الصيدلة والعلاج الفيزيائي' },
+      { en: 'Full Medical, Engineering, Entrepreneurship & Health faculties', ar: 'كليات طبية وهندسية وصحية وريادة أعمال متكاملة' },
     ],
     majorsOrTracks: [
-      { name: { en: 'Pharmacy & Dentistry', ar: 'الصيدلة وطب الأسنان' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
-      { name: { en: 'Physical Therapy & Rehabilitation', ar: 'العلاج الفيزيائي وإعادة التأهيل' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
-      { name: { en: 'Cosmetology & Medical Labs', ar: 'علوم التجميل والمخابر الطبية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
+      { name: { en: 'Human Medicine', ar: 'الطب البشري' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 6 },
+      { name: { en: 'Dentistry & Pharmacy', ar: 'طب الأسنان والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Civil, Architectural & Informatics Engineering', ar: 'الهندسة المدنية والمعمارية والمعلوماتية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Nursing, Cosmetology & Nutrition', ar: 'التمريض وعلوم التجميل والتغذية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
+      { name: { en: 'Law, Entrepreneurship & Languages', ar: 'الحقوق وريادة الأعمال واللغات' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
-      tier: 'medium',
-      summary: { en: 'Private Credit-Hour Fees', ar: 'أقساط خاصة بالساعة المعتمدة' },
-      annualRangeUsd: '$1,500 – $3,500',
-      notes: { en: 'Semester installment plans available.', ar: 'خطط تقسيط فصلية متاحة.' },
+      tier: 'high',
+      summary: { en: 'Private Credit-Hour Fees (Includes Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة (تشمل الطب)' },
+      annualRangeUsd: '$1,500 – $4,400',
+      notes: { en: 'Syrian students pay SYP credit-hour tariffs per Ministry caps; USD range reflects international brackets.', ar: 'يدفع الطلاب السوريون بالليرة السورية وفق سقوف وزارة التعليم العالي، والنطاق الدولاري تقديري للطلاب العرب والأجانب.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1671,16 +1676,16 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2007,
     briefing: {
-      en: 'Private university serving Hama and Homs students along the international highway, featuring Dentistry, Pharmacy, Civil & Architectural Engineering, Informatics, and Business.',
-      ar: 'جامعة خاصة على الطريق الدولي بين حماة وحمص في غور العاصي، تضم طب الأسنان والصيدلة والعمارة والهندسة المدنية والمعلوماتية والعلوم الإدارية.',
+      en: 'Private university serving Hama and Homs students along the international highway, featuring Dentistry, Pharmacy, Civil & Architectural Engineering, Informatics & Communications, Administrative Sciences, and Law.',
+      ar: 'جامعة خاصة على الطريق الدولي بين حماة وحمص في غور العاصي، تضم طب الأسنان والصيدلة والعمارة والهندسة المدنية والمعلوماتية والاتصالات والعلوم الإدارية والحقوق.',
     },
     highlights: [
       { en: 'Strategic highway location between Hama and Homs', ar: 'موقع استراتيجي بين حماة وحمص' },
     ],
     majorsOrTracks: [
       { name: { en: 'Dentistry & Pharmacy', ar: 'طب الأسنان والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
-      { name: { en: 'Civil, Architectural & Informatics Engineering', ar: 'الهندسة المدنية والمعمارية والمعلوماتية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
-      { name: { en: 'Administrative & Financial Sciences', ar: 'العلوم الإدارية والمالية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
+      { name: { en: 'Civil, Architectural & Informatics/Telecom Engineering', ar: 'الهندسة المدنية والمعمارية والمعلوماتية والاتصالات' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Administrative, Financial Sciences & Law', ar: 'العلوم الإدارية والمالية والحقوق' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'medium',
@@ -1768,22 +1773,22 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2005,
     briefing: {
-      en: 'Aleppo-based private university offering Informatics Engineering, Architecture, Business Administration, and Languages.',
-      ar: 'جامعة خاصة في حلب تقدم اختصاصات الهندسة المعلوماتية والعمارة وإدارة الأعمال واللغات.',
+      en: 'Aleppo-based private university (Tal Hadiya) offering Dentistry, Information & Communications Engineering, and Business & Administration.',
+      ar: 'جامعة خاصة في حلب (تل حديا) تقدم اختصاصات طب الأسنان وهندسة المعلوماتية والاتصالات والأعمال والإدارة.',
     },
     highlights: [
-      { en: 'Private university option inside Aleppo', ar: 'خيار جامعي خاص داخل مدينة حلب' },
+      { en: 'Accredited Dentistry, IT & Business faculties in Aleppo', ar: 'كليات معتمدة في طب الأسنان والمعلوماتية وإدارة الأعمال في حلب' },
     ],
     majorsOrTracks: [
-      { name: { en: 'Informatics & Computer Engineering', ar: 'الهندسة المعلوماتية والحاسوب' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
-      { name: { en: 'Architecture & Interior Design', ar: 'العمارة والتصميم الداخلي' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
-      { name: { en: 'Business & Finance', ar: 'إدارة الأعمال والمالية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
+      { name: { en: 'Dentistry', ar: 'طب الأسنان' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Information & Computer/Mobile Engineering', ar: 'هندسة المعلوماتية والحاسوب والاتصالات' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Business Administration, Marketing & Banking', ar: 'إدارة الأعمال والتسويق والمصارف والمحاسبة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'medium',
       summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط بالساعة المعتمدة' },
-      annualRangeUsd: '$1,200 – $2,500',
-      notes: { en: 'Credit-hour rates set per Ministry brackets.', ar: 'وفق التسعيرة المعتمدة للجامعات الخاصة.' },
+      annualRangeUsd: '$1,200 – $2,900',
+      notes: { en: 'Syrian students pay SYP credit-hour rates per Ministry caps; USD range applies to international students.', ar: 'يدفع الطلاب السوريون بالليرة السورية وفق تسعيرة الوزارة، والدولار للطلاب العرب والأجانب.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1791,15 +1796,15 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
       ar: 'مفاضلة الجامعات الخاصة.',
     },
     facilities: [
-      { en: 'Computer Labs & Design Studios', ar: 'مخابر حاسوب ومراسم' },
+      { en: 'Dental Clinics & Computer Labs', ar: 'عيادات الأسنان ومخابر الحاسوب' },
     ],
     contact: {
       phones: [],
-      website: 'https://www.su-aleppo.com',
-      address: { en: 'Aleppo, Syria', ar: 'حلب، سوريا' },
+      website: 'https://www.su.edu.sy',
+      address: { en: 'Tal Hadiya, Southern Aleppo, Syria', ar: 'تل حديا، ريف حلب الجنوبي، سوريا' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 2:30 PM', ar: 'الأحد – الخميس، 8:30 ص – 2:30 ظ' },
     },
-    dataStatus: 'estimated-directory',
+    dataStatus: 'official-info',
   },
   {
     id: 'uni-ittihad',

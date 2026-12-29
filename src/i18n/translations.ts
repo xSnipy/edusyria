@@ -25,9 +25,9 @@ export const FUNDING_LABELS: Record<FundingType, { en: string; ar: string }> = {
 
 export const FEE_TIER_LABELS: Record<FeeTier, { en: string; ar: string }> = {
   free: { en: 'Free / Nominal', ar: 'مجاني / رمزي' },
-  low: { en: 'Affordable', ar: 'رسوم منخفضة' },
-  medium: { en: 'Moderate', ar: 'رسوم متوسطة' },
-  high: { en: 'Premium', ar: 'رسوم مرتفعة' },
+  low: { en: 'Low Tuition', ar: 'رسوم منخفضة' },
+  medium: { en: 'Mid-Range Tuition', ar: 'رسوم متوسطة' },
+  high: { en: 'Higher Tuition', ar: 'رسوم مرتفعة' },
 };
 
 const FEE_PHRASE_AR: Record<string, string> = {
@@ -54,7 +54,7 @@ export const UI_TEXT: Record<Language, Record<string, string>> = {
     searchPlaceholderUni: 'Search universities, majors, campuses (e.g. Medicine, Hamak)...',
     allGovernorates: 'All Governorates',
     fundingType: 'Type',
-    allFees: 'All Fee Tiers',
+    allFees: 'All Tuition Levels',
     allRatings: 'Any Rating',
     sortRating: 'Top Rated',
     sortName: 'Name (A-Z)',
@@ -185,7 +185,7 @@ export const UI_TEXT: Record<Language, Record<string, string>> = {
     searchPlaceholderUni: 'ابحث عن جامعة، كلية، اختصاص (مثل الطب، الهمك)...',
     allGovernorates: 'كل المحافظات',
     fundingType: 'النوع',
-    allFees: 'كل الفئات السعرية',
+    allFees: 'كل مستويات الرسوم',
     allRatings: 'كل التقييمات',
     sortRating: 'الأعلى تقييماً',
     sortName: 'الاسم (أ-ي)',
