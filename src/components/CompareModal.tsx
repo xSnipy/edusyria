@@ -32,18 +32,18 @@ export function CompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs dark:bg-black/65"
+      className="fixed inset-0 z-[1200] flex items-center justify-center bg-zinc-950/50 p-4 backdrop-blur-xs dark:bg-black/70"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+        className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+        <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
           <div className="flex items-center gap-2">
-            <GitCompareArrows className="h-5 w-5 text-teal-600 dark:text-teal-400" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+            <GitCompareArrows className="h-4 w-4 text-zinc-700 dark:text-zinc-300" />
+            <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
               {t.compareTitle}
             </h2>
           </div>
@@ -62,7 +62,7 @@ export function CompareModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+              className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
               aria-label={t.close}
             >
               <X className="h-4 w-4" />
@@ -73,15 +73,15 @@ export function CompareModal({
         {/* Body */}
         <div className="edu-scroll flex-1 overflow-auto p-5">
           {items.length === 0 ? (
-            <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="py-12 text-center text-sm text-zinc-500 dark:text-zinc-400">
               {t.compareEmpty}
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-start text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800">
-                    <th className="w-36 p-3 text-start font-semibold text-slate-500 dark:text-slate-400" />
+                  <tr className="border-b border-zinc-200 dark:border-zinc-800">
+                    <th className="w-36 p-3 text-start font-medium text-zinc-500 dark:text-zinc-400" />
                     {items.map((inst) => (
                       <th
                         key={inst.id}
@@ -94,14 +94,14 @@ export function CompareModal({
                               onSelectInstitution(inst);
                               onClose();
                             }}
-                            className="text-start text-sm font-bold text-slate-900 hover:text-teal-700 dark:text-slate-100 dark:hover:text-teal-400"
+                            className="text-start text-sm font-semibold text-zinc-950 hover:text-teal-700 dark:text-zinc-100 dark:hover:text-teal-400"
                           >
                             {inst.name[language]}
                           </button>
                           <button
                             type="button"
                             onClick={() => onRemoveItem(inst.id)}
-                            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-rose-600 dark:hover:bg-slate-800 dark:hover:text-rose-400"
+                            className="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-rose-600 dark:hover:bg-zinc-800 dark:hover:text-rose-400"
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
@@ -110,7 +110,7 @@ export function CompareModal({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                   <tr>
                     <td className="p-3 font-semibold text-slate-500 dark:text-slate-400">
                       {t.location}

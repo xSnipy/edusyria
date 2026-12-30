@@ -52,56 +52,54 @@ export function Header({
   const t = UI_TEXT[language];
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-1.5 border-b border-slate-200 bg-white/95 px-2.5 backdrop-blur-sm transition-colors dark:border-slate-800 dark:bg-slate-900/95 sm:gap-2 sm:px-6">
-      {/* Brand (click to go home) */}
+    <header className="sticky top-0 z-30 flex h-13 shrink-0 items-center justify-between gap-2 border-b border-zinc-200/80 bg-white/95 px-3 backdrop-blur-md transition-colors dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-5">
+      {/* Brand */}
       <button
         type="button"
         onClick={onGoHome}
-        className="group flex shrink-0 items-center gap-2 rounded-xl py-1 pe-1 text-start transition hover:opacity-85 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 sm:gap-3 sm:pe-2"
+        className="group flex shrink-0 items-center gap-2 rounded-lg py-1 pe-1 text-start transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
         title={language === 'ar' ? 'العودة للرئيسية' : 'Back to home'}
       >
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs transition-transform group-hover:scale-[1.03] sm:h-9 sm:w-9">
-          <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-600 text-white">
+          <GraduationCap className="h-4.5 w-4.5" />
         </div>
-        <div className="flex items-baseline gap-2.5">
-          <span className="whitespace-nowrap text-base font-bold tracking-tight text-black dark:text-white sm:text-lg">
+        <div className="flex items-baseline gap-2">
+          <span className="whitespace-nowrap text-[17px] font-bold tracking-tight text-black dark:text-white">
             {t.brandName}
           </span>
-          <span className="hidden text-xs font-medium text-slate-500 dark:text-slate-400 sm:inline">
-            • {language === 'en' ? 'للجامعات السورية' : t.brandTagline}
+          <span className="hidden text-xs font-medium text-zinc-400 dark:text-zinc-500 sm:inline">
+            {language === 'en' ? 'للجامعات السورية' : t.brandTagline}
           </span>
         </div>
       </button>
 
-      {/* Subtle status & quick actions */}
-      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-        <span className="hidden rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300 md:inline-flex">
+      {/* Quiet, hairline-free utility actions */}
+      <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+        <span className="hidden pe-2 text-xs tabular-nums text-zinc-400 dark:text-zinc-500 md:inline">
           {totalCount} {t.totalLoaded}
         </span>
 
-        {/* Light / Dark Mode Toggle right next to Saved / Archive */}
         <button
           type="button"
           onClick={onToggleTheme}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300 dark:hover:bg-slate-700"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
           title={theme === 'dark' ? t.switchToLight : t.switchToDark}
           aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}
         >
           {theme === 'dark' ? (
-            <Sun className="h-4 w-4" />
+            <Sun className="h-4 w-4 text-amber-400" />
           ) : (
             <Moon className="h-4 w-4" />
           )}
         </button>
 
-        {/* Saved / Archive filter shortcut */}
         <button
           type="button"
           onClick={onToggleFavoritesOnly}
-          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-medium transition sm:gap-1.5 sm:px-2.5 ${
+          className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium transition ${
             favoritesOnly
-              ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
-              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+              ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+              : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white'
           }`}
           title={t.savedOnly}
         >
@@ -112,37 +110,35 @@ export function Header({
           />
           <span className="hidden sm:inline">{t.savedOnly}</span>
           {savedCount > 0 && (
-            <span className="rounded-full bg-slate-100 px-1.5 py-0.2 text-[11px] font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+            <span className="tabular-nums text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
               {savedCount}
             </span>
           )}
         </button>
 
-        {/* Compare modal trigger */}
         <button
           type="button"
           onClick={onOpenCompare}
-          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-medium transition sm:gap-1.5 sm:px-2.5 ${
+          className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium transition ${
             compareCount > 0
-              ? 'border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100/70 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60'
-              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+              ? 'bg-zinc-900 text-white dark:bg-teal-600 dark:text-white'
+              : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white'
           }`}
         >
           <GitCompareArrows className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
           <span className="hidden sm:inline">{t.compare}</span>
           {compareCount > 0 && (
-            <span className="rounded-full bg-teal-600 px-1.5 py-0.2 text-[11px] font-semibold text-white">
+            <span className="tabular-nums text-[11px] font-semibold">
               {compareCount}
             </span>
           )}
         </button>
 
-        {/* Admin Catalog Editor (only visible to signed-in Admin Gmail) */}
         {isAdmin && (
           <button
             type="button"
             onClick={onOpenAdmin}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300 sm:px-2.5"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-50 px-2 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300"
             title={t.adminPanel}
           >
             <ShieldCheck className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
@@ -150,32 +146,30 @@ export function Header({
           </button>
         )}
 
-        {/* Signed-in Account Pill (only shown after signing in via rating/suggest) */}
         {authUser && (
           <button
             type="button"
             onClick={onSignOut}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:px-2.5"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-zinc-600 transition hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
             title={`${t.signedInAs} ${authUser.email} — ${t.signOut}`}
           >
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-teal-600 text-[10px] font-bold text-white">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-semibold text-white dark:bg-teal-600">
               {authUser.displayName.charAt(0).toUpperCase()}
             </span>
-            <span className="hidden max-w-[90px] truncate md:inline">
+            <span className="hidden max-w-[84px] truncate md:inline">
               {authUser.displayName}
             </span>
-            <LogOut className="h-3.5 w-3.5 text-slate-400" />
+            <LogOut className="h-3.5 w-3.5 text-zinc-400" />
           </button>
         )}
 
-        {/* Language Toggle */}
         <button
           type="button"
           onClick={onToggleLanguage}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:gap-1.5 sm:px-2.5"
+          className="ms-1 inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 text-xs font-medium text-zinc-800 transition hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900"
           aria-label="Toggle language"
         >
-          <Languages className="h-4 w-4 text-teal-600 dark:text-teal-400 sm:h-3.5 sm:w-3.5" />
+          <Languages className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
           <span>{language === 'en' ? 'العربية' : 'English'}</span>
         </button>
       </div>

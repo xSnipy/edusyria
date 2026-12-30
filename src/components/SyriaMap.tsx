@@ -439,18 +439,18 @@ export function SyriaMap({
 
   return (
     <div
-      className={`relative isolate h-full w-full bg-slate-100 dark:bg-slate-950 edu-map-snap-${mobileSheetSnap}`}
+      className={`relative isolate h-full w-full bg-zinc-100 dark:bg-zinc-950 edu-map-snap-${mobileSheetSnap}`}
     >
       {/* Floating Governorate Quick-Jump Bar */}
       <div className="edu-no-scrollbar pointer-events-none absolute inset-x-3 top-3 z-[1000] flex items-center gap-1.5 overflow-x-auto pb-1">
-        <div className="pointer-events-auto flex items-center gap-1.5 rounded-xl border border-slate-200/95 bg-white/95 p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900/95">
+        <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-zinc-200/90 bg-white/95 p-1 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/95">
           <button
             type="button"
             onClick={() => handleGovernorateClick('all')}
-            className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition lg:px-2.5 lg:py-1 lg:text-xs ${
+            className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium transition ${
               activeGovernorate === 'all'
-                ? 'bg-slate-900 text-white dark:bg-teal-600'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-zinc-950 text-white dark:bg-teal-600'
+                : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
             }`}
           >
             {t.allSyria}
@@ -460,10 +460,10 @@ export function SyriaMap({
               key={govId}
               type="button"
               onClick={() => handleGovernorateClick(govId)}
-              className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition lg:px-2.5 lg:py-1 lg:text-xs ${
+              className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                 activeGovernorate === govId
                   ? 'bg-teal-600 text-white'
-                  : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                  : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
               }`}
             >
               {GOVERNORATES[govId][language]}
@@ -488,16 +488,16 @@ export function SyriaMap({
         <button
           type="button"
           onClick={handleResetMap}
-          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/95 px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-white dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-200 dark:hover:bg-slate-800 lg:text-xs"
+          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/90 bg-white/95 px-2.5 py-1.5 text-xs font-medium text-zinc-700 shadow-xs transition hover:bg-white dark:border-zinc-800 dark:bg-zinc-900/95 dark:text-zinc-200 dark:hover:bg-zinc-800"
         >
-          <LocateFixed className="h-4 w-4 text-teal-600 dark:text-teal-400 lg:h-3.5 lg:w-3.5" />
+          <LocateFixed className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
           <span>{t.resetMap}</span>
         </button>
 
-        <div className="pointer-events-auto hidden items-center gap-3 rounded-xl border border-slate-200 bg-white/95 px-3 py-2 text-xs font-medium text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-300 sm:inline-flex">
+        <div className="pointer-events-auto hidden items-center gap-3 rounded-lg border border-zinc-200/90 bg-white/95 px-2.5 py-1.5 text-xs font-medium text-zinc-600 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/95 dark:text-zinc-300 sm:inline-flex">
           <span className="inline-flex items-center gap-1.5">
             <span
-              className={`h-2.5 w-2.5 rounded-full ${
+              className={`h-2 w-2 rounded-full ${
                 activeFundingTab === 'private' ? 'bg-teal-600/35' : 'bg-teal-600'
               }`}
             />
@@ -505,13 +505,13 @@ export function SyriaMap({
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
-              className={`h-2.5 w-2.5 rounded-full ${
+              className={`h-2 w-2 rounded-full ${
                 activeFundingTab === 'public' ? 'bg-sky-600/35' : 'bg-sky-600'
               }`}
             />
             {t.legendPrivate}
           </span>
-          <span className="inline-flex items-center gap-1 text-slate-400">
+          <span className="inline-flex items-center gap-1 tabular-nums text-zinc-400">
             <Compass className="h-3.5 w-3.5" />
             {institutions.length}
           </span>

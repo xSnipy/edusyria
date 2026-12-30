@@ -1,19 +1,12 @@
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
-  Building2,
   Check,
-  Clock,
   Copy,
   ExternalLink,
   GitCompareArrows,
-  Globe,
-  GraduationCap,
   Heart,
-  Info,
   LocateFixed,
-  Mail,
   MapPin,
   Navigation,
   Pencil,
@@ -21,10 +14,8 @@ import {
   RefreshCw,
   Search,
   Send,
-  Sparkles,
   Star,
   Trash2,
-  Wallet,
 } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
@@ -104,13 +95,18 @@ export function InstitutionDetail({
   const [submitting, setSubmitting] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [ratingStatus, setRatingStatus] = useState<'idle' | 'success' | 'deleted' | 'error'>('idle');
+  const [ratingStatus, setRatingStatus] = useState<
+    'idle' | 'success' | 'deleted' | 'error'
+  >('idle');
   const [ratingErrorMsg, setRatingErrorMsg] = useState('');
 
   const dbConnected = isDatabaseConfigured();
 
   const myExistingReview = useMemo(
-    () => (authUser ? reviews.find((r) => r.authorUid === authUser.uid) ?? null : null),
+    () =>
+      authUser
+        ? reviews.find((r) => r.authorUid === authUser.uid) ?? null
+        : null,
     [reviews, authUser]
   );
 
@@ -156,7 +152,7 @@ export function InstitutionDetail({
       setCopiedPhone(phone);
       setTimeout(() => setCopiedPhone(null), 1600);
     } catch {
-      // Clipboard might be unavailable in non-HTTPS contexts
+      // Clipboard unavailable in insecure contexts
     }
   };
 
@@ -170,9 +166,7 @@ export function InstitutionDetail({
       return await onSignIn();
     } catch (err) {
       setRatingStatus('error');
-      setRatingErrorMsg(
-        err instanceof Error ? err.message : t.ratingError
-      );
+      setRatingErrorMsg(err instanceof Error ? err.message : t.ratingError);
       return null;
     } finally {
       setSigningIn(false);
@@ -278,7 +272,7 @@ export function InstitutionDetail({
     .map((code) =>
       code === 'ar' ? t.langAr : code === 'en' ? t.langEn : t.langFr
     )
-    .join(' • ');
+    .join(' · ');
 
   const displayStars = userRating ?? (hoveredStar || selectedStar);
   const commentedReviews = useMemo(
@@ -287,25 +281,25 @@ export function InstitutionDetail({
   );
 
   return (
-    <div className="flex h-full flex-col bg-white dark:bg-slate-900">
-      {/* Sticky Top Action Bar */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-900 sm:px-4 sm:py-3">
+    <div className="flex h-full flex-col bg-white dark:bg-zinc-950">
+      {/* Top Action Bar */}
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 bg-white px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-950 sm:px-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 lg:py-1.5 lg:text-xs"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white lg:text-xs"
         >
           <BackIcon className="h-4 w-4" />
           <span>{t.backToList}</span>
         </button>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={onZoomToPin}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-2 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60 lg:py-1.5"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900"
           >
-            <LocateFixed className="h-3.5 w-3.5" />
+            <LocateFixed className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
             <span>{t.zoomOnMap}</span>
           </button>
 
@@ -313,7 +307,7 @@ export function InstitutionDetail({
             href={getGoogleMapsDirectionsUrl(institution, language)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-teal-600 dark:hover:bg-teal-500 lg:py-1.5"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-teal-600 dark:hover:bg-teal-500"
             title={t.openInGoogleMaps}
           >
             <Navigation className="h-3.5 w-3.5" />
@@ -323,10 +317,10 @@ export function InstitutionDetail({
           <button
             type="button"
             onClick={() => onToggleCompare(institution.id)}
-            className={`inline-flex items-center justify-center rounded-lg border p-2 transition lg:p-1.5 ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition ${
               isCompared
-                ? 'border-teal-300 bg-teal-50 text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
-                : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-zinc-900 text-white dark:bg-teal-600'
+                : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
             }`}
             title={isCompared ? t.inCompare : t.addToCompare}
             aria-label={isCompared ? t.inCompare : t.addToCompare}
@@ -341,7 +335,7 @@ export function InstitutionDetail({
                 ? onOpenAdminEdit(institution.id)
                 : onOpenSuggestEdit(institution.id)
             }
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 lg:py-1.5"
+            className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
             title={isAdmin ? t.editCampus : t.suggestEdit}
           >
             <Pencil className="h-3.5 w-3.5" />
@@ -353,106 +347,96 @@ export function InstitutionDetail({
           <button
             type="button"
             onClick={() => onToggleFavorite(institution.id)}
-            className={`inline-flex items-center justify-center rounded-lg border p-2 transition lg:p-1.5 ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition ${
               isFavorite
-                ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-400'
-                : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'text-rose-600 dark:text-rose-400'
+                : 'text-zinc-500 hover:bg-zinc-100 hover:text-rose-500 dark:text-zinc-400 dark:hover:bg-zinc-800'
             }`}
             title={isFavorite ? t.saved : t.save}
             aria-label={isFavorite ? t.saved : t.save}
           >
             <Heart
-              className={`h-4 w-4 lg:h-3.5 lg:w-3.5 ${isFavorite ? 'fill-rose-500 text-rose-500' : ''}`}
+              className={`h-4 w-4 lg:h-3.5 lg:w-3.5 ${
+                isFavorite ? 'fill-rose-500 text-rose-500' : ''
+              }`}
             />
           </button>
         </div>
       </div>
 
-      {/* Scrollable Body */}
-      <div className="edu-scroll flex-1 overflow-y-auto p-4 pb-8 sm:p-5 sm:pb-8 lg:pb-5 space-y-5">
-        {/* Hero Card */}
-        <section className="space-y-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+      {/* Continuous Editorial Body */}
+      <div className="edu-scroll flex-1 divide-y divide-zinc-200/80 overflow-y-auto pb-8 dark:divide-zinc-800 lg:pb-5">
+        {/* 1. Hero Header */}
+        <section className="space-y-3 px-4 py-5 sm:px-5">
+          <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
             <span
-              className={`rounded-md px-2 py-0.5 text-xs font-semibold lg:text-[11px] ${
-                isPrivate
-                  ? 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
-                  : 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'
+              className={`h-1.5 w-1.5 rounded-full ${
+                isPrivate ? 'bg-sky-600' : 'bg-teal-600'
               }`}
-            >
+            />
+            <span className="font-medium text-zinc-700 dark:text-zinc-300">
               {FUNDING_LABELS[institution.fundingType][language]}
             </span>
-            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300 lg:text-[11px]">
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">
               {t.founded} {institution.foundedYear}
             </span>
           </div>
 
           <div>
-            <h1 className="text-xl font-bold leading-snug text-slate-900 dark:text-slate-50">
+            <h1 className="text-xl font-bold leading-snug tracking-tight text-zinc-950 dark:text-white">
               {institution.name[language]}
             </h1>
-            <p className="mt-0.5 text-sm font-medium text-slate-500 dark:text-slate-400 lg:text-xs">
+            <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400 lg:text-xs">
               {language === 'en' ? institution.name.ar : institution.name.en}
             </p>
           </div>
 
-          {/* Rating & City Strip */}
-          <div className="flex flex-wrap items-center gap-3 pt-0.5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-zinc-600 dark:text-zinc-300 lg:text-xs">
             {institution.reviewCount > 0 ? (
-              <div className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-2.5 py-1 text-sm font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 lg:text-xs">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400 lg:h-3.5 lg:w-3.5" />
-                <span>{institution.rating.toFixed(1)}</span>
-                <span className="font-normal text-amber-700/80 dark:text-amber-300/80">
+              <span className="inline-flex items-center gap-1 tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                {institution.rating.toFixed(1)}
+                <span className="font-normal text-zinc-500 dark:text-zinc-400">
                   ({institution.reviewCount.toLocaleString()} {t.reviews})
                 </span>
-              </div>
+              </span>
             ) : (
-              <div className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-1 text-sm font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400 lg:text-xs">
-                <Star className="h-4 w-4 text-slate-400 lg:h-3.5 lg:w-3.5" />
-                <span>{t.noReviewsYet}</span>
-              </div>
+              <span className="text-zinc-400 dark:text-zinc-500">
+                {t.noReviewsYet}
+              </span>
             )}
 
-            <div className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300 lg:text-xs">
-              <MapPin className="h-4 w-4 text-teal-600 dark:text-teal-400 lg:h-3.5 lg:w-3.5" />
-              <span>
-                {institution.city[language]} •{' '}
-                {GOVERNORATES[institution.governorate][language]}
-              </span>
-            </div>
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+              {institution.city[language]} ·{' '}
+              {GOVERNORATES[institution.governorate][language]}
+            </span>
           </div>
 
-          <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 lg:text-sm">
+          <p className="text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300 lg:text-sm">
             {institution.briefing[language]}
           </p>
 
-          {/* Key Highlights */}
           {institution.highlights.length > 0 && (
-            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 space-y-2 dark:border-slate-800 dark:bg-slate-800/50 lg:p-3 lg:space-y-1.5">
-              <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200 lg:text-xs">
-                <Sparkles className="h-4 w-4 text-teal-600 dark:text-teal-400 lg:h-3.5 lg:w-3.5" />
-                <span>{t.highlights}</span>
-              </div>
-              <ul className="space-y-1.5 lg:space-y-1">
-                {institution.highlights.map((h, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300 lg:text-xs"
-                  >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500 lg:mt-1.5" />
-                    <span>{h[language]}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="space-y-1 pt-1">
+              {institution.highlights.map((h, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400 lg:text-xs"
+                >
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-600 dark:bg-teal-400 lg:mt-1.5" />
+                  <span>{h[language]}</span>
+                </li>
+              ))}
+            </ul>
           )}
 
-          {/* Other Campuses / Colleges of the same University */}
+          {/* Sibling Campuses */}
           {siblingCampuses.length > 0 && (
-            <div className="rounded-xl border border-teal-200/70 bg-teal-50/40 p-3.5 space-y-2 dark:border-teal-900/70 dark:bg-teal-950/30 lg:p-3">
-              <div className="flex items-center gap-1.5 text-sm font-semibold text-teal-900 dark:text-teal-300 lg:text-xs">
-                <Building2 className="h-4 w-4 text-teal-600 dark:text-teal-400 lg:h-3.5 lg:w-3.5" />
-                <span>{t.otherCampuses}</span>
+            <div className="pt-2 space-y-2">
+              <div className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                {t.otherCampuses}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {siblingCampuses.map((sibling) => (
@@ -460,7 +444,7 @@ export function InstitutionDetail({
                     key={sibling.id}
                     type="button"
                     onClick={() => onSelectInstitution(sibling)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-teal-800 transition hover:border-teal-600 hover:bg-teal-600 hover:text-white dark:border-teal-800 dark:bg-slate-900 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white lg:py-1 lg:text-[11px]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-800 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-teal-600 dark:hover:bg-teal-600 lg:text-[11px]"
                   >
                     <MapPin className="h-3 w-3 shrink-0" />
                     <span>
@@ -473,37 +457,33 @@ export function InstitutionDetail({
           )}
         </section>
 
-        {/* Quick Specs Grid */}
-        <section className="grid grid-cols-2 gap-2.5">
-          <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800 dark:bg-slate-800/40">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500 lg:text-[11px]">
-              <Globe className="h-3.5 w-3.5" />
-              <span>{t.languages}</span>
+        {/* 2. Key Specs Hairline Grid */}
+        <section className="grid grid-cols-2 divide-x divide-zinc-200/80 dark:divide-zinc-800">
+          <div className="px-4 py-3.5 sm:px-5">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+              {t.languages}
             </div>
-            <p className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100 lg:text-xs">
+            <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-zinc-100 lg:text-xs">
               {langLabels}
             </p>
           </div>
-
-          <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800 dark:bg-slate-800/40">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500 lg:text-[11px]">
-              <Wallet className="h-3.5 w-3.5" />
-              <span>{t.feesOverview}</span>
+          <div className="px-4 py-3.5 sm:px-5">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+              {t.feesOverview}
             </div>
-            <p className="mt-1 text-sm font-semibold text-teal-800 dark:text-teal-300 lg:text-xs">
+            <p className="mt-1 text-sm font-medium text-teal-700 dark:text-teal-400 lg:text-xs">
               {FEE_TIER_LABELS[institution.fees.tier][language]}
             </p>
           </div>
         </section>
 
-        {/* Tuition & Fees Breakdown */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
-              <Wallet className="h-4 w-4 text-teal-600 dark:text-teal-400" />
-              <span>{t.feesOverview}</span>
+        {/* 3. Tuition & Fees */}
+        <section className="space-y-2.5 px-4 py-4 sm:px-5">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+              {t.feesOverview}
             </h2>
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300 lg:px-2 lg:text-[11px]">
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
               {institution.fees.summary[language]}
             </span>
           </div>
@@ -512,12 +492,12 @@ export function InstitutionDetail({
             institution.fees.annualRangeUsd) && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {institution.fees.annualRangeSyp && (
-                <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/70">
-                  <div className="text-xs text-slate-500 dark:text-slate-400 lg:text-[11px]">
+                <div className="rounded-lg bg-zinc-50 px-3 py-2 dark:bg-zinc-900">
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 lg:text-[11px]">
                     {t.feesSyp}
                   </div>
                   <div
-                    className="mt-0.5 text-sm font-bold text-slate-900 dark:text-slate-100 lg:text-xs"
+                    className="mt-0.5 tabular-nums text-sm font-semibold text-zinc-900 dark:text-zinc-100 lg:text-xs"
                     dir={
                       language === 'ar' &&
                       !/\d/.test(institution.fees.annualRangeSyp)
@@ -530,12 +510,12 @@ export function InstitutionDetail({
                 </div>
               )}
               {institution.fees.annualRangeUsd && (
-                <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/70">
-                  <div className="text-xs text-slate-500 dark:text-slate-400 lg:text-[11px]">
+                <div className="rounded-lg bg-zinc-50 px-3 py-2 dark:bg-zinc-900">
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 lg:text-[11px]">
                     {t.feesUsd}
                   </div>
                   <div
-                    className="mt-0.5 text-sm font-bold text-slate-900 dark:text-slate-100 lg:text-xs"
+                    className="mt-0.5 tabular-nums text-sm font-semibold text-zinc-900 dark:text-zinc-100 lg:text-xs"
                     dir="ltr"
                   >
                     {institution.fees.annualRangeUsd}
@@ -545,71 +525,67 @@ export function InstitutionDetail({
             </div>
           )}
 
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 lg:text-xs">
+          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 lg:text-xs">
             {institution.fees.notes[language]}
           </p>
 
-          <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs text-slate-500 dark:bg-slate-800/60 dark:text-slate-400 lg:text-[11px]">
-            <Info className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-            <span>
-              {institution.dataStatus === 'official-info'
-                ? t.dataNoteOfficial
-                : t.dataNoteEstimated}
-            </span>
-          </div>
+          <p className="text-xs text-zinc-400 dark:text-zinc-500 lg:text-[11px]">
+            {institution.dataStatus === 'official-info'
+              ? t.dataNoteOfficial
+              : t.dataNoteEstimated}
+          </p>
         </section>
 
-        {/* Admission & Acceptance */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
-            <GraduationCap className="h-4 w-4 text-teal-600 dark:text-teal-400" />
-            <span>{t.admissionReq}</span>
+        {/* 4. Admission */}
+        <section className="space-y-1.5 px-4 py-4 sm:px-5">
+          <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+            {t.admissionReq}
           </h2>
-          <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 lg:text-xs">
+          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 lg:text-xs">
             {institution.admissionNote[language]}
           </p>
         </section>
 
-        {/* Majors Offered */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
+        {/* 5. Majors & Faculties (Hairline Table) */}
+        <section className="space-y-3 px-4 py-4 sm:px-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
-              <BookOpen className="h-4 w-4 text-teal-600 dark:text-teal-400" />
-              <span>
-                {t.majorsOffered} ({institution.majorsOrTracks.length})
+            <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+              {t.majorsOffered}{' '}
+              <span className="tabular-nums font-normal text-zinc-400">
+                ({institution.majorsOrTracks.length})
               </span>
             </h2>
           </div>
 
           {institution.majorsOrTracks.length > 4 && (
             <div className="relative">
-              <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500 lg:start-2.5 lg:h-3.5 lg:w-3.5" />
+              <Search className="pointer-events-none absolute start-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
               <input
                 type="text"
                 value={majorSearch}
                 onChange={(e) => setMajorSearch(e.target.value)}
                 placeholder={t.searchMajors}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pe-3 ps-9 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 lg:py-1.5 lg:ps-8 lg:text-xs"
+                className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-1.5 pe-3 ps-8 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 lg:text-xs"
               />
             </div>
           )}
 
-          <div className="space-y-2">
+          <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
             {filteredMajors.map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-800/50"
+                className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
               >
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 lg:text-xs">
+                  <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 lg:text-xs">
                     {item.name[language]}
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 lg:text-[11px]">
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 lg:text-[11px]">
                     {item.degreeOrStage[language]}
                   </div>
                 </div>
                 {item.durationYears && (
-                  <span className="shrink-0 rounded-md border border-slate-200/80 bg-white px-2 py-0.5 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 lg:text-[11px]">
+                  <span className="shrink-0 tabular-nums text-xs font-medium text-zinc-500 dark:text-zinc-400 lg:text-[11px]">
                     {item.durationYears} {t.durationYears}
                   </span>
                 )}
@@ -618,52 +594,43 @@ export function InstitutionDetail({
           </div>
         </section>
 
-        {/* Campus & Facilities */}
+        {/* 6. Facilities */}
         {institution.facilities.length > 0 && (
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
+          <section className="space-y-2 px-4 py-4 sm:px-5">
+            <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
               {t.facilities}
             </h2>
-            <div className="flex flex-wrap gap-1.5">
-              {institution.facilities.map((fac, idx) => (
-                <span
-                  key={idx}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 lg:text-xs"
-                >
-                  {fac[language]}
-                </span>
-              ))}
-            </div>
+            <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 lg:text-xs">
+              {institution.facilities.map((fac) => fac[language]).join(' · ')}
+            </p>
           </section>
         )}
 
-        {/* Contact Details */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
-            <Phone className="h-4 w-4 text-teal-600 dark:text-teal-400" />
-            <span>{t.contactDetails}</span>
+        {/* 7. Contact Details */}
+        <section className="space-y-2.5 px-4 py-4 sm:px-5">
+          <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+            {t.contactDetails}
           </h2>
 
-          <div className="space-y-2.5 text-sm lg:text-xs">
-            {/* Phone numbers */}
+          <div className="space-y-2 text-sm lg:text-xs">
             {institution.contact.phones.length > 0 ? (
               institution.contact.phones.map((phone) => (
                 <div
                   key={phone}
-                  className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/70"
+                  className="flex items-center justify-between gap-2 py-0.5"
                 >
                   <a
                     href={`tel:${phone.replace(/\s+/g, '')}`}
-                    className="inline-flex items-center gap-2 font-semibold text-slate-800 hover:text-teal-700 dark:text-slate-100 dark:hover:text-teal-400"
+                    className="inline-flex items-center gap-2 font-medium tabular-nums text-zinc-800 hover:text-teal-700 dark:text-zinc-100 dark:hover:text-teal-400"
                     dir="ltr"
                   >
-                    <Phone className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                    <Phone className="h-3.5 w-3.5 text-zinc-400" />
                     <span>{phone}</span>
                   </a>
                   <button
                     type="button"
                     onClick={() => handleCopyPhone(phone)}
-                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-700"
+                    className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 lg:text-[11px]"
                   >
                     {copiedPhone === phone ? (
                       <>
@@ -682,15 +649,13 @@ export function InstitutionDetail({
                 </div>
               ))
             ) : (
-              <div className="rounded-xl bg-slate-50 px-3 py-2 text-[11px] text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 {t.noDirectPhone}
-              </div>
+              </p>
             )}
 
-            {/* Email */}
             {institution.contact.email && (
-              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <div className="text-zinc-700 dark:text-zinc-300">
                 <a
                   href={`mailto:${institution.contact.email}`}
                   className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
@@ -701,33 +666,30 @@ export function InstitutionDetail({
               </div>
             )}
 
-            {/* Website */}
             {institution.contact.website && (
-              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <div>
                 <a
                   href={institution.contact.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="truncate font-medium text-teal-700 hover:underline dark:text-teal-400"
+                  className="inline-flex items-center gap-1.5 font-medium text-teal-700 hover:underline dark:text-teal-400"
                   dir="ltr"
                 >
-                  {institution.contact.website.replace(/^https?:\/\//, '')}
+                  <span>
+                    {institution.contact.website.replace(/^https?:\/\//, '')}
+                  </span>
+                  <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
             )}
 
-            {/* Address & Exact Coordinates Pin Link */}
-            <div className="flex items-start justify-between gap-2 text-slate-600 dark:text-slate-300">
-              <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-                <span>{institution.contact.address[language]}</span>
-              </div>
+            <div className="flex items-start justify-between gap-2 text-zinc-600 dark:text-zinc-300">
+              <span>{institution.contact.address[language]}</span>
               <a
                 href={getGoogleMapsCoordinatesUrl(institution)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 text-[11px] font-medium text-teal-700 hover:underline dark:text-teal-400"
+                className="shrink-0 tabular-nums text-[11px] font-medium text-teal-700 hover:underline dark:text-teal-400"
                 dir="ltr"
               >
                 {institution.coordinates.lat.toFixed(4)},{' '}
@@ -735,25 +697,22 @@ export function InstitutionDetail({
               </a>
             </div>
 
-            {/* Office Hours */}
             {institution.contact.officeHours && (
-              <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                <span>{institution.contact.officeHours[language]}</span>
+              <div className="text-zinc-500 dark:text-zinc-400">
+                {institution.contact.officeHours[language]}
               </div>
             )}
           </div>
         </section>
 
-        {/* Student Rating (1–5 ★) + Optional Short Comment */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900">
+        {/* 8. Student Ratings & Comments */}
+        <section className="space-y-3 px-4 py-4 sm:px-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100 lg:text-sm">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-zinc-100">
               <span>{t.studentReviews}</span>
               {institution.reviewCount > 0 && (
-                <span className="text-sm font-semibold text-amber-700 dark:text-amber-300 lg:text-xs">
-                  ({institution.rating.toFixed(1)} • {institution.reviewCount})
+                <span className="tabular-nums text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                  {institution.rating.toFixed(1)} · {institution.reviewCount}
                 </span>
               )}
             </h2>
@@ -763,11 +722,11 @@ export function InstitutionDetail({
                 type="button"
                 onClick={handleRefresh}
                 disabled={refreshing}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 lg:px-2 lg:py-1 lg:text-[11px]"
+                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 disabled:opacity-50 dark:text-zinc-400 dark:hover:bg-zinc-800 lg:text-[11px]"
                 title={t.refreshReviews}
               >
                 <RefreshCw
-                  className={`h-3.5 w-3.5 lg:h-3 lg:w-3 ${refreshing ? 'animate-spin' : ''}`}
+                  className={`h-3 w-3 ${refreshing ? 'animate-spin' : ''}`}
                 />
                 <span>{t.refreshReviews}</span>
               </button>
@@ -775,24 +734,24 @@ export function InstitutionDetail({
           </div>
 
           {!dbConnected ? (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/80 p-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300 lg:text-xs">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               {t.dbNotConnectedNotice}
-            </div>
+            </p>
           ) : (
             <div className="space-y-3">
               <form
                 onSubmit={handleSubmit}
-                className="space-y-2.5 rounded-xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-800/50"
+                className="space-y-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-900/60"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-slate-700 dark:text-slate-200 lg:text-xs">
+                  <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200 lg:text-xs">
                     {userRating !== null
                       ? `${t.yourRatingSaved}: ${userRating} ★`
                       : t.rateThisCampus}
                   </span>
 
                   <div
-                    className="flex items-center gap-1.5 lg:gap-1"
+                    className="flex items-center gap-1"
                     onMouseLeave={() => setHoveredStar(0)}
                     role="group"
                     aria-label={t.rateThisCampus}
@@ -813,7 +772,7 @@ export function InstitutionDetail({
                           className={`h-6 w-6 transition lg:h-5 lg:w-5 ${
                             star <= displayStars
                               ? 'fill-amber-400 text-amber-400'
-                              : 'text-slate-300 dark:text-slate-600'
+                              : 'text-zinc-300 dark:text-zinc-700'
                           }`}
                         />
                       </button>
@@ -822,14 +781,14 @@ export function InstitutionDetail({
                 </div>
 
                 {authUser && (
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 lg:text-[11px]">
+                  <div className="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 lg:text-[11px]">
                     <span>
                       {t.signedInAs}{' '}
-                      <strong className="text-slate-700 dark:text-slate-200">
+                      <strong className="text-zinc-800 dark:text-zinc-200">
                         {authUser.displayName}
                       </strong>
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2.5">
                       {(userRating !== null || myExistingReview) && (
                         <button
                           type="button"
@@ -844,7 +803,7 @@ export function InstitutionDetail({
                       <button
                         type="button"
                         onClick={onSignOut}
-                        className="font-medium text-slate-500 hover:underline dark:text-slate-400"
+                        className="font-medium text-zinc-500 hover:underline dark:text-zinc-400"
                       >
                         {t.signOut}
                       </button>
@@ -866,7 +825,7 @@ export function InstitutionDetail({
                       }}
                       onChange={(e) => setCommentInput(e.target.value)}
                       placeholder={t.commentPlaceholder}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
                     />
 
                     <div className="flex items-center gap-2">
@@ -882,12 +841,12 @@ export function InstitutionDetail({
                         }}
                         onChange={(e) => setAuthorName(e.target.value)}
                         placeholder={authUser?.displayName || t.yourNameOptional}
-                        className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
+                        className="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
                       />
                       <button
                         type="submit"
                         disabled={submitting || signingIn}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50 lg:px-3 lg:py-1.5 lg:text-xs"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-zinc-950 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-50 dark:bg-teal-600 dark:hover:bg-teal-500 lg:px-3 lg:py-1.5 lg:text-xs"
                       >
                         <Send className="h-3.5 w-3.5 lg:h-3 lg:w-3" />
                         <span>
@@ -908,7 +867,7 @@ export function InstitutionDetail({
                   </span>
                 )}
                 {ratingStatus === 'deleted' && (
-                  <span className="block text-xs font-medium text-slate-600 dark:text-slate-300 lg:text-[11px]">
+                  <span className="block text-xs font-medium text-zinc-600 dark:text-zinc-300 lg:text-[11px]">
                     {t.reviewDeleted}
                   </span>
                 )}
@@ -920,22 +879,19 @@ export function InstitutionDetail({
               </form>
 
               {commentedReviews.length > 0 && (
-                <div className="space-y-2">
+                <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
                   {commentedReviews.map((rev) => (
-                    <div
-                      key={rev.id}
-                      className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 space-y-1 dark:border-slate-800 dark:bg-slate-800/40"
-                    >
+                    <div key={rev.id} className="space-y-1 py-2.5 first:pt-0">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 lg:text-xs">
+                        <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100 lg:text-xs">
                           {rev.authorName || t.anonymousStudent}
                         </span>
-                        <span className="inline-flex items-center gap-0.5 text-sm font-bold text-amber-700 dark:text-amber-300 lg:text-xs">
-                          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400 lg:h-3 lg:w-3" />
+                        <span className="inline-flex items-center gap-0.5 tabular-nums text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                           {rev.rating}
                         </span>
                       </div>
-                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 lg:text-xs">
+                      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 lg:text-xs">
                         {rev.comment}
                       </p>
                     </div>
