@@ -8,6 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { SYRIA_INSTITUTIONS } from '../data/syriaInstitutions';
 import {
   FEE_TIER_LABELS,
   GOVERNORATES,
@@ -150,8 +151,11 @@ export function CatalogEditorModal({
     setAdminMsg('');
     setAdminErr('');
     try {
-      await saveCatalogToFirestore(catalogItems, authUser.email);
-      onCatalogUpdated(catalogItems);
+      const seedIds = new Set(SYRIA_INSTITUTIONS.map((item) => item.id));
+      const customEntries = catalogItems.filter((item) => !seedIds.has(item.id));
+      const merged = [...SYRIA_INSTITUTIONS, ...customEntries];
+      await saveCatalogToFirestore(merged, authUser.email);
+      onCatalogUpdated(merged);
       setAdminMsg(t.savedToFirestore);
     } catch (err) {
       setAdminErr(err instanceof Error ? err.message : 'Failed to publish');

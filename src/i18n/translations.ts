@@ -32,8 +32,21 @@ export const FEE_TIER_LABELS: Record<FeeTier, { en: string; ar: string }> = {
 
 const FEE_PHRASE_AR: Record<string, string> = {
   'Nominal registration (General)': 'رسوم تسجيل رمزية (تعليم عام)',
+  'General: Nominal | Parallel: 20k–40k new SYP/yr': 'عام: رمزي | موازٍ: 20–40 ألف ل.س جديدة/سنة',
+  'General: Nominal | Parallel: 30,000 new SYP/yr': 'عام: رمزي | موازٍ: 30 ألف ل.س جديدة/سنة',
   'Nominal (Undergrad) / Master fees': 'رسوم رمزية (إجازة) / رسوم ماجستير',
   'Fully funded': 'مجاني ومموّل بالكامل',
+  '~50k SYP/course (BA) · ~80k SYP (MA)': 'نحو 50 ألف ل.س/مقرر (إجازة) · 80 ألف (ماجستير)',
+  'Intl: $150–$250 / course': 'غير المقيمين: 150–250$ / مقرر',
+  'MOHE caps: 6k–13k new SYP / cr.hr': 'سقوف الوزارة: 6–13 ألف ل.س جديدة/ساعة',
+  'MOHE caps: 9k–13k new SYP / cr.hr': 'سقوف الوزارة: 9–13 ألف ل.س جديدة/ساعة',
+  'MOHE cap: up to 12,000 new SYP / cr.hr': 'سقف الوزارة: حتى 12 ألف ل.س جديدة/ساعة',
+  'MOHE caps: 6k–12k new SYP / cr.hr': 'سقوف الوزارة: 6–12 ألف ل.س جديدة/ساعة',
+  'MOHE caps: 6k–11k new SYP / cr.hr': 'سقوف الوزارة: 6–11 ألف ل.س جديدة/ساعة',
+  'Intl: $120–$350 / cr.hr': 'العرب والأجانب: 120–350$ / ساعة',
+  'Intl: ~$250–$300 / cr.hr': 'العرب والأجانب: 250–300$ / ساعة',
+  'Intl: $120–$300 / cr.hr': 'العرب والأجانب: 120–300$ / ساعة',
+  'Intl: $120–$250 / cr.hr': 'العرب والأجانب: 120–250$ / ساعة',
   'Per-course official public tariff': 'تعرفة حكومية رسمية لكل مقرر',
   'MOHE SYP credit-hour tariff (Syrians)': 'تعرفة الساعة المعتمدة بالليرة (للسوريين)',
 };

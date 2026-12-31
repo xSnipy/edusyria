@@ -48,10 +48,10 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Ministry Parallel & Open Fees', ar: 'مجاني (عام) / رسوم موازي ومفتوح حكومية' },
-      annualRangeSyp: 'Nominal registration (General)',
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
       notes: {
-        en: 'General admission (العام) is state-funded with nominal registration fees. Parallel (الموازي) and Open Learning fees are set annually by the Ministry of Higher Education.',
-        ar: 'التعليم العام مجاني برسوم تسجيل رمزية، بينما تُحدد رسوم الموازي والتعليم المفتوح سنوياً بقرارات وزارة التعليم العالي.',
+        en: 'General admission (العام) is state-funded with nominal registration fees. Incoming Parallel (الموازي) fees: 40,000 new SYP/yr (Dentistry), 30,000 (Engineering/Fine Arts), 20,000 (Law/Economics/Sciences/Humanities).',
+        ar: 'التعليم العام مجاني برسوم تسجيل رمزية، ورسوم الموازي السنوية الرسمية للمستجدين: 40,000 ل.س جديدة (طب الأسنان)، 30,000 (الهندسات والفنون الجميلة)، و20,000 (الحقوق والاقتصاد والعلوم والآداب).',
       },
     },
     languages: ['ar', 'en', 'fr'],
@@ -113,10 +113,10 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Ministry Parallel Fees', ar: 'مجاني (عام) / رسوم موازي حكومية' },
-      annualRangeSyp: 'Nominal registration (General)',
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
       notes: {
-        en: 'Medical admission starts via the national Pre-Med Preparatory Year (السنة التحضيرية للكليات الطبية).',
-        ar: 'يبدأ القبول في الطب والصيدلة والأسنان عبر السنة التحضيرية المركزية للكليات الطبية.',
+        en: 'General admission is free/nominal. Incoming Parallel (الموازي) fees: 40,000 new SYP/yr (Medicine/Pharmacy/Pre-Med), 30,000 (Health Sciences), 20,000 (Arts & Humanities).',
+        ar: 'التعليم العام مجاني؛ ورسوم الموازي السنوية الرسمية للمستجدين: 40,000 ل.س جديدة للطب والصيدلة والسنة التحضيرية، 30,000 للعلوم الصحية، و20,000 للآداب.',
       },
     },
     languages: ['ar', 'en', 'fr'],
@@ -179,10 +179,10 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Ministry Parallel Fees', ar: 'مجاني (عام) / رسوم موازي حكومية' },
-      annualRangeSyp: 'Nominal registration (General)',
+      annualRangeSyp: 'General: Nominal | Parallel: 30,000 new SYP/yr',
       notes: {
-        en: 'Public engineering tuition governed by Ministry of Higher Education.',
-        ar: 'تخضع لنظام التعليم العام والموازي في الجامعات الحكومية.',
+        en: 'General engineering admission is free/nominal; incoming Parallel (الموازي) engineering fee is 30,000 new SYP/yr.',
+        ar: 'التعليم العام مجاني؛ ورسم الموازي السنوي الرسمي لكليات الهندسة للمستجدين 30,000 ل.س جديدة.',
       },
     },
     languages: ['ar', 'en'],
@@ -242,8 +242,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Ministry Parallel Fees', ar: 'مجاني (عام) / رسوم موازي' },
-      annualRangeSyp: 'Nominal registration (General)',
-      notes: { en: 'Standard public university fees.', ar: 'وفق رسوم الجامعات الحكومية.' },
+      annualRangeSyp: 'General: Nominal | Parallel: 30,000 new SYP/yr',
+      notes: { en: 'General track is free/nominal; incoming Parallel engineering fee is 30,000 new SYP/yr.', ar: 'التعليم العام مجاني، ورسم الموازي الهندسي للمستجدين 30,000 ل.س جديدة سنوياً.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -295,8 +295,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Ministry Parallel Fees', ar: 'مجاني (عام) / موازٍ حكومي' },
-      annualRangeSyp: 'Nominal registration (General)',
-      notes: { en: 'Follows Damascus University public fee schedule.', ar: 'وفق رسوم جامعة دمشق الحكومية.' },
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
+      notes: { en: 'Follows Damascus University & MOHE public schedule: General free; Parallel incoming: 30,000 new SYP (Vet Medicine), 20,000 (Law/Economics/Education/Arts/Sciences).', ar: 'التعليم العام مجاني؛ والموازي للمستجدين 30,000 ل.س جديدة (الطب البيطري) و20,000 (الحقوق والاقتصاد والعلوم والتربية والآداب).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -348,8 +348,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Ministry Parallel Fees', ar: 'مجاني (عام) / موازٍ حكومي' },
-      annualRangeSyp: 'Nominal registration (General)',
-      notes: { en: 'Public university fees.', ar: 'رسوم جامعات حكومية.' },
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
+      notes: { en: 'General is free/nominal; Parallel incoming: 30,000 new SYP/yr (Engineering/Fine Arts) and 20,000 new SYP/yr (Humanities/Economics/Sciences).', ar: 'التعليم العام مجاني؛ والموازي للمستجدين 30,000 ل.س جديدة (الهندسات والفنون) و20,000 (الآداب والعلوم والاقتصاد).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -403,8 +403,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Ministry Parallel Fees', ar: 'مجاني (عام) / رسوم موازي حكومية' },
-      annualRangeSyp: 'Nominal registration (General)',
-      notes: { en: 'Public university fee structure governed by Ministry of Higher Education.', ar: 'تخضع لنظام الرسوم الحكومية المعتمدة.' },
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
+      notes: { en: 'General admission is free/nominal; incoming Parallel fees: 40,000 new SYP/yr (Medical), 30,000 (Engineering), 20,000 (Law/Economics/Sciences/Arts).', ar: 'التعليم العام مجاني؛ والموازي للمستجدين 40,000 ل.س جديدة (الطب/الأسنان/الصيدلة)، 30,000 (الهندسات)، و20,000 (الحقوق والاقتصاد والعلوم والآداب).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -456,8 +456,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Parallel Track Available', ar: 'مجاني (عام) / تعليم موازٍ' },
-      annualRangeSyp: 'Nominal registration (General)',
-      notes: { en: 'Standard Syrian public tuition tiers.', ar: 'وفق رسوم الجامعات الحكومية المعتمدة.' },
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
+      notes: { en: 'General is free/nominal; incoming Parallel fees: 40,000 new SYP/yr (Medical), 30,000 (Engineering/Agriculture), 20,000 (Economics/Law/Arts/Tourism).', ar: 'التعليم العام مجاني؛ والموازي للمستجدين 40,000 ل.س جديدة (الطب/الأسنان/الصيدلة)، 30,000 (الهندسات والزراعة)، و20,000 (الاقتصاد والحقوق والآداب).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -507,8 +507,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Parallel Track Available', ar: 'مجاني (عام) / تعليم موازٍ' },
-      annualRangeSyp: 'Nominal registration (General)',
-      notes: { en: 'Public university fees regulated centrally.', ar: 'رسوم حكومية نظامية.' },
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
+      notes: { en: 'General is free/nominal; incoming Parallel fees: 40,000 new SYP/yr (Medical), 30,000 (Engineering/Vet/Music), 20,000 (Law/Education/Arts).', ar: 'التعليم العام مجاني؛ والموازي للمستجدين 40,000 ل.س جديدة (الطب/الأسنان/الصيدلة)، 30,000 (الهندسات والبيطرة)، و20,000 (الحقوق والتربية والآداب).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -658,8 +658,12 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'low',
       summary: { en: 'Public E-Learning Course Fees', ar: 'رسوم عامة حسب المقررات' },
-      annualRangeSyp: 'Per-course official public tariff',
-      notes: { en: 'Calculated per registered course; international exam center students pay USD/EUR tariff.', ar: 'تُحسب حسب عدد المقررات المسجلة فصلياً، وتختلف للمقيمين في الخارج.' },
+      annualRangeSyp: '~50k SYP/course (BA) · ~80k SYP (MA)',
+      annualRangeUsd: 'Intl: $150–$250 / course',
+      notes: {
+        en: 'Per-course tuition inside Syria (~50,000 SYP/course undergrad, ~80,000 SYP/course Master’s, ~100,000 PhD/English level); non-resident students abroad pay ~$150–$250/course plus external exam center fees.',
+        ar: 'تُحتسب الرسوم حسب المقررات: نحو 50,000 ل.س للمقرر في الإجازة والمعاهد، 80,000 للماجستير، و100,000 للدكتوراه أو مستويات اللغة؛ وللطلاب خارج سوريا نحو 150–250$ للمقرر إضافة لرسوم مركز النفاذ.',
+      },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -709,8 +713,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Parallel Track', ar: 'مجاني (عام) / تعليم موازٍ' },
-      annualRangeSyp: 'Nominal registration (General)',
-      notes: { en: 'Public fee schedule.', ar: 'وفق الرسوم الحكومية الرسمية.' },
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
+      notes: { en: 'General admission is free/nominal; incoming Parallel fees: 40,000 new SYP/yr (Medical), 30,000 (Engineering/Vet/Nursing), 20,000 (Economics/Sciences/Arts).', ar: 'التعليم العام مجاني؛ والموازي للمستجدين 40,000 ل.س جديدة (الطب/الأسنان/الصيدلة)، 30,000 (الهندسات والبيطرة)، و20,000 (الاقتصاد والعلوم والآداب).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -756,8 +760,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Parallel Track', ar: 'مجاني (عام) / تعليم موازٍ' },
-      annualRangeSyp: 'Nominal registration (General)',
-      notes: { en: 'Public university fees.', ar: 'رسوم حكومية معتمدة.' },
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
+      notes: { en: 'General is free/nominal; incoming Parallel fees: 40,000 new SYP/yr (Medical), 30,000 (Engineering), 20,000 (Economics/Tourism/Sciences/Arts).', ar: 'التعليم العام مجاني؛ والموازي للمستجدين 40,000 ل.س جديدة (الكليات الطبية)، 30,000 (الهندسات)، و20,000 (السياحة والاقتصاد والعلوم والآداب).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -805,10 +809,10 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free / Nominal (General) & Parallel SYP Track', ar: 'مجاني / رسمي عام (ليرة سورية) وتعليم موازٍ' },
-      annualRangeSyp: 'Nominal registration (General)',
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
       notes: {
-        en: 'Recognized as an official Syrian public university (Decree 193, 2025). General track carries nominal SYP registration; Parallel fees follow official SYP college brackets.',
-        ar: 'جامعة حكومية رسمية بموجب المرسوم 193 لعام 2025؛ التعليم العام برسوم تسجيل رمزية بالليرة السورية، وتُحدد رسوم الموازي سنوياً حسب الكلية.',
+        en: 'Official public university (Decree 193, 2025). General registration is nominal (~67,000 old SYP); Parallel ranges ~1M–3M old SYP / 20k–40k new SYP by faculty.',
+        ar: 'جامعة حكومية رسمية بموجب المرسوم 193 لعام 2025؛ تسجيل التعليم العام رمزي (~67 ألف ل.س قديمة)، والموازي 1–3 مليون قديمة / 20–40 ألف جديدة حسب الكلية.',
       },
     },
     languages: ['ar', 'en'],
@@ -857,8 +861,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'free',
       summary: { en: 'Free (General) / Parallel Track', ar: 'مجاني (عام) / موازٍ' },
-      annualRangeSyp: 'Nominal registration (General)',
-      notes: { en: 'Standard public fee schedule.', ar: 'رسوم جامعات حكومية.' },
+      annualRangeSyp: 'General: Nominal | Parallel: 20k–40k new SYP/yr',
+      notes: { en: 'General is free/nominal; incoming Parallel fees: 40,000 new SYP/yr (Medical), 30,000 (Engineering/Vet/Agriculture), 20,000 (Sciences/Law/Economics/Arts).', ar: 'التعليم العام مجاني؛ والموازي للمستجدين 40,000 ل.س جديدة (الطب/الأسنان/الصيدلة)، 30,000 (الهندسات والبيطرة)، و20,000 (العلوم والحقوق والاقتصاد والآداب).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -912,10 +916,11 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'high',
       summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط بالساعة المعتمدة (تشمل الطب البشري)' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      annualRangeSyp: 'MOHE caps: 6k–13k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$350 / cr.hr',
       notes: {
-        en: 'Tuition is charged per registered credit hour under Ministry of Higher Education SYP caps (highest for Medicine, then Dentistry, Pharmacy, Engineering, and Business). Non-Syrian students pay USD credit-hour tariffs.',
-        ar: 'تُحتسب الأقساط حسب الساعات المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية للطلاب السوريين (الطب البشري ثم الأسنان والصيدلة والهندسات والإدارة)، وبالدولار لغير السوريين.',
+        en: 'Official MOHE max ceilings for Syrians: Medicine 13,000, Dentistry 12,000, Pharmacy 11,000, Engineering 9,000, Business 6,000 new SYP/cr.hr. (Non-Syrians pay USD credit-hour tariffs.)',
+        ar: 'سقوف الوزارة الرسمية للسوريين: الطب البشري 13,000، الأسنان 12,000، الصيدلة 11,000، الهندسات 9,000، الإدارة 6,000 ل.س جديدة للساعة المعتمدة (ولغير السوريين بالدولار).',
       },
     },
     languages: ['en', 'ar'],
@@ -966,8 +971,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'high',
       summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط بالساعة المعتمدة (تشمل الطب البشري)' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Charged per credit hour under Ministry SYP brackets (USD rates apply to non-Syrian students); merit scholarships available for top GPAs.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين)، مع منح تفوق فصلياً لأوائل الدفعات.' },
+      annualRangeSyp: 'MOHE caps: 6k–13k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$350 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Medicine 13,000, Dentistry 12,000, Pharmacy 11,000, Engineering/Architecture 9,000, Business/Media/Law 6,000 new SYP/cr.hr; GPA scholarships available.', ar: 'سقوف الوزارة للسوريين: الطب 13,000، الأسنان 12,000، الصيدلة 11,000، الهندسة والعمارة 9,000، الإدارة والحقوق والإعلام 6,000 ل.س جديدة للساعة، مع منح تفوق.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1015,8 +1021,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Credit-hour fees follow Ministry SYP caps by faculty (Dentistry/Pharmacy higher than Engineering and Business); USD rates apply to non-Syrian students.', ar: 'تُسدد بالساعة المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية (تختلف حسب الكلية)، وبالدولار لغير السوريين.' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Pharmacy 11,000, Engineering/Architecture 9,000, Business/Law/Fine Arts 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: الأسنان 12,000، الصيدلة 11,000، الهندسة والعمارة 9,000، الإدارة والحقوق 6,000 ل.س جديدة للساعة المعتمدة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1064,8 +1071,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Credit-hour fees follow Ministry SYP brackets by faculty (USD credit-hour rates apply to non-Syrian students).', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Pharmacy 11,000, Engineering/Architecture 9,000, Business 6,000 new SYP/cr.hr (USD tariffs for non-Syrians).', ar: 'سقوف الوزارة للسوريين: الأسنان 12,000، الصيدلة 11,000، الهندسة والعمارة 9,000، الإدارة 6,000 ل.س جديدة للساعة (وبالدولار لغير السوريين).' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1116,8 +1124,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'high',
       summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط بالساعة المعتمدة (تشمل الطب البشري)' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Charged per credit hour under Ministry SYP caps (USD rates apply to non-Syrians); merit scholarships available for high GPAs.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين)، مع حسومات تفوق فصلياً.' },
+      annualRangeSyp: 'MOHE caps: 6k–13k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$350 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Medicine 13,000, Pharmacy 11,000, Informatics/Comms Eng 9,000, Law/Admin/IR 6,000 new SYP/cr.hr; GPA discounts offered.', ar: 'سقوف الوزارة للسوريين: الطب 13,000، الصيدلة 11,000، الهندسة المعلوماتية 9,000، الحقوق والإدارة والعلاقات 6,000 ل.س جديدة للساعة، مع حسومات تفوق.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1163,8 +1172,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'high',
       summary: { en: 'MOHE Dental Credit-Hour Bracket', ar: 'أقساط كلية طب الأسنان وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Dentistry carries Ministry clinical credit-hour rates (higher than non-medical faculties); USD tariff applies to non-Syrian students.', ar: 'تُحتسب ساعات طب الأسنان السريرية وفق سقوف وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
+      annualRangeSyp: 'MOHE cap: up to 12,000 new SYP / cr.hr',
+      annualRangeUsd: 'Intl: ~$250–$300 / cr.hr',
+      notes: { en: 'MOHE max ceiling for Dentistry is 12,000 new SYP/cr.hr for Syrians (~$250–$300/cr.hr for non-Syrian students).', ar: 'سقف الوزارة لطب الأسنان للسوريين 12,000 ل.س جديدة للساعة المعتمدة (ونحو 250–300$ لغير السوريين).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1211,8 +1221,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'high',
       summary: { en: 'MOHE Credit-Hour Bracket (Dentistry & Pharmacy)', ar: 'أقساط بالساعة المعتمدة (أسنان وصيدلة)' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Same ASPU credit-hour fee structure governed by Ministry SYP caps (USD tariff applies to non-Syrian students).', ar: 'وفق نظام الساعة المعتمدة وسقوف وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Pharmacy 11,000, Law & Admin 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: الأسنان 12,000، الصيدلة 11,000، الحقوق والعلوم الإدارية 6,000 ل.س جديدة للساعة المعتمدة.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1260,8 +1271,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Fee per credit hour varies by college under Ministry SYP brackets (USD rates apply to non-Syrian students).', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Pharmacy 11,000, Engineering/Architecture 9,000, Law/Management 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: الأسنان 12,000، الصيدلة 11,000، الهندسة والعمارة 9,000، الحقوق والإدارة 6,000 ل.س جديدة للساعة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1308,8 +1320,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Follows Ministry SYP credit-hour caps (USD rates apply to non-Syrian students).', ar: 'وفق تسعيرة وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Pharmacy 11,000, Engineering 9,000, Applied Arts/Business 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: الأسنان 12,000، الصيدلة 11,000، الهندسات 9,000، الإدارة والفنون 6,000 ل.س جديدة للساعة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1355,8 +1368,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Credit-hour tuition under Ministry SYP caps (USD rates apply to non-Syrian students); semester installments available.', ar: 'تُسدد بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين) مع تقسيط فصلي.' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Pharmacy 11,000, Engineering 9,000, Business/Economics/English 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: الأسنان 12,000، الصيدلة 11,000، الهندسات 9,000، الإدارة واللغات 6,000 ل.س جديدة للساعة المعتمدة.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1402,8 +1416,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Includes Dental Prosthetics Technical Institute. Tuition follows Ministry SYP credit-hour caps (USD rates apply to non-Syrians).', ar: 'تضم المعهد التقاني للتعويضات السنية، وتُسدد الأقساط بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية.' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'Includes Dental Prosthetics Technical Institute (cap 4,000). Faculty caps: Dentistry 12,000, Pharmacy 11,000, Engineering 9,000, Law/Business 6,000 new SYP/cr.hr.', ar: 'تضم المعهد التقاني (سقف 4,000)؛ وسقوف الكليات: الأسنان 12,000، الصيدلة 11,000، الهندسات 9,000، الحقوق والإدارة 6,000 ل.س جديدة للساعة.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1451,8 +1466,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Charged per credit hour under Ministry SYP brackets (USD rates apply to non-Syrians); merit discounts available.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين)، مع حسومات تفوق.' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Pharmacy 11,000, Engineering/Architecture 9,000, Law/Admin/Translation 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: الأسنان 12,000، الصيدلة 11,000، الهندسة والعمارة 9,000، الحقوق والإدارة والترجمة 6,000 ل.س جديدة للساعة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1500,8 +1516,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'high',
       summary: { en: 'MOHE Credit-Hour Bracket (Medical Focus)', ar: 'أقساط الكليات الطبية وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Includes clinical hospital lab training under Ministry SYP credit-hour caps (USD rates apply to non-Syrians); separate dorm fees.', ar: 'تشمل التدريب السريري في المشفى وتُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (مع رسوم منفصلة للسكن).' },
+      annualRangeSyp: 'MOHE caps: 9k–13k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$350 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Medicine 13,000, Dentistry 12,000, Pharmacy 11,000, Biomedical Eng 9,000 new SYP/cr.hr (separate dorm fees).', ar: 'سقوف الوزارة للسوريين: الطب 13,000، الأسنان 12,000، الصيدلة 11,000، الهندسة الطبية 9,000 ل.س جديدة للساعة (مع رسوم منفصلة للسكن).' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1550,8 +1567,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Credit-hour fees under Ministry SYP brackets (USD rates apply to non-Syrians); excellence scholarships available.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين)، مع منح تفوق للطلاب الأوائل.' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Pharmacy 11,000, Engineering/Architecture 9,000, Business/Arts 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: الأسنان 12,000، الصيدلة 11,000، الهندسة والعمارة 9,000، الإدارة والفنون 6,000 ل.س جديدة للساعة المعتمدة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1598,8 +1616,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'high',
       summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة (تشمل الطب البشري)' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Syrian students pay SYP credit-hour tariffs under Ministry caps (varies by faculty); moderate local housing costs.', ar: 'يدفع الطلاب السوريون بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية، مع تكاليف سكن معتدلة في القرى المحيطة.' },
+      annualRangeSyp: 'MOHE caps: 6k–13k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$350 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Medicine 13,000, Dentistry 12,000, Pharmacy 11,000, Engineering 9,000, Business/Law 6,000 new SYP/cr.hr; affordable local housing.', ar: 'سقوف الوزارة للسوريين: الطب 13,000، الأسنان 12,000، الصيدلة 11,000، الهندسات 9,000، الإدارة والحقوق 6,000 ل.س جديدة للساعة، مع سكن طلابي معتدل الكلفة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1647,8 +1666,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'high',
       summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة (تشمل الطب)' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Syrian students pay SYP credit-hour tariffs per Ministry caps; USD credit-hour brackets apply only to non-Syrian students.', ar: 'يدفع الطلاب السوريون بالليرة السورية وفق سقوف وزارة التعليم العالي، وتُطبق الرسوم الدولارية على الطلاب العرب والأجانب.' },
+      annualRangeSyp: 'MOHE caps: 6k–13k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$350 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Medicine 13,000, Dentistry 12,000, Pharmacy 11,000, Engineering 9,000, Law/Business/Languages 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: الطب 13,000، الأسنان 12,000، الصيدلة 11,000، الهندسات 9,000، الحقوق والأعمال واللغات 6,000 ل.س جديدة للساعة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1694,8 +1714,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Tuition regulated per Ministry SYP credit-hour caps (USD rates apply to non-Syrians); merit discounts offered.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية، مع منح تفوق للطلبة الأوائل.' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Pharmacy 11,000, Engineering/Architecture 9,000, Business/Law 6,000 new SYP/cr.hr; 10% merit discount options.', ar: 'سقوف الوزارة للسوريين: الأسنان 12,000، الصيدلة 11,000، الهندسة والعمارة 9,000، الإدارة والحقوق 6,000 ل.س جديدة للساعة (مع منح تفوق).' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1745,8 +1766,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Regulated by Ministry SYP credit-hour brackets (USD rates apply to non-Syrians).', ar: 'وفق سقوف وزارة التعليم العالي للساعة المعتمدة بالليرة السورية.' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, Engineering/Architecture 9,000, Business/English 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: طب الأسنان 12,000، الهندسة والعمارة 9,000، إدارة الأعمال والإنجليزية 6,000 ل.س جديدة للساعة المعتمدة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1792,8 +1814,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Syrian students pay SYP credit-hour rates per Ministry caps; USD tariff applies to non-Syrian students.', ar: 'يدفع الطلاب السوريون بالليرة السورية وفق تسعيرة الوزارة، والدولار لغير السوريين.' },
+      annualRangeSyp: 'MOHE caps: 6k–12k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$300 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Dentistry 12,000, IT/Comms Eng 9,000, Business/Marketing 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: طب الأسنان 12,000، الهندسة المعلوماتية 9,000، الأعمال والتسويق 6,000 ل.س جديدة للساعة المعتمدة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1841,8 +1864,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     fees: {
       tier: 'medium',
       summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
-      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
-      notes: { en: 'Varies by faculty under Ministry SYP credit-hour caps (USD rates apply to non-Syrians).', ar: 'تختلف حسب الكلية وفق سقوف وزارة التعليم العالي بالليرة السورية.' },
+      annualRangeSyp: 'MOHE caps: 6k–11k new SYP / cr.hr',
+      annualRangeUsd: 'Intl: $120–$250 / cr.hr',
+      notes: { en: 'MOHE max ceilings (Syrians): Pharmacy 11,000, Engineering/Architecture/Agri 9,000, Business/Tourism 6,000 new SYP/cr.hr.', ar: 'سقوف الوزارة للسوريين: الصيدلة 11,000، الهندسة والعمارة والزراعة 9,000، إدارة الأعمال والسياحة 6,000 ل.س جديدة للساعة المعتمدة.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {

@@ -500,12 +500,7 @@ export const InstitutionDetail = memo(function InstitutionDetail({
                   </div>
                   <div
                     className="mt-0.5 tabular-nums text-sm font-semibold text-zinc-900 dark:text-zinc-100 lg:text-xs"
-                    dir={
-                      language === 'ar' &&
-                      !/\d/.test(institution.fees.annualRangeSyp)
-                        ? 'rtl'
-                        : 'ltr'
-                    }
+                    dir="auto"
                   >
                     {localizeFeeRange(institution.fees.annualRangeSyp, language)}
                   </div>
@@ -518,9 +513,9 @@ export const InstitutionDetail = memo(function InstitutionDetail({
                   </div>
                   <div
                     className="mt-0.5 tabular-nums text-sm font-semibold text-zinc-900 dark:text-zinc-100 lg:text-xs"
-                    dir="ltr"
+                    dir="auto"
                   >
-                    {institution.fees.annualRangeUsd}
+                    {localizeFeeRange(institution.fees.annualRangeUsd, language)}
                   </div>
                 </div>
               )}
@@ -691,17 +686,17 @@ export const InstitutionDetail = memo(function InstitutionDetail({
               </div>
             )}
 
-            <div className="flex items-start justify-between gap-2 text-zinc-600 dark:text-zinc-300">
+            <div className="flex items-center justify-between gap-2 text-zinc-600 dark:text-zinc-300">
               <span>{institution.contact.address[language]}</span>
               <a
                 href={getGoogleMapsCoordinatesUrl(institution)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 tabular-nums text-[11px] font-medium text-teal-700 hover:underline dark:text-teal-400"
-                dir="ltr"
+                title={t.openInGoogleMaps}
+                aria-label={t.openInGoogleMaps}
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-teal-600 transition hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-teal-400 dark:hover:bg-zinc-800"
               >
-                {institution.coordinates.lat.toFixed(4)},{' '}
-                {institution.coordinates.lng.toFixed(4)}
+                <MapPin className="h-3.5 w-3.5" />
               </a>
             </div>
 

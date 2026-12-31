@@ -196,10 +196,11 @@ export function CompareModal({
                           {FEE_TIER_LABELS[inst.fees.tier][language]}
                         </div>
                         <div className="text-slate-600 dark:text-slate-300" dir="auto">
-                          {inst.fees.annualRangeUsd ||
-                            (inst.fees.annualRangeSyp
-                              ? localizeFeeRange(inst.fees.annualRangeSyp, language)
-                              : inst.fees.summary[language])}
+                          {inst.fees.annualRangeSyp
+                            ? localizeFeeRange(inst.fees.annualRangeSyp, language)
+                            : inst.fees.annualRangeUsd
+                              ? localizeFeeRange(inst.fees.annualRangeUsd, language)
+                              : inst.fees.summary[language]}
                         </div>
                       </td>
                     ))}
