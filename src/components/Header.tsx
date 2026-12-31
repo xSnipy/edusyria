@@ -56,7 +56,7 @@ export function Header({
   const t = UI_TEXT[language];
 
   return (
-    <header className="sticky top-0 z-30 flex h-13 shrink-0 items-center justify-between gap-2 border-b border-zinc-200/80 bg-white/95 px-3 backdrop-blur-md transition-colors dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-5">
+    <header className="sticky top-0 z-30 flex h-13 shrink-0 items-center justify-between gap-2 border-b border-zinc-200/80 bg-white px-3 transition-colors dark:border-zinc-800 dark:bg-zinc-950 sm:px-5">
       {/* Brand */}
       <button
         type="button"

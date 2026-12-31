@@ -32,11 +32,11 @@ export function CompareModal({
 
   return (
     <div
-      className="fixed inset-0 z-[1200] flex items-center justify-center bg-zinc-950/50 p-4 backdrop-blur-xs dark:bg-black/70"
+      className="fixed inset-0 z-[1200] flex items-center justify-center bg-zinc-950/60 p-4 dark:bg-black/75"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
+        className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xl transform-gpu dark:border-zinc-800 dark:bg-zinc-950"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

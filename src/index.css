@@ -23,7 +23,15 @@
   }
 }
 
-/* Custom subtle scrollbars for high-density clean lists */
+/* Custom subtle scrollbars & GPU-composited smooth scrolling for lists and modals */
+.edu-scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  contain: layout paint;
+  will-change: scroll-position;
+  transform: translateZ(0);
+}
+
 .edu-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;

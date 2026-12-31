@@ -1,4 +1,5 @@
 import { FileText, ShieldCheck, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { UI_TEXT } from '../i18n/translations';
 import type { Language } from '../types/institution';
 
@@ -19,17 +20,25 @@ export function LegalModal({
   onChangeTab,
   onClose,
 }: LegalModalProps) {
+  const scrollBodyRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (isOpen && scrollBodyRef.current) {
+      scrollBodyRef.current.scrollTop = 0;
+    }
+  }, [activeTab, isOpen]);
+
   if (!isOpen) return null;
   const t = UI_TEXT[language];
   const isAr = language === 'ar';
 
   return (
     <div
-      className="fixed inset-0 z-[1250] flex items-center justify-center bg-zinc-950/55 p-4 backdrop-blur-xs dark:bg-black/75"
+      className="fixed inset-0 z-[1250] flex items-center justify-center bg-zinc-950/60 p-4 dark:bg-black/75"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
+        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xl transform-gpu dark:border-zinc-800 dark:bg-zinc-950"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -81,8 +90,11 @@ export function LegalModal({
           </div>
         </div>
 
-        {/* Body */}
-        <div className="edu-scroll flex-1 space-y-4 overflow-y-auto p-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+        {/* Body (GPU-composited scroll container without backdrop-blur overhead) */}
+        <div
+          ref={scrollBodyRef}
+          className="edu-scroll flex-1 space-y-4 overflow-y-auto p-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
+        >
           {activeTab === 'privacy' ? (
             isAr ? (
               <>

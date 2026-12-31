@@ -233,11 +233,11 @@ export function CatalogEditorModal({
 
   return (
     <div
-      className="fixed inset-0 z-[1300] flex items-center justify-center bg-slate-900/55 p-3 backdrop-blur-xs sm:p-4"
+      className="fixed inset-0 z-[1300] flex items-center justify-center bg-slate-900/60 p-3 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+        className="flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl transform-gpu dark:border-slate-700 dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
