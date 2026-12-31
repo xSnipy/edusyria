@@ -1,7 +1,7 @@
 import L from 'leaflet';
 import { Compass, LocateFixed } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef } from 'react';
-import { GOVERNORATES, UI_TEXT } from '../i18n/translations';
+import { FEE_TIER_LABELS, GOVERNORATES, UI_TEXT } from '../i18n/translations';
 import { getGoogleMapsDirectionsUrl } from '../services/institutionService';
 import type {
   FundingTab,
@@ -108,7 +108,7 @@ function buildPopupElement(
 
   const fee = document.createElement('span');
   fee.className = 'edu-popup-fee';
-  fee.textContent = inst.fees.summary[language];
+  fee.textContent = FEE_TIER_LABELS[inst.fees.tier][language];
 
   meta.append(rating, fee);
 

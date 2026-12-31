@@ -113,8 +113,8 @@
 }
 
 .edu-popup-card {
-  min-width: 205px;
-  max-width: 255px;
+  min-width: 215px;
+  max-width: 280px;
 }
 .edu-popup-title {
   font-weight: 600;
@@ -135,9 +135,9 @@
 }
 .edu-popup-meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   margin-top: 6px;
   font-size: 11px;
 }
@@ -154,6 +154,9 @@
   color: #0f766e;
   font-weight: 500;
   text-align: end;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .dark .edu-popup-fee {
   color: #2dd4bf;
