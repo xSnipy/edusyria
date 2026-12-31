@@ -1,7 +1,6 @@
 import {
   GitCompareArrows,
   MapPin,
-  Plus,
   Search,
   Star,
   Trash2,
@@ -206,31 +205,25 @@ export function CompareModal({
                           type="button"
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={() => pickUniversity(inst.id)}
-                          className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-xs transition ${
+                          className={`flex w-full items-center gap-2.5 px-3 py-2 text-start text-xs transition ${
                             isHighlighted
                               ? 'bg-zinc-100 dark:bg-zinc-800'
                               : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/60'
                           }`}
                         >
-                          <div className="flex min-w-0 items-center gap-2">
-                            <span
-                              className={`h-2 w-2 shrink-0 rounded-full ${
-                                isPrivate ? 'bg-sky-600' : 'bg-teal-600'
-                              }`}
-                            />
-                            <div className="min-w-0">
-                              <div className="truncate font-semibold text-zinc-900 dark:text-zinc-100">
-                                {inst.name[language]}
-                              </div>
-                              <div className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
-                                {inst.city[language]} · {GOVERNORATES[inst.governorate][language]}
-                              </div>
+                          <span
+                            className={`h-2 w-2 shrink-0 rounded-full ${
+                              isPrivate ? 'bg-sky-600' : 'bg-teal-600'
+                            }`}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate font-semibold text-zinc-900 dark:text-zinc-100">
+                              {inst.name[language]}
+                            </div>
+                            <div className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+                              {inst.city[language]} · {GOVERNORATES[inst.governorate][language]}
                             </div>
                           </div>
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-teal-600/25 bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700 dark:border-teal-500/30 dark:bg-teal-950/60 dark:text-teal-300">
-                            <Plus className="h-3 w-3" />
-                            <span>{t.addShort}</span>
-                          </span>
                         </button>
                       );
                     })
