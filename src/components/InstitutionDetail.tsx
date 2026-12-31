@@ -41,6 +41,7 @@ import {
 } from '../services/reviewService';
 import type { Institution, Language } from '../types/institution';
 import type { StudentReview } from '../types/review';
+import type { LegalTab } from './LegalModal';
 
 interface InstitutionDetailProps {
   language: Language;
@@ -60,6 +61,7 @@ interface InstitutionDetailProps {
   onToggleFavorite: (id: string) => void;
   isCompared: boolean;
   onToggleCompare: (id: string) => void;
+  onOpenLegal: (tab: LegalTab) => void;
 }
 
 export function InstitutionDetail({
@@ -80,6 +82,7 @@ export function InstitutionDetail({
   onToggleFavorite,
   isCompared,
   onToggleCompare,
+  onOpenLegal,
 }: InstitutionDetailProps) {
   const t = UI_TEXT[language];
   const [majorSearch, setMajorSearch] = useState('');
@@ -529,7 +532,15 @@ export function InstitutionDetail({
           <p className="text-xs text-zinc-400 dark:text-zinc-500 lg:text-[11px]">
             {institution.dataStatus === 'official-info'
               ? t.dataNoteOfficial
-              : t.dataNoteEstimated}
+              : t.dataNoteEstimated}{' '}
+            ·{' '}
+            <button
+              type="button"
+              onClick={() => onOpenLegal('terms')}
+              className="font-medium text-teal-700 hover:underline dark:text-teal-400"
+            >
+              {t.termsOfUse}
+            </button>
           </p>
         </section>
 
@@ -871,6 +882,17 @@ export function InstitutionDetail({
                     {ratingErrorMsg || t.ratingError}
                   </span>
                 )}
+
+                <p className="text-[11px] text-zinc-400 dark:text-zinc-500">
+                  {t.reviewPrivacyHint}{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenLegal('privacy')}
+                    className="font-medium text-teal-700 hover:underline dark:text-teal-400"
+                  >
+                    {t.privacyPolicy}
+                  </button>
+                </p>
               </form>
 
               {commentedReviews.length > 0 && (

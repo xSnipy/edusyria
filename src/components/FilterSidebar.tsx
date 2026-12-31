@@ -26,6 +26,7 @@ import type {
   Language,
   SortOption,
 } from '../types/institution';
+import type { LegalTab } from './LegalModal';
 
 interface FilterSidebarProps {
   language: Language;
@@ -41,6 +42,7 @@ interface FilterSidebarProps {
   onToggleFavorite: (id: string) => void;
   compareIds: string[];
   onToggleCompare: (id: string) => void;
+  onOpenLegal: (tab: LegalTab) => void;
 }
 
 export function FilterSidebar({
@@ -57,6 +59,7 @@ export function FilterSidebar({
   onToggleFavorite,
   compareIds,
   onToggleCompare,
+  onOpenLegal,
 }: FilterSidebarProps) {
   const t = UI_TEXT[language];
   const [showMoreFilters, setShowMoreFilters] = useState(false);
@@ -390,6 +393,24 @@ export function FilterSidebar({
             );
           })
         )}
+
+        <footer className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-2 pb-1 text-[11px] text-zinc-400 dark:text-zinc-500">
+          <button
+            type="button"
+            onClick={() => onOpenLegal('privacy')}
+            className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+          >
+            {t.privacyPolicy}
+          </button>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            onClick={() => onOpenLegal('terms')}
+            className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+          >
+            {t.termsOfUse}
+          </button>
+        </footer>
       </div>
     </div>
   );

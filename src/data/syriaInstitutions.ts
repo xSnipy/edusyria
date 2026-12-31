@@ -470,8 +470,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     contact: {
       phones: ['+963 41 422 200'],
-      email: 'info@tishreen.edu.sy',
-      website: 'https://www.tishreen.edu.sy',
+      website: 'https://latakia-univ.edu.sy',
       address: { en: 'Southern Entrance, next to University Hospital, Latakia', ar: 'المدخل الجنوبي، بجانب المشفى الجامعي، اللاذقية' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 2:30 PM', ar: 'الأحد – الخميس، 8:30 ص – 2:30 ظ' },
     },
@@ -522,8 +521,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     contact: {
       phones: ['+963 31 9910'],
-      email: 'webadmin@albaath-univ.edu.sy',
-      website: 'https://www.albaath-univ.edu.sy',
+      website: 'https://homs-univ.edu.sy',
       address: { en: 'Damascus–Aleppo International Rd, Homs, Syria', ar: 'طريق دمشق - حلب الدولي، حمص، سوريا' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 2:30 PM', ar: 'الأحد – الخميس، 8:30 ص – 2:30 ظ' },
     },
@@ -805,10 +803,13 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
       { name: { en: 'Economics, Sharia, Law, Education & Arts', ar: 'الاقتصاد والشريعة والحقوق والتربية والآداب' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
-      tier: 'low',
-      summary: { en: 'Low Public Tuition Fees', ar: 'رسوم جامعية عامة ميسرة' },
-      annualRangeUsd: '$150 – $400',
-      notes: { en: 'Low nominal annual tuition structure.', ar: 'رسوم رمزية/ميسرة للجامعة العامة في إدلب.' },
+      tier: 'free',
+      summary: { en: 'Free / Nominal (General) & Parallel SYP Track', ar: 'مجاني / رسمي عام (ليرة سورية) وتعليم موازٍ' },
+      annualRangeSyp: 'Nominal registration (General)',
+      notes: {
+        en: 'Recognized as an official Syrian public university (Decree 193, 2025). General track carries nominal SYP registration; Parallel fees follow official SYP college brackets.',
+        ar: 'جامعة حكومية رسمية بموجب المرسوم 193 لعام 2025؛ التعليم العام برسوم تسجيل رمزية بالليرة السورية، وتُحدد رسوم الموازي سنوياً حسب الكلية.',
+      },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -821,7 +822,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     contact: {
       phones: [],
-      website: 'https://idlib.university',
+      website: 'https://idlib.edu.sy',
       address: { en: 'Idlib City, Idlib Governorate, Syria', ar: 'مدينة إدلب، سوريا' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 2:30 PM', ar: 'الأحد – الخميس، 8:30 ص – 2:30 ظ' },
     },
@@ -910,11 +911,11 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'high',
-      summary: { en: 'Private Credit-Hour Tuition (Varies by Faculty)', ar: 'أقساط بالساعة المعتمدة حسب الكلية' },
-      annualRangeUsd: '$1,800 – $4,800',
+      summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط بالساعة المعتمدة (تشمل الطب البشري)' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
       notes: {
-        en: 'Medicine & Dentistry carry higher credit-hour rates than Engineering and Business. Paid in SYP per Ministry private-university brackets.',
-        ar: 'تختلف قيمة الساعة المعتمدة بين الكليات الطبية والهندسية والإدارية وتُسدد وفق التعرفة المعتمدة.',
+        en: 'Tuition is charged per registered credit hour under Ministry of Higher Education SYP caps (highest for Medicine, then Dentistry, Pharmacy, Engineering, and Business). Non-Syrian students pay USD credit-hour tariffs.',
+        ar: 'تُحتسب الأقساط حسب الساعات المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية للطلاب السوريين (الطب البشري ثم الأسنان والصيدلة والهندسات والإدارة)، وبالدولار لغير السوريين.',
       },
     },
     languages: ['en', 'ar'],
@@ -964,9 +965,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'high',
-      summary: { en: 'Private Credit-Hour Tuition + Optional Dorms', ar: 'أقساط بالساعة المعتمدة + سكن اختياري' },
-      annualRangeUsd: '$1,700 – $4,600',
-      notes: { en: 'Merit scholarships available for top GPAs each semester.', ar: 'منح تفوق فصلياً لأوائل الدفعات.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط بالساعة المعتمدة (تشمل الطب البشري)' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Charged per credit hour under Ministry SYP brackets (USD rates apply to non-Syrian students); merit scholarships available for top GPAs.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين)، مع منح تفوق فصلياً لأوائل الدفعات.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1013,9 +1014,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Moderate–High Private Credit Tuition', ar: 'أقساط خاصة متوسطة إلى مرتفعة' },
-      annualRangeUsd: '$1,500 – $3,400',
-      notes: { en: 'Credit-hour tuition regulated per ministry brackets.', ar: 'وفق تسعيرة وزارة التعليم العالي للجامعات الخاصة.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Credit-hour fees follow Ministry SYP caps by faculty (Dentistry/Pharmacy higher than Engineering and Business); USD rates apply to non-Syrian students.', ar: 'تُسدد بالساعة المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية (تختلف حسب الكلية)، وبالدولار لغير السوريين.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1062,9 +1063,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Fees', ar: 'أقساط خاصة بالساعة المعتمدة' },
-      annualRangeUsd: '$1,500 – $3,600',
-      notes: { en: 'Credit fees set per Ministry private university tiers.', ar: 'وفق تسعيرة وزارة التعليم العالي للجامعات الخاصة.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Credit-hour fees follow Ministry SYP brackets by faculty (USD credit-hour rates apply to non-Syrian students).', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1114,9 +1115,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'high',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط بالساعة المعتمدة' },
-      annualRangeUsd: '$1,600 – $4,500',
-      notes: { en: 'Academic merit scholarships for high GPAs.', ar: 'حسومات تفوق للمعدلات الفصلية المرتفعة.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط بالساعة المعتمدة (تشمل الطب البشري)' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Charged per credit hour under Ministry SYP caps (USD rates apply to non-Syrians); merit scholarships available for high GPAs.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين)، مع حسومات تفوق فصلياً.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1161,9 +1162,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'high',
-      summary: { en: 'Private Dental Credit Tuition', ar: 'أقساط كلية طب الأسنان الخاصة' },
-      annualRangeUsd: '$2,400 – $4,200',
-      notes: { en: 'Includes clinical dental practice facilities.', ar: 'تشمل التدريب السريري في العيادات.' },
+      summary: { en: 'MOHE Dental Credit-Hour Bracket', ar: 'أقساط كلية طب الأسنان وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Dentistry carries Ministry clinical credit-hour rates (higher than non-medical faculties); USD tariff applies to non-Syrian students.', ar: 'تُحتسب ساعات طب الأسنان السريرية وفق سقوف وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1209,9 +1210,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'high',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط بالساعة المعتمدة' },
-      annualRangeUsd: '$1,600 – $4,200',
-      notes: { en: 'Same ASPU credit-hour fee structure.', ar: 'وفق نظام الأقساط المعتمد في جامعة الشام.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (Dentistry & Pharmacy)', ar: 'أقساط بالساعة المعتمدة (أسنان وصيدلة)' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Same ASPU credit-hour fee structure governed by Ministry SYP caps (USD tariff applies to non-Syrian students).', ar: 'وفق نظام الساعة المعتمدة وسقوف وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1234,8 +1235,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     slug: 'al-rasheed-private-university-bud',
     category: 'university',
     fundingType: 'private',
-    name: { en: 'Al-Rasheed International University (British University in Damascus - BUD)', ar: 'جامعة الرشيد الدولية الخاصة (الجامعة البريطانية في دمشق)' },
-    shortName: 'RU / BUD',
+    name: { en: 'British University in Damascus (BUD) — formerly Al-Rasheed', ar: 'الجامعة البريطانية في دمشق (BUD) – الرشيد سابقاً' },
+    shortName: 'BUD / RU',
     governorate: 'daraa',
     city: { en: 'Ghabagheb / Jabeb (Daraa Hwy, ~40 km from Damascus)', ar: 'أوتوستراد دمشق - درعا (غباغب / جباب)' },
     coordinates: { lat: 33.045, lng: 36.224 },
@@ -1243,8 +1244,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2007,
     briefing: {
-      en: 'Accredited private university on the Damascus–Daraa Highway (also known recently as the British University in Damascus - BUD), offering Dentistry, Pharmacy, Physical Therapy, IT/Communications/Mechatronics Engineering, Architecture, Law, and Business.',
-      ar: 'جامعة خاصة معتمدة على أوتوستراد دمشق - درعا (عُرفت حديثاً بالجامعة البريطانية في دمشق BUD)، وتضم طب الأسنان والصيدلة والعلاج الفيزيائي وهندسة المعلوماتية والاتصالات والميكاترونيكس والعمارة والحقوق والإدارة.',
+      en: 'Accredited private university on the Damascus–Daraa Highway (chartered 2007 as Al-Rasheed International University and officially updated in 2026 to British University in Damascus - BUD), offering Dentistry, Pharmacy, Physical Therapy, IT/Communications/Mechatronics Engineering, Architecture, Law, and Management.',
+      ar: 'جامعة خاصة معتمدة على أوتوستراد دمشق - درعا (تأسست عام 2007 باسم جامعة الرشيد الدولية وتغيّر اسمها رسمياً عام 2026 إلى الجامعة البريطانية في دمشق BUD)، وتضم طب الأسنان والصيدلة والعلاج الفيزيائي وهندسة المعلوماتية والاتصالات والميكاترونيكس والعمارة والحقوق والإدارة.',
     },
     highlights: [
       { en: 'Broad Engineering, Medical & Law faculties', ar: 'تنوع في كليات الهندسة والأسنان والصيدلة والحقوق' },
@@ -1258,9 +1259,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط خاصة بالساعة المعتمدة' },
-      annualRangeUsd: '$1,400 – $3,400',
-      notes: { en: 'Fee per credit hour varies by college.', ar: 'تختلف تكلفة الساعة حسب الكلية.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Fee per credit hour varies by college under Ministry SYP brackets (USD rates apply to non-Syrian students).', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1273,11 +1274,11 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     contact: {
       phones: [],
-      website: 'https://www.ru.edu.sy',
+      website: 'https://bud.edu.sy',
       address: { en: 'Damascus–Daraa Highway (~40–45 km south of Damascus)', ar: 'أوتوستراد دمشق - درعا الدولي (كم 40–45)' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 3:00 PM', ar: 'الأحد – الخميس، 8:30 ص – 3:00 م' },
     },
-    dataStatus: 'estimated-directory',
+    dataStatus: 'official-info',
   },
   {
     id: 'uni-ypu',
@@ -1291,10 +1292,10 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     coordinates: { lat: 33.0055, lng: 36.2255 },
     rating: 0,
     reviewCount: 0,
-    foundedYear: 2008,
+    foundedYear: 2007,
     briefing: {
-      en: 'Private university in Jabeb (Daraa Governorate) offering Dentistry, Pharmacy, Informatics & Communications, Civil & Environmental Engineering, Architecture, Applied Arts, and Admin & Finance.',
-      ar: 'جامعة خاصة في منطقة جباب بمحافظة درعا، وتضم كليات طب الأسنان والصيدلة وهندسة المعلوماتية والاتصالات والهندسة المدنية والعمارة والتصميم والفنون التطبيقية والعلوم الإدارية.',
+      en: 'Private university in Jabeb (Daraa Governorate, chartered 2007, teaching started 2008) offering Dentistry, Pharmacy, Informatics & Communications, Civil & Environmental Engineering, Architecture, Applied Arts, and Admin & Finance.',
+      ar: 'جامعة خاصة في منطقة جباب بمحافظة درعا (أُحدثت 2007 وبدأت التدريس 2008)، وتضم كليات طب الأسنان والصيدلة وهندسة المعلوماتية والاتصالات والهندسة المدنية والبيئية والعمارة والتصميم والفنون التطبيقية والعلوم الإدارية.',
     },
     highlights: [
       { en: 'Includes Civil & Environmental Engineering and Applied Design', ar: 'تضم الهندسة المدنية والبيئية والتصميم والفنون التطبيقية' },
@@ -1306,9 +1307,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Fees', ar: 'أقساط خاصة بالساعة المعتمدة' },
-      annualRangeUsd: '$1,400 – $3,300',
-      notes: { en: 'Follows Ministry private university brackets.', ar: 'وفق تسعيرة وزارة التعليم العالي.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Follows Ministry SYP credit-hour caps (USD rates apply to non-Syrian students).', ar: 'وفق تسعيرة وزارة التعليم العالي بالليرة السورية (وبالدولار لغير السوريين).' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1324,7 +1325,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
       address: { en: 'Jabeb, Damascus–Daraa Highway, Daraa Governorate', ar: 'جباب، أوتوستراد دمشق - درعا، محافظة درعا' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 3:00 PM', ar: 'الأحد – الخميس، 8:30 ص – 3:00 م' },
     },
-    dataStatus: 'estimated-directory',
+    dataStatus: 'official-info',
   },
   {
     id: 'uni-qasyoun',
@@ -1338,10 +1339,10 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     coordinates: { lat: 32.989, lng: 36.228 },
     rating: 0,
     reviewCount: 0,
-    foundedYear: 2014,
+    foundedYear: 2007,
     briefing: {
-      en: 'Private university located in Jabeb on the Damascus–Daraa Highway, offering Dentistry, Pharmacy, Informatics & Communications Engineering, Architecture, Business & Economics, and English Literature.',
-      ar: 'جامعة خاصة تقع في منطقة جباب على أوتوستراد دمشق - درعا، وتضم كليات طب الأسنان والصيدلة والمعلوماتية والاتصالات والعمارة والإدارة والاقتصاد واللغة الإنجليزية.',
+      en: 'Private university located in Jabeb on the Damascus–Daraa Highway (chartered 2007, began instruction 2013), offering Dentistry, Pharmacy, Informatics & Communications Engineering, Architecture, Business & Economics, and English Literature.',
+      ar: 'جامعة خاصة تقع في منطقة جباب على أوتوستراد دمشق - درعا (رُخّصت 2007 وبدأت التدريس 2013)، وتضم كليات طب الأسنان والصيدلة والمعلوماتية والاتصالات والعمارة والإدارة والاقتصاد واللغة الإنجليزية.',
     },
     highlights: [
       { en: 'Includes Dental Prosthetics Technical Institute', ar: 'تضم المعهد التقاني للتعويضات السنية' },
@@ -1353,9 +1354,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Fees', ar: 'أقساط بالساعة المعتمدة' },
-      annualRangeUsd: '$1,400 – $3,200',
-      notes: { en: 'Installments per semester.', ar: 'تقسيط فصلي متاح.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Credit-hour tuition under Ministry SYP caps (USD rates apply to non-Syrian students); semester installments available.', ar: 'تُسدد بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين) مع تقسيط فصلي.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1371,7 +1372,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
       address: { en: 'Jabeb, Damascus–Daraa Highway, Daraa Governorate', ar: 'جباب، أوتوستراد دمشق - درعا، درعا' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 3:00 PM', ar: 'الأحد – الخميس، 8:30 ص – 3:00 م' },
     },
-    dataStatus: 'estimated-directory',
+    dataStatus: 'official-info',
   },
   {
     id: 'uni-jazeera',
@@ -1400,9 +1401,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Fees', ar: 'أقساط بالساعة المعتمدة' },
-      annualRangeUsd: '$1,400 – $3,300',
-      notes: { en: 'Includes Dental Prosthetics Technical Institute.', ar: 'تضم أيضاً المعهد التقاني للتعويضات السنية.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Includes Dental Prosthetics Technical Institute. Tuition follows Ministry SYP credit-hour caps (USD rates apply to non-Syrians).', ar: 'تضم المعهد التقاني للتعويضات السنية، وتُسدد الأقساط بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {
@@ -1414,11 +1415,12 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     contact: {
       phones: [],
+      email: 'info@jude.edu.sy',
       website: 'https://jude.edu.sy',
-      address: { en: 'Ghabagheb, Damascus–Daraa Highway, Syria', ar: 'غباغب، أوتوستراد دمشق - درعا، سوريا' },
+      address: { en: 'Ghabagheb, Damascus–Daraa Highway (Admin Office in Damascus)', ar: 'غباغب، أوتوستراد دمشق - درعا (ومكتب إداري في دمشق)' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 3:00 PM', ar: 'الأحد – الخميس، 8:30 ص – 3:00 م' },
     },
-    dataStatus: 'estimated-directory',
+    dataStatus: 'official-info',
   },
   {
     id: 'uni-antioch',
@@ -1448,9 +1450,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط خاصة بالساعة المعتمدة' },
-      annualRangeUsd: '$1,500 – $3,600',
-      notes: { en: 'Scholarships available for high Baccalauréat scores.', ar: 'منح وحسومات لمتفوقي البكالوريا.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Charged per credit hour under Ministry SYP brackets (USD rates apply to non-Syrians); merit discounts available.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين)، مع حسومات تفوق.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1466,7 +1468,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
       address: { en: 'Maarat Saidnaya, Rural Damascus, Syria', ar: 'معرة صيدنايا، ريف دمشق، سوريا' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 3:00 PM', ar: 'الأحد – الخميس، 8:30 ص – 3:00 م' },
     },
-    dataStatus: 'estimated-directory',
+    dataStatus: 'official-info',
   },
   {
     id: 'uni-andalus',
@@ -1497,9 +1499,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'high',
-      summary: { en: 'Private Medical Credit Fees', ar: 'أقساط الكليات الطبية الخاصة' },
-      annualRangeUsd: '$2,200 – $4,700',
-      notes: { en: 'Includes clinical lab training; separate dorm fees.', ar: 'تشمل التدريب السريري مع رسوم منفصلة للسكن.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (Medical Focus)', ar: 'أقساط الكليات الطبية وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Includes clinical hospital lab training under Ministry SYP credit-hour caps (USD rates apply to non-Syrians); separate dorm fees.', ar: 'تشمل التدريب السريري في المشفى وتُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (مع رسوم منفصلة للسكن).' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1532,23 +1534,24 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2016,
     briefing: {
-      en: 'Modern coastal private university in Latakia featuring Pharmacy, Dentistry, Architecture, Mechatronics & Robotics Engineering, Performing Arts, and Business.',
-      ar: 'جامعة خاصة حديثة في اللاذقية تقدم برامج الصيدلة وطب الأسنان والعمارة وهندسة الميكاترونيكس والروبوتيك والفنون المسرحية وإدارة الأعمال.',
+      en: 'Modern coastal private university in Latakia featuring Pharmacy, Dentistry, Health Sciences, Architecture, Mechatronics & Robotics Engineering, Performing Arts, and Business Administration.',
+      ar: 'جامعة خاصة حديثة في اللاذقية تقدم برامج الصيدلة وطب الأسنان وعلوم الصحة والعمارة وهندسة الميكاترونيكس والروبوتيك وفنون الأداء وإدارة الأعمال.',
     },
     highlights: [
-      { en: 'Mechatronics & Robotics focus', ar: 'اهتمام متميز بهندسة الميكاترونيكس والروبوتيك' },
+      { en: 'Mechatronics & Robotics focus + Health Sciences faculty', ar: 'اهتمام متميز بهندسة الميكاترونيكس والروبوتيك وكلية علوم الصحة' },
     ],
     majorsOrTracks: [
       { name: { en: 'Pharmacy & Dentistry', ar: 'الصيدلة وطب الأسنان' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Health Sciences', ar: 'علوم الصحة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
       { name: { en: 'Mechatronics & Robotics Engineering', ar: 'هندسة الميكاترونيكس والروبوتيك' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
-      { name: { en: 'Architecture & Performing Arts', ar: 'العمارة والفنون المسرحية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Architecture & Performing Arts', ar: 'العمارة وفنون الأداء' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
       { name: { en: 'Business Administration', ar: 'إدارة الأعمال' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط بالساعة المعتمدة' },
-      annualRangeUsd: '$1,500 – $3,500',
-      notes: { en: 'Excellence scholarships available.', ar: 'منح تفوق متاحة للطلاب الأوائل.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Credit-hour fees under Ministry SYP brackets (USD rates apply to non-Syrians); excellence scholarships available.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية (وبالدولار لغير السوريين)، مع منح تفوق للطلاب الأوائل.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1580,22 +1583,23 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2005,
     briefing: {
-      en: 'Private university in Wadi al-Nasara (Homs Governorate) offering Dentistry, Pharmacy, Informatics & Civil Engineering, Architecture, Law, Administrative Sciences, and Cosmetology.',
-      ar: 'جامعة خاصة في منطقة وادي النضارة بريف حمص، تضم كليات طب الأسنان والصيدلة والهندسة المعلوماتية والمدنية والعمارة والحقوق والعلوم الإدارية وعلوم التجميل.',
+      en: 'Private university in Wadi al-Nasara (Homs Governorate) offering Human Medicine, Dentistry, Pharmacy, Informatics & Civil Engineering, Architecture, Law, Administrative & Economic Sciences, and Cosmetology.',
+      ar: 'جامعة خاصة في منطقة وادي النضارة بريف حمص، تضم كليات الطب البشري وطب الأسنان والصيدلة والهندسة المعلوماتية والمدنية والعمارة والحقوق والعلوم الإدارية والاقتصادية وعلوم التجميل.',
     },
     highlights: [
-      { en: 'Mountain valley campus in Wadi al-Nasara', ar: 'موقع جبلي هادئ في وادي النضارة' },
+      { en: 'Mountain valley campus in Wadi al-Nasara (includes Medicine)', ar: 'موقع جبلي هادئ في وادي النضارة يضم كلية الطب البشري' },
     ],
     majorsOrTracks: [
+      { name: { en: 'Human Medicine', ar: 'الطب البشري' }, degreeOrStage: { en: 'Bachelor (MD)', ar: 'إجازة في الطب' }, durationYears: 6 },
       { name: { en: 'Dentistry & Pharmacy', ar: 'طب الأسنان والصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
       { name: { en: 'Informatics, Civil & Architectural Engineering', ar: 'الهندسة المعلوماتية والمدنية والمعمارية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
-      { name: { en: 'Administrative Sciences, Law & Cosmetology', ar: 'العلوم الإدارية والحقوق وعلوم التجميل' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
+      { name: { en: 'Administrative Sciences, Law & Cosmetology', ar: 'العلوم الإدارية والاقتصادية والحقوق وعلوم التجميل' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
-      tier: 'medium',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط خاصة بالساعة المعتمدة' },
-      annualRangeUsd: '$1,400 – $3,300',
-      notes: { en: 'Moderate surrounding student housing costs.', ar: 'تكاليف سكن طلابي معتدلة في القرى المحيطة.' },
+      tier: 'high',
+      summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة (تشمل الطب البشري)' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Syrian students pay SYP credit-hour tariffs under Ministry caps (varies by faculty); moderate local housing costs.', ar: 'يدفع الطلاب السوريون بالساعة المعتمدة وفق سقوف الوزارة بالليرة السورية، مع تكاليف سكن معتدلة في القرى المحيطة.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1625,10 +1629,10 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     coordinates: { lat: 34.7634, lng: 36.2921 },
     rating: 0,
     reviewCount: 0,
-    foundedYear: 2008,
+    foundedYear: 2007,
     briefing: {
-      en: 'Private university in Al-Hawash (Wadi al-Nasara, Homs) offering Human Medicine, Dentistry, Pharmacy, Nursing, Civil/Architecture/Informatics Engineering, Cosmetology & Nutrition, Law, Entrepreneurship, and Languages.',
-      ar: 'جامعة خاصة في الحواش (وادي النضارة، حمص)، تضم الطب البشري وطب الأسنان والصيدلة والتمريض والهندسة المدنية والمعمارية والمعلوماتية والتجميل والتغذية والحقوق وريادة الأعمال واللغات.',
+      en: 'Private university in Al-Hawash (Wadi al-Nasara, Homs; chartered 2007, classes started 2008) offering Human Medicine, Dentistry, Pharmacy, Nursing, Civil/Architecture/Informatics Engineering, Cosmetology & Nutrition, Law, Entrepreneurship, and Languages.',
+      ar: 'جامعة خاصة في الحواش (وادي النضارة، حمص؛ أُحدثت 2007 وبدأت التدريس 2008)، تضم الطب البشري وطب الأسنان والصيدلة والتمريض والهندسة المدنية والمعمارية والمعلوماتية والتجميل والتغذية والحقوق وريادة الأعمال واللغات.',
     },
     highlights: [
       { en: 'Full Medical, Engineering, Entrepreneurship & Health faculties', ar: 'كليات طبية وهندسية وصحية وريادة أعمال متكاملة' },
@@ -1642,9 +1646,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'high',
-      summary: { en: 'Private Credit-Hour Fees (Includes Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة (تشمل الطب)' },
-      annualRangeUsd: '$1,500 – $4,400',
-      notes: { en: 'Syrian students pay SYP credit-hour tariffs per Ministry caps; USD range reflects international brackets.', ar: 'يدفع الطلاب السوريون بالليرة السورية وفق سقوف وزارة التعليم العالي، والنطاق الدولاري تقديري للطلاب العرب والأجانب.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (Includes Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة (تشمل الطب)' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Syrian students pay SYP credit-hour tariffs per Ministry caps; USD credit-hour brackets apply only to non-Syrian students.', ar: 'يدفع الطلاب السوريون بالليرة السورية وفق سقوف وزارة التعليم العالي، وتُطبق الرسوم الدولارية على الطلاب العرب والأجانب.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1656,7 +1660,7 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     contact: {
       phones: ['+963 31 2080', '+963 31 774 7935', '+963 993 115 566'],
-      website: 'https://www.hpu.sy',
+      website: 'https://hpu.edu.sy',
       address: { en: 'Al-Hawash, Wadi al-Nasara, Homs Governorate', ar: 'الحواش، وادي النضارة، محافظة حمص' },
       officeHours: { en: 'Sun–Thu, 8:30 AM – 3:00 PM', ar: 'الأحد – الخميس، 8:30 ص – 3:00 م' },
     },
@@ -1689,9 +1693,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط خاصة بالساعة المعتمدة' },
-      annualRangeUsd: '$1,400 – $3,300',
-      notes: { en: 'Tuition regulated per Ministry brackets.', ar: 'وفق التسعيرة المعتمدة للجامعات الخاصة.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Tuition regulated per Ministry SYP credit-hour caps (USD rates apply to non-Syrians); merit discounts offered.', ar: 'تُحتسب بالساعة المعتمدة وفق سقوف وزارة التعليم العالي بالليرة السورية، مع منح تفوق للطلبة الأوائل.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1732,16 +1736,17 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
       { en: 'Serves both Aleppo and Al-Hasakah / Qamishli', ar: 'تخدم طلاب حلب والقامشلي' },
     ],
     majorsOrTracks: [
-      { name: { en: 'Dentistry', ar: 'طب الأسنان' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
+      { name: { en: 'Dentistry (Aleppo)', ar: 'طب الأسنان (حلب)' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
       { name: { en: 'Architecture, Informatics & Telecom Engineering', ar: 'العمارة وهندسة المعلوماتية والاتصالات' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Civil Engineering & Education (Qamishli)', ar: 'الهندسة المدنية والتربية (القامشلي)' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
       { name: { en: 'Business, Banking, Marketing & E-Commerce', ar: 'إدارة الأعمال والمصارف والتسويق والتجارة الإلكترونية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
       { name: { en: 'English Language & Literature', ar: 'اللغة الإنجليزية وآدابها' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط خاصة بالساعة المعتمدة' },
-      annualRangeUsd: '$1,200 – $2,900',
-      notes: { en: 'Regulated by Ministry private-university brackets.', ar: 'وفق تسعيرة وزارة التعليم العالي للجامعات الخاصة.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط خاصة بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Regulated by Ministry SYP credit-hour brackets (USD rates apply to non-Syrians).', ar: 'وفق سقوف وزارة التعليم العالي للساعة المعتمدة بالليرة السورية.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1786,9 +1791,9 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط بالساعة المعتمدة' },
-      annualRangeUsd: '$1,200 – $2,900',
-      notes: { en: 'Syrian students pay SYP credit-hour rates per Ministry caps; USD range applies to international students.', ar: 'يدفع الطلاب السوريون بالليرة السورية وفق تسعيرة الوزارة، والدولار للطلاب العرب والأجانب.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Syrian students pay SYP credit-hour rates per Ministry caps; USD tariff applies to non-Syrian students.', ar: 'يدفع الطلاب السوريون بالليرة السورية وفق تسعيرة الوزارة، والدولار لغير السوريين.' },
     },
     languages: ['en', 'ar'],
     admissionNote: {
@@ -1820,8 +1825,8 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     reviewCount: 0,
     foundedYear: 2003,
     briefing: {
-      en: 'One of Syria’s earliest private universities (licensed 2003), offering Pharmacy, Architecture, Informatics & Telecom Engineering, Business Administration, and Tourism Marketing.',
-      ar: 'من أوائل الجامعات الخاصة في سوريا (تأسست بالمرسوم 302 عام 2003)، وتضم الصيدلة والعمارة وهندسة المعلوماتية والاتصالات وإدارة الأعمال والتسويق والسياحة.',
+      en: 'One of Syria’s earliest private universities (Decree 302 of 2003, founded in Raqqa with administrative/academic operations across Aleppo and Damascus), offering Pharmacy, Architecture, Informatics & Telecom, Environmental/Chemical/Renewable Engineering, Agriculture Tech, and Business.',
+      ar: 'من أوائل الجامعات الخاصة في سوريا (تأسست بالمرسوم 302 عام 2003 في الرقة وتدير أنشطتها في حلب ودمشق)، وتضم الصيدلة والعمارة والمعلوماتية والاتصالات وهندسة البيئة والطاقة المتجددة والكيميائية والتكنولوجيا الزراعية وإدارة الأعمال.',
     },
     highlights: [
       { en: 'Licensed in 2003 alongside Syria’s first private cohort', ar: 'مرخصة منذ عام 2003' },
@@ -1829,13 +1834,15 @@ export const SYRIA_INSTITUTIONS: Institution[] = [
     majorsOrTracks: [
       { name: { en: 'Pharmacy', ar: 'الصيدلة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
       { name: { en: 'Architecture & Informatics/Telecom Engineering', ar: 'العمارة وهندسة المعلوماتية والاتصالات' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Environmental, Chemical & Renewable Energy Eng.', ar: 'هندسة البيئة والطاقة المتجددة والكيميائية' }, degreeOrStage: { en: 'Bachelor of Engineering', ar: 'إجازة في الهندسة' }, durationYears: 5 },
+      { name: { en: 'Agricultural Tech & Food Industries', ar: 'التكنولوجيا الزراعية والصناعات الغذائية' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 5 },
       { name: { en: 'Business Administration & Tourism Marketing', ar: 'إدارة الأعمال والتسويق والسياحة' }, degreeOrStage: { en: 'Bachelor', ar: 'إجازة جامعية' }, durationYears: 4 },
     ],
     fees: {
       tier: 'medium',
-      summary: { en: 'Private Credit-Hour Tuition', ar: 'أقساط بالساعة المعتمدة' },
-      annualRangeUsd: '$1,200 – $2,800',
-      notes: { en: 'Varies by faculty.', ar: 'تختلف حسب الكلية.' },
+      summary: { en: 'MOHE Credit-Hour Bracket (No Human Medicine)', ar: 'أقساط بالساعة المعتمدة وفق الوزارة' },
+      annualRangeSyp: 'MOHE SYP credit-hour tariff (Syrians)',
+      notes: { en: 'Varies by faculty under Ministry SYP credit-hour caps (USD rates apply to non-Syrians).', ar: 'تختلف حسب الكلية وفق سقوف وزارة التعليم العالي بالليرة السورية.' },
     },
     languages: ['ar', 'en'],
     admissionNote: {

@@ -2,6 +2,7 @@ import {
   Bookmark,
   GitCompareArrows,
   GraduationCap,
+  Info,
   Languages,
   LogOut,
   Moon,
@@ -11,6 +12,7 @@ import {
 import { UI_TEXT } from '../i18n/translations';
 import type { AuthUser } from '../services/authService';
 import type { Language } from '../types/institution';
+import type { LegalTab } from './LegalModal';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -30,6 +32,7 @@ interface HeaderProps {
   isAdmin: boolean;
   onSignOut: () => void;
   onOpenAdmin: () => void;
+  onOpenLegal: (tab: LegalTab) => void;
 }
 
 export function Header({
@@ -48,6 +51,7 @@ export function Header({
   isAdmin,
   onSignOut,
   onOpenAdmin,
+  onOpenLegal,
 }: HeaderProps) {
   const t = UI_TEXT[language];
 
@@ -162,6 +166,16 @@ export function Header({
             <LogOut className="h-3.5 w-3.5 text-zinc-400" />
           </button>
         )}
+
+        <button
+          type="button"
+          onClick={() => onOpenLegal('privacy')}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+          title={t.privacyAndTerms}
+          aria-label={t.privacyAndTerms}
+        >
+          <Info className="h-4 w-4" />
+        </button>
 
         <button
           type="button"

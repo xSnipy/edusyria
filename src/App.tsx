@@ -2,6 +2,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FilterSidebar } from './components/FilterSidebar';
 import { Header, type ThemeMode } from './components/Header';
+import type { LegalTab } from './components/LegalModal';
 import type { MobileSheetSnap } from './components/SyriaMap';
 import { UI_TEXT } from './i18n/translations';
 import {
@@ -44,6 +45,11 @@ const CompareModal = lazy(() =>
 const CatalogEditorModal = lazy(() =>
   import('./components/CatalogEditorModal').then((m) => ({
     default: m.CatalogEditorModal,
+  }))
+);
+const LegalModal = lazy(() =>
+  import('./components/LegalModal').then((m) => ({
+    default: m.LegalModal,
   }))
 );
 
@@ -106,6 +112,7 @@ export function App() {
 
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [reviewStats, setReviewStats] = useState<Map<string, ReviewStats>>(
     () => new Map()
   );
@@ -317,6 +324,7 @@ export function App() {
         onOpenAdmin={() =>
           setEditorModal({ mode: 'admin', institutionId: selectedId })
         }
+        onOpenLegal={(tab) => setLegalTab(tab)}
       />
 
       {/* Main Split Workspace (Google Maps mobile sheet + desktop side-by-side) */}
@@ -446,6 +454,7 @@ export function App() {
                   onToggleFavorite={handleToggleFavorite}
                   isCompared={compareIds.includes(selectedInstitution.id)}
                   onToggleCompare={handleToggleCompare}
+                  onOpenLegal={(tab) => setLegalTab(tab)}
                 />
               </Suspense>
             ) : (
@@ -463,6 +472,7 @@ export function App() {
                 onToggleFavorite={handleToggleFavorite}
                 compareIds={compareIds}
                 onToggleCompare={handleToggleCompare}
+                onOpenLegal={(tab) => setLegalTab(tab)}
               />
             )}
           </div>
@@ -499,6 +509,18 @@ export function App() {
             onCatalogUpdated={(nextItems) =>
               setCatalog({ items: nextItems, source: 'firestore' })
             }
+          />
+        </Suspense>
+      )}
+
+      {legalTab && (
+        <Suspense fallback={null}>
+          <LegalModal
+            language={language}
+            isOpen={Boolean(legalTab)}
+            activeTab={legalTab}
+            onChangeTab={setLegalTab}
+            onClose={() => setLegalTab(null)}
           />
         </Suspense>
       )}
