@@ -159,8 +159,8 @@
 }
 
 .edu-popup-card {
-  min-width: 215px;
-  max-width: 280px;
+  min-width: 195px;
+  max-width: min(280px, calc(100vw - 56px));
 }
 .edu-popup-title {
   font-weight: 600;

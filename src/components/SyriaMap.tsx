@@ -182,16 +182,22 @@ export const SyriaMap = memo(function SyriaMap({
     snapRef.current = mobileSheetSnap;
   }, [mobileSheetSnap]);
 
-  // Offset center on mobile so the target pin lands cleanly in the visible top map area above the sheet
+  // Offset center on mobile so the target pin (and its popup card) lands cleanly in the visible top map area
   const getAdjustedCenter = useCallback(
-    (map: L.Map, latLng: L.LatLngExpression, zoom: number, snap: MobileSheetSnap) => {
+    (
+      map: L.Map,
+      latLng: L.LatLngExpression,
+      zoom: number,
+      snap: MobileSheetSnap,
+      popupHeadroomPx = 0
+    ) => {
       if (window.matchMedia('(min-width: 1024px)').matches) {
         return L.latLng(latLng);
       }
       const h = mapContainerRef.current?.clientHeight || window.innerHeight - 56;
       const effectiveSnap = snap === 'full' ? 'half' : snap;
       const coveredPx = effectiveSnap === 'peek' ? 44 : Math.round(h * 0.54);
-      const offsetY = Math.round(coveredPx / 2);
+      const offsetY = Math.max(0, Math.round(coveredPx / 2) - popupHeadroomPx);
       return map.unproject(map.project(latLng, zoom).add([0, offsetY]), zoom);
     },
     []
@@ -206,11 +212,16 @@ export const SyriaMap = memo(function SyriaMap({
       const size = map.getSize();
       if (size.x <= 0 || size.y <= 0) return;
 
-      const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
       const rawLatLng = L.latLng(inst.coordinates.lat, inst.coordinates.lng);
       const currentZoom = map.getZoom();
       const targetZoom = Math.max(currentZoom, 14);
-      const targetCenter = getAdjustedCenter(map, rawLatLng, targetZoom, snapRef.current);
+      const targetCenter = getAdjustedCenter(
+        map,
+        rawLatLng,
+        targetZoom,
+        snapRef.current,
+        28
+      );
 
       const pixelDistance = map
         .latLngToContainerPoint(rawLatLng)
@@ -231,12 +242,9 @@ export const SyriaMap = memo(function SyriaMap({
       }
 
       const entry = markerMapRef.current.get(inst.id);
-      if (isDesktop && entry) {
+      if (entry) {
         entry.marker.closeTooltip();
         entry.marker.openPopup();
-      } else if (entry) {
-        map.closePopup();
-        entry.marker.openTooltip();
       } else {
         map.closePopup();
       }
@@ -330,6 +338,9 @@ export const SyriaMap = memo(function SyriaMap({
     markerMapRef.current.clear();
 
     const currentSelectedId = prevSelectedIdRef.current;
+    const supportsHover = window.matchMedia(
+      '(hover: hover) and (pointer: fine)'
+    ).matches;
 
     for (const inst of institutions) {
       const isSelected = currentSelectedId === inst.id;
@@ -353,13 +364,15 @@ export const SyriaMap = memo(function SyriaMap({
         { closeButton: false, autoPan: false }
       );
 
-      // Bind centered top pin label (hover on desktop, selected label on mobile)
-      marker.bindTooltip(inst.name[language], {
-        className: 'edu-pin-tooltip',
-        direction: 'top',
-        offset: [0, -18],
-        opacity: 1,
-      });
+      // Bind centered top hover tooltip on mouse devices; clicking/tapping opens the full popup on both PC & mobile
+      if (supportsHover) {
+        marker.bindTooltip(inst.name[language], {
+          className: 'edu-pin-tooltip',
+          direction: 'top',
+          offset: [0, -18],
+          opacity: 1,
+        });
+      }
 
       marker.on('click', () => {
         onSelectRef.current(inst);
