@@ -9,7 +9,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import {
   FEE_TIER_LABELS,
   FUNDING_LABELS,
@@ -45,7 +45,7 @@ interface FilterSidebarProps {
   onOpenLegal: (tab: LegalTab) => void;
 }
 
-export function FilterSidebar({
+export const FilterSidebar = memo(function FilterSidebar({
   language,
   filter,
   onChangeFilter,
@@ -64,7 +64,10 @@ export function FilterSidebar({
   const t = UI_TEXT[language];
   const [showMoreFilters, setShowMoreFilters] = useState(false);
 
-  const availableGovernorates = getAvailableGovernorates(allInstitutions);
+  const availableGovernorates = useMemo(
+    () => getAvailableGovernorates(allInstitutions),
+    [allInstitutions]
+  );
 
   const hasActiveFilters =
     filter.search.trim() !== '' ||
@@ -268,7 +271,7 @@ export function FilterSidebar({
               <article
                 key={inst.id}
                 onClick={() => onSelectInstitution(inst)}
-                className={`group cursor-pointer rounded-xl border bg-white p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition dark:bg-zinc-900 ${
+                className={`group cursor-pointer rounded-xl border bg-white p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color] dark:bg-zinc-900 ${
                   isSelected
                     ? isPrivate
                       ? 'border-sky-600 ring-1 ring-sky-600/30 dark:border-sky-500'
@@ -414,4 +417,4 @@ export function FilterSidebar({
       </div>
     </div>
   );
-}
+});

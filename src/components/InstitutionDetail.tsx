@@ -17,7 +17,7 @@ import {
   Star,
   Trash2,
 } from 'lucide-react';
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { memo, useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   FEE_TIER_LABELS,
   FUNDING_LABELS,
@@ -64,7 +64,7 @@ interface InstitutionDetailProps {
   onOpenLegal: (tab: LegalTab) => void;
 }
 
-export function InstitutionDetail({
+export const InstitutionDetail = memo(function InstitutionDetail({
   language,
   institution,
   allInstitutions,
@@ -921,4 +921,4 @@ export function InstitutionDetail({
       </div>
     </div>
   );
-}
+});

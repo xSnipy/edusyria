@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Sun,
 } from 'lucide-react';
+import { memo } from 'react';
 import { UI_TEXT } from '../i18n/translations';
 import type { AuthUser } from '../services/authService';
 import type { Language } from '../types/institution';
@@ -35,7 +36,7 @@ interface HeaderProps {
   onOpenLegal: (tab: LegalTab) => void;
 }
 
-export function Header({
+export const Header = memo(function Header({
   language,
   onToggleLanguage,
   theme,
@@ -189,4 +190,4 @@ export function Header({
       </div>
     </header>
   );
-}
+});

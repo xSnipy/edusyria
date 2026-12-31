@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import { Compass, LocateFixed } from 'lucide-react';
-import { useCallback, useEffect, useRef } from 'react';
+import { memo, useCallback, useEffect, useRef } from 'react';
 import { GOVERNORATES, UI_TEXT } from '../i18n/translations';
 import { getGoogleMapsDirectionsUrl } from '../services/institutionService';
 import type {
@@ -35,13 +35,18 @@ function getDefaultMapView(): { center: [number, number]; zoom: number } {
   return { center: SYRIA_DEFAULT_CENTER, zoom: SYRIA_DEFAULT_ZOOM };
 }
 
-// Cache reusable base DivIcons by fundingType so marker creation does zero redundant string/icon work
+// Cache reusable base DivIcons so marker rendering & selection reuse 4 singleton icons
 const SVG_GRAD = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>`;
 
-function getPinIcon(fundingType: Institution['fundingType'], isSelected: boolean): L.DivIcon {
-  const bg = fundingType === 'private' ? '#0284c7' : '#0d9488';
+const PIN_ICON_CACHE = new Map<string, L.DivIcon>();
 
-  return L.divIcon({
+function getPinIcon(fundingType: Institution['fundingType'], isSelected: boolean): L.DivIcon {
+  const key = `${fundingType}:${isSelected ? 'sel' : 'base'}`;
+  const cached = PIN_ICON_CACHE.get(key);
+  if (cached) return cached;
+
+  const bg = fundingType === 'private' ? '#0284c7' : '#0d9488';
+  const icon = L.divIcon({
     className: 'edu-pin-wrapper',
     html: `<div class="edu-pin ${
       isSelected ? 'edu-pin--selected' : ''
@@ -50,6 +55,8 @@ function getPinIcon(fundingType: Institution['fundingType'], isSelected: boolean
     iconAnchor: [16, 16],
     popupAnchor: [0, -18],
   });
+  PIN_ICON_CACHE.set(key, icon);
+  return icon;
 }
 
 function createNavigationSvg(): SVGSVGElement {
@@ -132,7 +139,7 @@ const QUICK_GOVS: GovernorateId[] = [
   'sweida',
 ];
 
-export function SyriaMap({
+export const SyriaMap = memo(function SyriaMap({
   language,
   institutions,
   selectedInstitution,
@@ -237,11 +244,14 @@ export function SyriaMap({
       zoomControl: false,
       attributionControl: true,
       preferCanvas: true,
-      zoomSnap: 0.5,
-      zoomDelta: 0.5,
-      wheelPxPerZoomLevel: 90,
+      zoomSnap: 1,
+      zoomDelta: 1,
+      wheelDebounceTime: 40,
+      wheelPxPerZoomLevel: 80,
+      inertia: true,
+      inertiaDeceleration: 3400,
       zoomAnimation: true,
-      fadeAnimation: true,
+      fadeAnimation: false,
       markerZoomAnimation: true,
     });
 
@@ -257,10 +267,10 @@ export function SyriaMap({
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19,
-      // Key optimization: avoid fetching/decoding intermediate tiles mid-zoom & keep nearby tiles buffered
+      // Pre-buffer surrounding tiles & skip mid-zoom intermediate tile decoding for smooth panning
       updateWhenZooming: false,
       updateWhenIdle: true,
-      keepBuffer: 4,
+      keepBuffer: 6,
     }).addTo(map);
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -311,15 +321,17 @@ export function SyriaMap({
         }
       );
 
-      const popupEl = buildPopupElement(
-        inst,
-        language,
-        t.openInGoogleMaps,
-        t.noReviewsYet
+      // Build popup DOM lazily only when opened (skips 35 unused popup DOM trees)
+      marker.bindPopup(
+        () =>
+          buildPopupElement(
+            inst,
+            language,
+            t.openInGoogleMaps,
+            t.noReviewsYet
+          ),
+        { closeButton: false, autoPan: false }
       );
-
-      // autoPan: false prevents popup positioning from fighting flyTo/setView animations
-      marker.bindPopup(popupEl, { closeButton: false, autoPan: false });
 
       // Only bind hover tooltips on mouse devices so touch screens don't get stuck tooltips
       if (supportsHover) {
@@ -519,4 +531,4 @@ export function SyriaMap({
       </div>
     </div>
   );
-}
+});

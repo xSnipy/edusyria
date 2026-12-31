@@ -23,6 +23,13 @@
   }
 }
 
+/* Disable transitions for 1 frame during light/dark toggle so theme switches instantaneously */
+.edu-theme-switching *,
+.edu-theme-switching *::before,
+.edu-theme-switching *::after {
+  transition: none !important;
+}
+
 /* Custom subtle scrollbars & GPU-composited smooth scrolling for lists and modals */
 .edu-scroll {
   overscroll-behavior: contain;
@@ -67,8 +74,9 @@
   height: 30px;
   border-radius: 9999px;
   border: 2px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(9, 9, 11, 0.25);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+  box-shadow: 0 2px 6px rgba(9, 9, 11, 0.24);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
   cursor: pointer;
 }
 
@@ -194,13 +202,15 @@
   }
 }
 
-/* Promote map tile pane to GPU layer; avoid multi-stage CSS filter in light mode for smooth 60fps zooming */
-.leaflet-tile-pane {
+/* Promote map tile & marker panes to GPU layers; lean 2-stage dark filter preserves Arabic street labels cleanly */
+.leaflet-tile-pane,
+.leaflet-marker-pane {
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .dark .leaflet-tile-pane {
-  filter: invert(100%) hue-rotate(180deg) brightness(94%) contrast(90%) saturate(0.7);
+  filter: invert(0.92) hue-rotate(180deg);
 }
 
 .dark .leaflet-control-zoom a {

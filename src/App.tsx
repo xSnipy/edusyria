@@ -83,11 +83,12 @@ export function App() {
   const [focusTrigger, setFocusTrigger] = useState(0);
   const [resetMapTrigger, setResetMapTrigger] = useState(0);
   const [mobileSheetSnap, setMobileSheetSnap] = useState<MobileSheetSnap>('half');
-  const [dragHeightPx, setDragHeightPx] = useState<number | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
+  const sheetRef = useRef<HTMLElement | null>(null);
   const dragStateRef = useRef<{
     startY: number;
     startHeight: number;
+    currentHeight: number;
     moved: boolean;
   } | null>(null);
 
@@ -119,10 +120,10 @@ export function App() {
 
   const isAdmin = useMemo(() => isAdminUser(authUser), [authUser]);
 
-  const refreshReviewStats = async (forceRefresh = false) => {
+  const refreshReviewStats = useCallback(async (forceRefresh = false) => {
     const map = await fetchAllReviewStats(forceRefresh);
     setReviewStats(map);
-  };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -206,27 +207,71 @@ export function App() {
     [catalog.items, compareIds, reviewStats]
   );
 
-  const handleChangeFilter = (patch: Partial<InstitutionFilter>) => {
+  const handleChangeFilter = useCallback((patch: Partial<InstitutionFilter>) => {
     setFilter((prev) => ({ ...prev, ...patch }));
-  };
+  }, []);
 
-  const handleResetFilters = () => {
+  const handleResetFilters = useCallback(() => {
     setFilter(INITIAL_FILTER);
-  };
+  }, []);
 
-  const handleGoHome = () => {
+  const handleGoHome = useCallback(() => {
     setSelectedId(null);
     setFilter(INITIAL_FILTER);
     setMobileSheetSnap('half');
     setCompareOpen(false);
     setResetMapTrigger((n) => n + 1);
-  };
+  }, []);
 
-  const handleSelectInstitution = (inst: Institution) => {
+  const handleSelectInstitution = useCallback((inst: Institution) => {
     setSelectedId(inst.id);
     setMobileSheetSnap((prev) => (prev === 'peek' ? 'half' : prev));
     setFocusTrigger((n) => n + 1);
-  };
+  }, []);
+
+  const handleToggleLanguage = useCallback(() => {
+    setLanguage((l) => (l === 'en' ? 'ar' : 'en'));
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    const root = document.documentElement;
+    root.classList.add('edu-theme-switching');
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.remove('edu-theme-switching');
+      });
+    });
+  }, []);
+
+  const handleToggleFavoritesOnly = useCallback(() => {
+    setFilter((prev) => ({ ...prev, favoritesOnly: !prev.favoritesOnly }));
+  }, []);
+
+  const handleOpenCompare = useCallback(() => setCompareOpen(true), []);
+
+  const handleOpenAdmin = useCallback(() => {
+    setEditorModal({ mode: 'admin', institutionId: selectedId });
+  }, [selectedId]);
+
+  const handleOpenLegal = useCallback((tab: LegalTab) => {
+    setLegalTab(tab);
+  }, []);
+
+  const handleBackToList = useCallback(() => setSelectedId(null), []);
+
+  const handleZoomToPin = useCallback(() => {
+    setMobileSheetSnap('half');
+    setFocusTrigger((n) => n + 1);
+  }, []);
+
+  const handleOpenSuggestEdit = useCallback((id: string) => {
+    setEditorModal({ mode: 'suggest', institutionId: id });
+  }, []);
+
+  const handleOpenAdminEdit = useCallback((id: string) => {
+    setEditorModal({ mode: 'admin', institutionId: id });
+  }, []);
 
   const handleSheetPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button')) return;
@@ -240,8 +285,10 @@ export function App() {
     dragStateRef.current = {
       startY: e.clientY,
       startHeight: currentH,
+      currentHeight: currentH,
       moved: false,
     };
+    sheetRef.current?.classList.remove('transition-[height]', 'duration-300', 'ease-out');
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
@@ -252,16 +299,23 @@ export function App() {
     if (Math.abs(deltaY) > 4) drag.moved = true;
     const containerH = mainRef.current?.clientHeight || window.innerHeight - 56;
     const nextH = Math.max(44, Math.min(containerH * 0.92, drag.startHeight + deltaY));
-    setDragHeightPx(Math.round(nextH));
+    drag.currentHeight = nextH;
+    if (sheetRef.current) {
+      sheetRef.current.style.height = `${Math.round(nextH)}px`;
+    }
   };
 
   const handleSheetPointerEnd = () => {
     const drag = dragStateRef.current;
     if (!drag) return;
     const containerH = mainRef.current?.clientHeight || window.innerHeight - 56;
-    const finalH = dragHeightPx ?? drag.startHeight;
+    const finalH = drag.currentHeight;
     dragStateRef.current = null;
-    setDragHeightPx(null);
+
+    if (sheetRef.current) {
+      sheetRef.current.style.height = '';
+      sheetRef.current.classList.add('transition-[height]', 'duration-300', 'ease-out');
+    }
 
     if (!drag.moved) {
       setMobileSheetSnap((prev) => (prev === 'peek' ? 'half' : prev === 'half' ? 'full' : 'half'));
@@ -274,27 +328,27 @@ export function App() {
     else setMobileSheetSnap('full');
   };
 
-  const handleSelectGovernorateFromMap = (gov: GovernorateId | 'all') => {
+  const handleSelectGovernorateFromMap = useCallback((gov: GovernorateId | 'all') => {
     setFilter((prev) => ({ ...prev, governorate: gov }));
     setSelectedId(null);
-  };
+  }, []);
 
-  const handleToggleFavorite = (id: string) => {
+  const handleToggleFavorite = useCallback((id: string) => {
     setFavoriteIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
     });
-  };
+  }, []);
 
-  const handleToggleCompare = (id: string) => {
+  const handleToggleCompare = useCallback((id: string) => {
     setCompareIds((prev) => {
       if (prev.includes(id)) return prev.filter((item) => item !== id);
       if (prev.length >= 3) return [...prev.slice(1), id];
       return [...prev, id];
     });
-  };
+  }, []);
 
   const t = UI_TEXT[language];
 
@@ -302,29 +356,21 @@ export function App() {
     <div className="flex h-dvh flex-col overflow-hidden bg-white text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
       <Header
         language={language}
-        onToggleLanguage={() =>
-          setLanguage((l) => (l === 'en' ? 'ar' : 'en'))
-        }
+        onToggleLanguage={handleToggleLanguage}
         theme={theme}
-        onToggleTheme={() =>
-          setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
-        }
+        onToggleTheme={handleToggleTheme}
         onGoHome={handleGoHome}
         savedCount={favoriteIds.size}
         favoritesOnly={filter.favoritesOnly}
-        onToggleFavoritesOnly={() =>
-          handleChangeFilter({ favoritesOnly: !filter.favoritesOnly })
-        }
+        onToggleFavoritesOnly={handleToggleFavoritesOnly}
         compareCount={compareIds.length}
-        onOpenCompare={() => setCompareOpen(true)}
+        onOpenCompare={handleOpenCompare}
         totalCount={catalog.items.length}
         authUser={authUser}
         isAdmin={isAdmin}
         onSignOut={handleSignOut}
-        onOpenAdmin={() =>
-          setEditorModal({ mode: 'admin', institutionId: selectedId })
-        }
-        onOpenLegal={(tab) => setLegalTab(tab)}
+        onOpenAdmin={handleOpenAdmin}
+        onOpenLegal={handleOpenLegal}
       />
 
       {/* Main Split Workspace (Google Maps mobile sheet + desktop side-by-side) */}
@@ -358,10 +404,8 @@ export function App() {
 
         {/* Bottom Sheet on Mobile (<lg) / Left Split Sidebar on Desktop (>=lg) */}
         <section
-          style={dragHeightPx !== null ? { height: `${dragHeightPx}px` } : undefined}
-          className={`absolute inset-x-0 bottom-0 z-[1050] flex w-full shrink-0 flex-col overflow-hidden rounded-t-2xl border-t border-zinc-200 bg-white shadow-[0_-8px_28px_rgba(9,9,11,0.12)] dark:border-zinc-800 dark:bg-zinc-950 lg:static lg:order-1 lg:z-auto lg:h-full lg:w-[440px] lg:rounded-none lg:border-t-0 lg:border-e lg:border-zinc-200/80 lg:shadow-none dark:lg:border-zinc-800 xl:w-[480px] ${
-            dragHeightPx === null ? 'transition-[height] duration-300 ease-out' : ''
-          } ${
+          ref={sheetRef}
+          className={`absolute inset-x-0 bottom-0 z-[1050] flex w-full shrink-0 flex-col overflow-hidden rounded-t-2xl border-t border-zinc-200 bg-white shadow-[0_-8px_28px_rgba(9,9,11,0.12)] transition-[height] duration-300 ease-out dark:border-zinc-800 dark:bg-zinc-950 lg:static lg:order-1 lg:z-auto lg:h-full lg:w-[440px] lg:rounded-none lg:border-t-0 lg:border-e lg:border-zinc-200/80 lg:shadow-none dark:lg:border-zinc-800 xl:w-[480px] ${
             mobileSheetSnap === 'peek'
               ? 'h-[44px]'
               : mobileSheetSnap === 'half'
@@ -437,24 +481,17 @@ export function App() {
                   isAdmin={isAdmin}
                   onSignIn={handleSignIn}
                   onSignOut={handleSignOut}
-                  onOpenSuggestEdit={(id) =>
-                    setEditorModal({ mode: 'suggest', institutionId: id })
-                  }
-                  onOpenAdminEdit={(id) =>
-                    setEditorModal({ mode: 'admin', institutionId: id })
-                  }
-                  onBack={() => setSelectedId(null)}
-                  onZoomToPin={() => {
-                    setMobileSheetSnap('half');
-                    setFocusTrigger((n) => n + 1);
-                  }}
+                  onOpenSuggestEdit={handleOpenSuggestEdit}
+                  onOpenAdminEdit={handleOpenAdminEdit}
+                  onBack={handleBackToList}
+                  onZoomToPin={handleZoomToPin}
                   onSelectInstitution={handleSelectInstitution}
                   onRatingUpdated={refreshReviewStats}
                   isFavorite={favoriteIds.has(selectedInstitution.id)}
                   onToggleFavorite={handleToggleFavorite}
                   isCompared={compareIds.includes(selectedInstitution.id)}
                   onToggleCompare={handleToggleCompare}
-                  onOpenLegal={(tab) => setLegalTab(tab)}
+                  onOpenLegal={handleOpenLegal}
                 />
               </Suspense>
             ) : (
@@ -472,7 +509,7 @@ export function App() {
                 onToggleFavorite={handleToggleFavorite}
                 compareIds={compareIds}
                 onToggleCompare={handleToggleCompare}
-                onOpenLegal={(tab) => setLegalTab(tab)}
+                onOpenLegal={handleOpenLegal}
               />
             )}
           </div>

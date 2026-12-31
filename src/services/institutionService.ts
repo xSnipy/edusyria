@@ -15,9 +15,14 @@ const FEE_RANK: Record<FeeTier, number> = {
   high: 3,
 };
 
+const searchHaystackCache = new WeakMap<Institution, string>();
+
 function buildSearchText(inst: Institution): string {
+  const cached = searchHaystackCache.get(inst);
+  if (cached) return cached;
+
   const gov = GOVERNORATES[inst.governorate];
-  return [
+  const text = [
     inst.name.en,
     inst.name.ar,
     inst.shortName ?? '',
@@ -33,6 +38,8 @@ function buildSearchText(inst: Institution): string {
   ]
     .join(' ')
     .toLowerCase();
+  searchHaystackCache.set(inst, text);
+  return text;
 }
 
 export function getFundingTabCounts(
