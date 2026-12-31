@@ -64,19 +64,19 @@ const INITIAL_FILTER: InstitutionFilter = {
 };
 
 const STORAGE_FAV_KEY = 'edusyria:favorites';
-const STORAGE_LANG_KEY = 'edusyria:lang';
+const STORAGE_LANG_KEY = 'edusyria:lang_v2';
 const STORAGE_THEME_KEY = 'edusyria:theme';
 
 function detectDefaultLanguage(): Language {
   try {
     const saved = localStorage.getItem(STORAGE_LANG_KEY);
     if (saved === 'ar' || saved === 'en') return saved;
-    const candidates = navigator.languages?.length
-      ? navigator.languages
-      : [navigator.language];
-    if (candidates.some((lang) => lang?.toLowerCase().startsWith('ar'))) {
-      return 'ar';
-    }
+    const primaryLang = (
+      navigator.languages?.[0] ||
+      navigator.language ||
+      ''
+    ).toLowerCase();
+    return primaryLang.startsWith('ar') ? 'ar' : 'en';
   } catch {
     // ignore storage / navigator access errors
   }
@@ -170,7 +170,6 @@ export function App() {
   useEffect(() => {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = language;
-    localStorage.setItem(STORAGE_LANG_KEY, language);
   }, [language]);
 
   // Sync dark mode class on <html>
@@ -266,7 +265,15 @@ export function App() {
   );
 
   const handleToggleLanguage = useCallback(() => {
-    setLanguage((l) => (l === 'en' ? 'ar' : 'en'));
+    setLanguage((prev) => {
+      const next: Language = prev === 'en' ? 'ar' : 'en';
+      try {
+        localStorage.setItem(STORAGE_LANG_KEY, next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
   }, []);
 
   const handleToggleTheme = useCallback(() => {
