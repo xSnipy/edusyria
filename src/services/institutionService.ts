@@ -177,7 +177,3 @@ export function getGoogleMapsDirectionsUrl(
     }`;
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
 }
-
-export function getGoogleMapsCoordinatesUrl(inst: Institution): string {
-  return `https://www.google.com/maps/search/?api=1&query=${inst.coordinates.lat},${inst.coordinates.lng}`;
-}

@@ -27,7 +27,6 @@ import {
 } from '../i18n/translations';
 import type { AuthUser } from '../services/authService';
 import {
-  getGoogleMapsCoordinatesUrl,
   getGoogleMapsDirectionsUrl,
   getSiblingCampuses,
 } from '../services/institutionService';
@@ -689,7 +688,7 @@ export const InstitutionDetail = memo(function InstitutionDetail({
             <div className="flex items-center justify-between gap-2 text-zinc-600 dark:text-zinc-300">
               <span>{institution.contact.address[language]}</span>
               <a
-                href={getGoogleMapsCoordinatesUrl(institution)}
+                href={getGoogleMapsDirectionsUrl(institution, language)}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={t.openInGoogleMaps}
