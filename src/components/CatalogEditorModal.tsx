@@ -303,7 +303,7 @@ export function CatalogEditorModal({
                 maxLength={600}
                 value={suggestValue}
                 onChange={(e) => setSuggestValue(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="min-h-[96px] max-h-48 w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
 
@@ -571,7 +571,7 @@ export function CatalogEditorModal({
                               briefing: { ...draft.briefing, en: e.target.value },
                             })
                           }
-                          className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800"
+                          className="min-h-[76px] max-h-48 w-full resize-none rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800"
                         />
                       </label>
                       <label className="space-y-1">
@@ -588,7 +588,7 @@ export function CatalogEditorModal({
                               briefing: { ...draft.briefing, ar: e.target.value },
                             })
                           }
-                          className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800"
+                          className="min-h-[76px] max-h-48 w-full resize-none rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800"
                         />
                       </label>
                     </div>
@@ -654,7 +654,7 @@ export function CatalogEditorModal({
                               },
                             })
                           }
-                          className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                          className="min-h-[60px] max-h-44 w-full resize-none rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                         />
                       </label>
                       <label className="space-y-1">
@@ -674,7 +674,7 @@ export function CatalogEditorModal({
                               },
                             })
                           }
-                          className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                          className="min-h-[60px] max-h-44 w-full resize-none rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                         />
                       </label>
                     </div>
@@ -696,7 +696,7 @@ export function CatalogEditorModal({
                               },
                             })
                           }
-                          className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                          className="min-h-[60px] max-h-44 w-full resize-none rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                         />
                       </label>
                       <label className="space-y-1">
@@ -716,7 +716,7 @@ export function CatalogEditorModal({
                               },
                             })
                           }
-                          className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
+                          className="min-h-[60px] max-h-44 w-full resize-none rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800"
                         />
                       </label>
                     </div>

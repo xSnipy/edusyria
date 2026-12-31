@@ -21,6 +21,11 @@
   [dir='rtl'] {
     font-family: var(--font-arabic);
   }
+
+  textarea {
+    resize: none;
+    field-sizing: content;
+  }
 }
 
 /* Disable transitions for 1 frame during light/dark toggle so theme switches instantaneously */

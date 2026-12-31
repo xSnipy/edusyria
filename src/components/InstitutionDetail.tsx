@@ -828,7 +828,7 @@ export const InstitutionDetail = memo(function InstitutionDetail({
                       }}
                       onChange={(e) => setCommentInput(e.target.value)}
                       placeholder={t.commentPlaceholder}
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
+                      className="min-h-[60px] max-h-40 w-full resize-none rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 lg:min-h-[54px] lg:px-2.5 lg:py-1.5 lg:text-xs"
                     />
 
                     <div className="flex items-center gap-2">
