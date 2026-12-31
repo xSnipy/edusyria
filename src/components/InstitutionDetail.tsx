@@ -1,11 +1,11 @@
 import {
   ArrowLeft,
   ArrowRight,
+  Bookmark,
   Check,
   Copy,
   ExternalLink,
   GitCompareArrows,
-  Heart,
   LocateFixed,
   MapPin,
   Navigation,
@@ -354,15 +354,17 @@ export const InstitutionDetail = memo(function InstitutionDetail({
             onClick={() => onToggleFavorite(institution.id)}
             className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition ${
               isFavorite
-                ? 'text-rose-600 dark:text-rose-400'
-                : 'text-zinc-500 hover:bg-zinc-100 hover:text-rose-500 dark:text-zinc-400 dark:hover:bg-zinc-800'
+                ? 'text-teal-600 dark:text-teal-400'
+                : 'text-zinc-500 hover:bg-zinc-100 hover:text-teal-600 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-teal-400'
             }`}
             title={isFavorite ? t.saved : t.save}
             aria-label={isFavorite ? t.saved : t.save}
           >
-            <Heart
+            <Bookmark
               className={`h-4 w-4 lg:h-3.5 lg:w-3.5 ${
-                isFavorite ? 'fill-rose-500 text-rose-500' : ''
+                isFavorite
+                  ? 'fill-teal-600 text-teal-600 dark:fill-teal-400 dark:text-teal-400'
+                  : ''
               }`}
             />
           </button>

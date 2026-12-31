@@ -103,14 +103,16 @@ export const Header = memo(function Header({
           onClick={onToggleFavoritesOnly}
           className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium transition ${
             favoritesOnly
-              ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+              ? 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'
               : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white'
           }`}
           title={t.savedOnly}
         >
           <Bookmark
             className={`h-4 w-4 sm:h-3.5 sm:w-3.5 ${
-              favoritesOnly ? 'fill-rose-500 text-rose-500' : ''
+              favoritesOnly
+                ? 'fill-teal-600 text-teal-600 dark:fill-teal-400 dark:text-teal-400'
+                : ''
             }`}
           />
           <span className="hidden sm:inline">{t.savedOnly}</span>

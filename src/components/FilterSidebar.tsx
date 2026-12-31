@@ -1,7 +1,7 @@
 import {
+  Bookmark,
   Building2,
   GitCompareArrows,
-  Heart,
   MapPin,
   RotateCcw,
   Search,
@@ -379,14 +379,16 @@ export const FilterSidebar = memo(function FilterSidebar({
                       onClick={() => onToggleFavorite(inst.id)}
                       className={`rounded-lg p-1.5 transition ${
                         isFavorite
-                          ? 'text-rose-600 dark:text-rose-400'
-                          : 'text-zinc-400 hover:bg-zinc-100 hover:text-rose-500 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-rose-400'
+                          ? 'text-teal-600 dark:text-teal-400'
+                          : 'text-zinc-400 hover:bg-zinc-100 hover:text-teal-600 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-teal-400'
                       }`}
                       aria-label={t.save}
                     >
-                      <Heart
+                      <Bookmark
                         className={`h-4 w-4 lg:h-3.5 lg:w-3.5 ${
-                          isFavorite ? 'fill-rose-500 text-rose-500' : ''
+                          isFavorite
+                            ? 'fill-teal-600 text-teal-600 dark:fill-teal-400 dark:text-teal-400'
+                            : ''
                         }`}
                       />
                     </button>

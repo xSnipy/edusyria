@@ -67,11 +67,24 @@ const STORAGE_FAV_KEY = 'edusyria:favorites';
 const STORAGE_LANG_KEY = 'edusyria:lang';
 const STORAGE_THEME_KEY = 'edusyria:theme';
 
-export function App() {
-  const [language, setLanguage] = useState<Language>(() => {
+function detectDefaultLanguage(): Language {
+  try {
     const saved = localStorage.getItem(STORAGE_LANG_KEY);
-    return saved === 'ar' || saved === 'en' ? saved : 'en';
-  });
+    if (saved === 'ar' || saved === 'en') return saved;
+    const candidates = navigator.languages?.length
+      ? navigator.languages
+      : [navigator.language];
+    if (candidates.some((lang) => lang?.toLowerCase().startsWith('ar'))) {
+      return 'ar';
+    }
+  } catch {
+    // ignore storage / navigator access errors
+  }
+  return 'en';
+}
+
+export function App() {
+  const [language, setLanguage] = useState<Language>(detectDefaultLanguage);
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const saved = localStorage.getItem(STORAGE_THEME_KEY);

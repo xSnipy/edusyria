@@ -27,6 +27,8 @@ interface SyriaMapProps {
 
 const SYRIA_DEFAULT_CENTER: [number, number] = [34.75, 37.6];
 const SYRIA_DEFAULT_ZOOM = 7;
+// Constrain panning & zoom-out to Syria + immediate border region (no world wrapping)
+const SYRIA_MAX_BOUNDS = L.latLngBounds([30.5, 32.5], [39.0, 45.5]);
 
 function getDefaultMapView(): { center: [number, number]; zoom: number } {
   if (typeof window !== 'undefined' && window.innerWidth < 640) {
@@ -241,6 +243,10 @@ export const SyriaMap = memo(function SyriaMap({
     const map = L.map(container, {
       center: initialView.center,
       zoom: initialView.zoom,
+      minZoom: initialView.zoom,
+      maxZoom: 18,
+      maxBounds: SYRIA_MAX_BOUNDS,
+      maxBoundsViscosity: 0.9,
       zoomControl: false,
       attributionControl: true,
       preferCanvas: true,
@@ -267,6 +273,7 @@ export const SyriaMap = memo(function SyriaMap({
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19,
+      noWrap: true,
       // Pre-buffer surrounding tiles & skip mid-zoom intermediate tile decoding for smooth panning
       updateWhenZooming: false,
       updateWhenIdle: true,
