@@ -42,6 +42,8 @@ interface FilterSidebarProps {
   onToggleFavorite: (id: string) => void;
   compareIds: string[];
   onToggleCompare: (id: string) => void;
+  comparePickInst?: Institution | null;
+  onCancelComparePick?: () => void;
   onOpenLegal: (tab: LegalTab) => void;
 }
 
@@ -59,6 +61,8 @@ export const FilterSidebar = memo(function FilterSidebar({
   onToggleFavorite,
   compareIds,
   onToggleCompare,
+  comparePickInst,
+  onCancelComparePick,
   onOpenLegal,
 }: FilterSidebarProps) {
   const t = UI_TEXT[language];
@@ -239,6 +243,28 @@ export const FilterSidebar = memo(function FilterSidebar({
             </button>
           )}
         </div>
+
+        {comparePickInst && (
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-teal-600/30 bg-teal-50/90 px-3 py-2 text-xs dark:border-teal-500/30 dark:bg-teal-950/60">
+            <div className="min-w-0">
+              <div className="truncate font-semibold text-teal-900 dark:text-teal-200">
+                {t.compareSelectedOne}: {comparePickInst.name[language]}
+              </div>
+              <div className="text-[11px] text-teal-700 dark:text-teal-300">
+                {t.comparePickPrompt}
+              </div>
+            </div>
+            {onCancelComparePick && (
+              <button
+                type="button"
+                onClick={onCancelComparePick}
+                className="shrink-0 rounded-lg border border-teal-600/30 bg-white px-2.5 py-1 text-[11px] font-semibold text-teal-800 hover:bg-teal-100 dark:border-teal-700 dark:bg-zinc-900 dark:text-teal-300 dark:hover:bg-zinc-800"
+              >
+                {t.cancel}
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Crisp Elevated Cards (no rainbow badge soup, subtle borders & clean whitespace) */}
@@ -363,10 +389,10 @@ export const FilterSidebar = memo(function FilterSidebar({
                     <button
                       type="button"
                       onClick={() => onToggleCompare(inst.id)}
-                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium transition lg:text-[11px] ${
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium transition lg:text-[11px] ${
                         isCompared
-                          ? 'bg-zinc-900 text-white dark:bg-teal-600'
-                          : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
+                          ? 'border-zinc-900 bg-zinc-900 text-white dark:border-teal-600 dark:bg-teal-600'
+                          : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
                       }`}
                       title={isCompared ? t.inCompare : t.addToCompare}
                     >

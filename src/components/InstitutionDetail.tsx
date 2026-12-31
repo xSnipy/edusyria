@@ -324,10 +324,10 @@ export const InstitutionDetail = memo(function InstitutionDetail({
           <button
             type="button"
             onClick={() => onToggleCompare(institution.id)}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition ${
               isCompared
-                ? 'bg-zinc-900 text-white dark:bg-teal-600'
-                : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
+                ? 'border-zinc-900 bg-zinc-900 text-white dark:border-teal-600 dark:bg-teal-600'
+                : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
             }`}
             title={isCompared ? t.inCompare : t.addToCompare}
             aria-label={isCompared ? t.inCompare : t.addToCompare}
@@ -342,7 +342,7 @@ export const InstitutionDetail = memo(function InstitutionDetail({
                 ? onOpenAdminEdit(institution.id)
                 : onOpenSuggestEdit(institution.id)
             }
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             title={isAdmin ? t.editCampus : t.suggestEdit}
             aria-label={isAdmin ? t.editCampus : t.suggestEdit}
           >
@@ -352,10 +352,10 @@ export const InstitutionDetail = memo(function InstitutionDetail({
           <button
             type="button"
             onClick={() => onToggleFavorite(institution.id)}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition ${
               isFavorite
-                ? 'text-teal-600 dark:text-teal-400'
-                : 'text-zinc-500 hover:bg-zinc-100 hover:text-teal-600 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-teal-400'
+                ? 'border-teal-600/40 bg-teal-50 text-teal-700 dark:border-teal-500/40 dark:bg-teal-950/60 dark:text-teal-300'
+                : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-teal-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-teal-400'
             }`}
             title={isFavorite ? t.saved : t.save}
             aria-label={isFavorite ? t.saved : t.save}

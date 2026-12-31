@@ -13,22 +13,30 @@ interface CompareModalProps {
   isOpen: boolean;
   onClose: () => void;
   items: Institution[];
+  allInstitutions: Institution[];
+  onAddItem: (id: string) => void;
   onRemoveItem: (id: string) => void;
   onClearAll: () => void;
   onSelectInstitution: (inst: Institution) => void;
 }
+
+const MAX_COMPARE_ITEMS = 4;
 
 export function CompareModal({
   language,
   isOpen,
   onClose,
   items,
+  allInstitutions,
+  onAddItem,
   onRemoveItem,
   onClearAll,
   onSelectInstitution,
 }: CompareModalProps) {
   if (!isOpen) return null;
   const t = UI_TEXT[language];
+  const selectedSet = new Set(items.map((item) => item.id));
+  const availableToAdd = allInstitutions.filter((inst) => !selectedSet.has(inst.id));
 
   return (
     <div
@@ -36,24 +44,45 @@ export function CompareModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xl transform-gpu dark:border-zinc-800 dark:bg-zinc-950"
+        className="flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xl transform-gpu dark:border-zinc-800 dark:bg-zinc-950"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
           <div className="flex items-center gap-2">
             <GitCompareArrows className="h-4 w-4 text-zinc-700 dark:text-zinc-300" />
             <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
               {t.compareTitle}
             </h2>
+            <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 tabular-nums text-[11px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+              {items.length}/{MAX_COMPARE_ITEMS}
+            </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {items.length < MAX_COMPARE_ITEMS && availableToAdd.length > 0 && (
+              <select
+                value=""
+                onChange={(e) => {
+                  if (e.target.value) onAddItem(e.target.value);
+                }}
+                aria-label={t.addUniToCompare}
+                className="max-w-[230px] rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-800 focus:border-teal-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              >
+                <option value="">{t.addUniToCompare}</option>
+                {availableToAdd.map((inst) => (
+                  <option key={inst.id} value={inst.id}>
+                    {inst.name[language]}
+                  </option>
+                ))}
+              </select>
+            )}
+
             {items.length > 0 && (
               <button
                 type="button"
                 onClick={onClearAll}
-                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50"
+                className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-rose-400 dark:hover:bg-rose-950/50"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>{t.clearCompare}</span>

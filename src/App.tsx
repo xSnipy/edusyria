@@ -126,6 +126,7 @@ export function App() {
 
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
+  const [comparePickMode, setComparePickMode] = useState(false);
   const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [reviewStats, setReviewStats] = useState<Map<string, ReviewStats>>(
     () => new Map()
@@ -220,6 +221,11 @@ export function App() {
     [catalog.items, compareIds, reviewStats]
   );
 
+  const comparePickInst = useMemo(() => {
+    if (!comparePickMode || compareIds.length !== 1) return null;
+    return getInstitutionById(catalog.items, compareIds[0], reviewStats);
+  }, [comparePickMode, compareIds, catalog.items, reviewStats]);
+
   const handleChangeFilter = useCallback((patch: Partial<InstitutionFilter>) => {
     setFilter((prev) => ({ ...prev, ...patch }));
   }, []);
@@ -233,14 +239,31 @@ export function App() {
     setFilter(INITIAL_FILTER);
     setMobileSheetSnap('half');
     setCompareOpen(false);
+    setComparePickMode(false);
     setResetMapTrigger((n) => n + 1);
   }, []);
 
-  const handleSelectInstitution = useCallback((inst: Institution) => {
-    setSelectedId(inst.id);
-    setMobileSheetSnap((prev) => (prev === 'peek' ? 'half' : prev));
-    setFocusTrigger((n) => n + 1);
-  }, []);
+  const handleSelectInstitution = useCallback(
+    (inst: Institution) => {
+      if (comparePickMode && compareIds.length >= 1) {
+        if (!compareIds.includes(inst.id)) {
+          const next =
+            compareIds.length >= 4
+              ? [...compareIds.slice(1), inst.id]
+              : [...compareIds, inst.id];
+          setCompareIds(next);
+        }
+        setComparePickMode(false);
+        setCompareOpen(true);
+        return;
+      }
+
+      setSelectedId(inst.id);
+      setMobileSheetSnap((prev) => (prev === 'peek' ? 'half' : prev));
+      setFocusTrigger((n) => n + 1);
+    },
+    [comparePickMode, compareIds]
+  );
 
   const handleToggleLanguage = useCallback(() => {
     setLanguage((l) => (l === 'en' ? 'ar' : 'en'));
@@ -355,12 +378,51 @@ export function App() {
     });
   }, []);
 
-  const handleToggleCompare = useCallback((id: string) => {
+  const handleToggleCompare = useCallback(
+    (id: string) => {
+      if (compareIds.includes(id)) {
+        const next = compareIds.filter((item) => item !== id);
+        setCompareIds(next);
+        if (next.length === 0) setComparePickMode(false);
+        return;
+      }
+
+      const next =
+        compareIds.length >= 4
+          ? [...compareIds.slice(1), id]
+          : [...compareIds, id];
+      setCompareIds(next);
+
+      if (next.length === 1) {
+        setComparePickMode(true);
+        setSelectedId(null);
+      } else {
+        setComparePickMode(false);
+        setCompareOpen(true);
+      }
+    },
+    [compareIds]
+  );
+
+  const handleAddToCompareFromModal = useCallback((id: string) => {
     setCompareIds((prev) => {
-      if (prev.includes(id)) return prev.filter((item) => item !== id);
-      if (prev.length >= 3) return [...prev.slice(1), id];
+      if (prev.includes(id) || prev.length >= 4) return prev;
       return [...prev, id];
     });
+  }, []);
+
+  const handleRemoveCompareItem = useCallback((id: string) => {
+    setCompareIds((prev) => prev.filter((item) => item !== id));
+  }, []);
+
+  const handleClearCompareAll = useCallback(() => {
+    setCompareIds([]);
+    setComparePickMode(false);
+  }, []);
+
+  const handleCancelComparePick = useCallback(() => {
+    setCompareIds([]);
+    setComparePickMode(false);
   }, []);
 
   const t = UI_TEXT[language];
@@ -522,6 +584,8 @@ export function App() {
                 onToggleFavorite={handleToggleFavorite}
                 compareIds={compareIds}
                 onToggleCompare={handleToggleCompare}
+                comparePickInst={comparePickInst}
+                onCancelComparePick={handleCancelComparePick}
                 onOpenLegal={handleOpenLegal}
               />
             )}
@@ -536,8 +600,10 @@ export function App() {
             isOpen={compareOpen}
             onClose={() => setCompareOpen(false)}
             items={compareItems}
-            onRemoveItem={handleToggleCompare}
-            onClearAll={() => setCompareIds([])}
+            allInstitutions={catalog.items}
+            onAddItem={handleAddToCompareFromModal}
+            onRemoveItem={handleRemoveCompareItem}
+            onClearAll={handleClearCompareAll}
             onSelectInstitution={handleSelectInstitution}
           />
         </Suspense>
