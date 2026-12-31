@@ -25,14 +25,20 @@ interface SyriaMapProps {
   resetTrigger: number;
 }
 
-const SYRIA_DEFAULT_CENTER: [number, number] = [34.75, 37.6];
+const SYRIA_DEFAULT_CENTER: [number, number] = [34.85, 38.6];
 const SYRIA_DEFAULT_ZOOM = 7;
-// Constrain panning & zoom-out to Syria + immediate border region (no world wrapping)
-const SYRIA_MAX_BOUNDS = L.latLngBounds([30.5, 32.5], [39.0, 45.5]);
+
+function getSyriaMaxBounds(isDesktop: boolean): L.LatLngBounds {
+  // Mobile container spans ~14° lat behind the bottom sheet at zoom 6, so allow south buffer
+  // behind the sheet while capping the northern edge right above Syria's border (~39°N).
+  return isDesktop
+    ? L.latLngBounds([29.5, 33.8], [39.2, 44.5])
+    : L.latLngBounds([23.5, 33.5], [39.0, 44.8]);
+}
 
 function getDefaultMapView(): { center: [number, number]; zoom: number } {
-  if (typeof window !== 'undefined' && window.innerWidth < 640) {
-    return { center: [34.9, 38.4], zoom: 6 };
+  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+    return { center: [34.85, 38.9], zoom: 6 };
   }
   return { center: SYRIA_DEFAULT_CENTER, zoom: SYRIA_DEFAULT_ZOOM };
 }
@@ -239,13 +245,14 @@ export const SyriaMap = memo(function SyriaMap({
     if (!mapContainerRef.current || mapInstanceRef.current) return;
 
     const container = mapContainerRef.current;
+    const isDesktopInit = window.matchMedia('(min-width: 1024px)').matches;
     const initialView = getDefaultMapView();
     const map = L.map(container, {
       center: initialView.center,
       zoom: initialView.zoom,
       minZoom: initialView.zoom,
       maxZoom: 18,
-      maxBounds: SYRIA_MAX_BOUNDS,
+      maxBounds: getSyriaMaxBounds(isDesktopInit),
       maxBoundsViscosity: 0.9,
       zoomControl: false,
       attributionControl: true,
@@ -262,7 +269,7 @@ export const SyriaMap = memo(function SyriaMap({
     });
 
     // Shift initial Syria view up on phones so all governorates sit cleanly above the bottom sheet
-    if (!window.matchMedia('(min-width: 1024px)').matches) {
+    if (!isDesktopInit) {
       map.setView(
         getAdjustedCenter(map, initialView.center, initialView.zoom, snapRef.current),
         initialView.zoom,
@@ -295,6 +302,9 @@ export const SyriaMap = memo(function SyriaMap({
       if (w <= 0 || h <= 0) return;
       if (lastSizeRef.current.w === w && lastSizeRef.current.h === h) return;
       lastSizeRef.current = { w, h };
+      const nowDesktop = window.innerWidth >= 1024;
+      map.setMinZoom(nowDesktop ? 7 : 6);
+      map.setMaxBounds(getSyriaMaxBounds(nowDesktop));
       map.invalidateSize({ animate: false });
     });
     resizeObserver.observe(container);
