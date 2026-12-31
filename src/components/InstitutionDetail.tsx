@@ -152,7 +152,7 @@ export function InstitutionDetail({
       setCopiedPhone(phone);
       setTimeout(() => setCopiedPhone(null), 1600);
     } catch {
-      // Clipboard unavailable in insecure contexts
+      // Clipboard unavailable
     }
   };
 
@@ -281,33 +281,37 @@ export function InstitutionDetail({
   );
 
   return (
-    <div className="flex h-full flex-col bg-white dark:bg-zinc-950">
-      {/* Top Action Bar */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 bg-white px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-950 sm:px-4">
+    <div className="flex h-full flex-col bg-zinc-50/70 dark:bg-zinc-950">
+      {/* Compact Single-Row Action Header */}
+      <div className="flex shrink-0 items-center justify-between gap-1.5 border-b border-zinc-200/80 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950 sm:px-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white lg:text-xs"
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          title={t.backToList}
         >
           <BackIcon className="h-4 w-4" />
-          <span>{t.backToList}</span>
+          <span className="hidden sm:inline">{t.backToList}</span>
+          <span className="sm:hidden">{language === 'ar' ? 'رجوع' : 'Back'}</span>
         </button>
 
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={onZoomToPin}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900"
+            className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900"
+            title={t.zoomOnMap}
           >
             <LocateFixed className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-            <span>{t.zoomOnMap}</span>
+            <span className="hidden sm:inline">{t.zoomOnMap}</span>
+            <span className="sm:hidden">{language === 'ar' ? 'خريطة' : 'Map'}</span>
           </button>
 
           <a
             href={getGoogleMapsDirectionsUrl(institution, language)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+            className="inline-flex items-center gap-1 rounded-lg bg-zinc-950 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-teal-600 dark:hover:bg-teal-500"
             title={t.openInGoogleMaps}
           >
             <Navigation className="h-3.5 w-3.5" />
@@ -335,13 +339,11 @@ export function InstitutionDetail({
                 ? onOpenAdminEdit(institution.id)
                 : onOpenSuggestEdit(institution.id)
             }
-            className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
             title={isAdmin ? t.editCampus : t.suggestEdit}
+            aria-label={isAdmin ? t.editCampus : t.suggestEdit}
           >
             <Pencil className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">
-              {isAdmin ? t.editCampus : t.suggestEdit}
-            </span>
           </button>
 
           <button
@@ -364,23 +366,39 @@ export function InstitutionDetail({
         </div>
       </div>
 
-      {/* Continuous Editorial Body */}
-      <div className="edu-scroll flex-1 divide-y divide-zinc-200/80 overflow-y-auto pb-8 dark:divide-zinc-800 lg:pb-5">
-        {/* 1. Hero Header */}
-        <section className="space-y-3 px-4 py-5 sm:px-5">
-          <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                isPrivate ? 'bg-sky-600' : 'bg-teal-600'
-              }`}
-            />
-            <span className="font-medium text-zinc-700 dark:text-zinc-300">
-              {FUNDING_LABELS[institution.fundingType][language]}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">
-              {t.founded} {institution.foundedYear}
-            </span>
+      {/* Scrollable Body — Clean Framed Cards on Soft Canvas */}
+      <div className="edu-scroll flex-1 space-y-3 overflow-y-auto p-3.5 pb-8 sm:p-4 lg:pb-5">
+        {/* Hero Card */}
+        <section className="space-y-3 rounded-xl border border-zinc-200/85 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <div className="flex items-center gap-1.5">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  isPrivate ? 'bg-sky-600' : 'bg-teal-600'
+                }`}
+              />
+              <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                {FUNDING_LABELS[institution.fundingType][language]}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">
+                {t.founded} {institution.foundedYear}
+              </span>
+            </div>
+
+            {institution.reviewCount > 0 ? (
+              <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 tabular-nums font-semibold text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                {institution.rating.toFixed(1)}
+                <span className="font-normal text-zinc-500 dark:text-zinc-400">
+                  ({institution.reviewCount})
+                </span>
+              </span>
+            ) : (
+              <span className="text-zinc-400 dark:text-zinc-500">
+                {t.noReviewsYet}
+              </span>
+            )}
           </div>
 
           <div>
@@ -392,23 +410,9 @@ export function InstitutionDetail({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-zinc-600 dark:text-zinc-300 lg:text-xs">
-            {institution.reviewCount > 0 ? (
-              <span className="inline-flex items-center gap-1 tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                {institution.rating.toFixed(1)}
-                <span className="font-normal text-zinc-500 dark:text-zinc-400">
-                  ({institution.reviewCount.toLocaleString()} {t.reviews})
-                </span>
-              </span>
-            ) : (
-              <span className="text-zinc-400 dark:text-zinc-500">
-                {t.noReviewsYet}
-              </span>
-            )}
-
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+          <div className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-300 lg:text-xs">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
+            <span>
               {institution.city[language]} ·{' '}
               {GOVERNORATES[institution.governorate][language]}
             </span>
@@ -419,23 +423,16 @@ export function InstitutionDetail({
           </p>
 
           {institution.highlights.length > 0 && (
-            <ul className="space-y-1 pt-1">
+            <ul className="space-y-1 border-s-2 border-teal-600/70 ps-3 text-sm text-zinc-600 dark:text-zinc-300 lg:text-xs">
               {institution.highlights.map((h, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400 lg:text-xs"
-                >
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-600 dark:bg-teal-400 lg:mt-1.5" />
-                  <span>{h[language]}</span>
-                </li>
+                <li key={i}>{h[language]}</li>
               ))}
             </ul>
           )}
 
-          {/* Sibling Campuses */}
           {siblingCampuses.length > 0 && (
-            <div className="pt-2 space-y-2">
-              <div className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+            <div className="border-t border-zinc-100 pt-3 dark:border-zinc-800">
+              <div className="mb-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                 {t.otherCampuses}
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -444,7 +441,7 @@ export function InstitutionDetail({
                     key={sibling.id}
                     type="button"
                     onClick={() => onSelectInstitution(sibling)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-800 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-teal-600 dark:hover:bg-teal-600 lg:text-[11px]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-800 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:border-teal-600 dark:hover:bg-teal-600 lg:text-[11px]"
                   >
                     <MapPin className="h-3 w-3 shrink-0" />
                     <span>
@@ -457,30 +454,30 @@ export function InstitutionDetail({
           )}
         </section>
 
-        {/* 2. Key Specs Hairline Grid */}
-        <section className="grid grid-cols-2 divide-x divide-zinc-200/80 dark:divide-zinc-800">
-          <div className="px-4 py-3.5 sm:px-5">
+        {/* Quick Specs */}
+        <section className="grid grid-cols-2 gap-2.5">
+          <div className="rounded-xl border border-zinc-200/85 bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.02)] dark:border-zinc-800 dark:bg-zinc-900">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
               {t.languages}
             </div>
-            <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-zinc-100 lg:text-xs">
+            <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100 lg:text-xs">
               {langLabels}
             </p>
           </div>
-          <div className="px-4 py-3.5 sm:px-5">
+          <div className="rounded-xl border border-zinc-200/85 bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.02)] dark:border-zinc-800 dark:bg-zinc-900">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
               {t.feesOverview}
             </div>
-            <p className="mt-1 text-sm font-medium text-teal-700 dark:text-teal-400 lg:text-xs">
+            <p className="mt-1 text-sm font-semibold text-teal-700 dark:text-teal-400 lg:text-xs">
               {FEE_TIER_LABELS[institution.fees.tier][language]}
             </p>
           </div>
         </section>
 
-        {/* 3. Tuition & Fees */}
-        <section className="space-y-2.5 px-4 py-4 sm:px-5">
+        {/* Tuition & Fees */}
+        <section className="space-y-2.5 rounded-xl border border-zinc-200/85 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+            <h2 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
               {t.feesOverview}
             </h2>
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
@@ -492,7 +489,7 @@ export function InstitutionDetail({
             institution.fees.annualRangeUsd) && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {institution.fees.annualRangeSyp && (
-                <div className="rounded-lg bg-zinc-50 px-3 py-2 dark:bg-zinc-900">
+                <div className="rounded-lg bg-zinc-50 px-3 py-2 dark:bg-zinc-800/70">
                   <div className="text-xs text-zinc-500 dark:text-zinc-400 lg:text-[11px]">
                     {t.feesSyp}
                   </div>
@@ -510,7 +507,7 @@ export function InstitutionDetail({
                 </div>
               )}
               {institution.fees.annualRangeUsd && (
-                <div className="rounded-lg bg-zinc-50 px-3 py-2 dark:bg-zinc-900">
+                <div className="rounded-lg bg-zinc-50 px-3 py-2 dark:bg-zinc-800/70">
                   <div className="text-xs text-zinc-500 dark:text-zinc-400 lg:text-[11px]">
                     {t.feesUsd}
                   </div>
@@ -525,7 +522,7 @@ export function InstitutionDetail({
             </div>
           )}
 
-          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 lg:text-xs">
+          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 lg:text-xs">
             {institution.fees.notes[language]}
           </p>
 
@@ -536,9 +533,9 @@ export function InstitutionDetail({
           </p>
         </section>
 
-        {/* 4. Admission */}
-        <section className="space-y-1.5 px-4 py-4 sm:px-5">
-          <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+        {/* Admission */}
+        <section className="space-y-1.5 rounded-xl border border-zinc-200/85 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800 dark:bg-zinc-900">
+          <h2 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
             {t.admissionReq}
           </h2>
           <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 lg:text-xs">
@@ -546,16 +543,14 @@ export function InstitutionDetail({
           </p>
         </section>
 
-        {/* 5. Majors & Faculties (Hairline Table) */}
-        <section className="space-y-3 px-4 py-4 sm:px-5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
-              {t.majorsOffered}{' '}
-              <span className="tabular-nums font-normal text-zinc-400">
-                ({institution.majorsOrTracks.length})
-              </span>
-            </h2>
-          </div>
+        {/* Majors & Faculties */}
+        <section className="space-y-3 rounded-xl border border-zinc-200/85 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800 dark:bg-zinc-900">
+          <h2 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
+            {t.majorsOffered}{' '}
+            <span className="tabular-nums font-normal text-zinc-400">
+              ({institution.majorsOrTracks.length})
+            </span>
+          </h2>
 
           {institution.majorsOrTracks.length > 4 && (
             <div className="relative">
@@ -565,12 +560,12 @@ export function InstitutionDetail({
                 value={majorSearch}
                 onChange={(e) => setMajorSearch(e.target.value)}
                 placeholder={t.searchMajors}
-                className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-1.5 pe-3 ps-8 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 lg:text-xs"
+                className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-1.5 pe-3 ps-8 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 lg:text-xs"
               />
             </div>
           )}
 
-          <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+          <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
             {filteredMajors.map((item, idx) => (
               <div
                 key={idx}
@@ -585,7 +580,7 @@ export function InstitutionDetail({
                   </div>
                 </div>
                 {item.durationYears && (
-                  <span className="shrink-0 tabular-nums text-xs font-medium text-zinc-500 dark:text-zinc-400 lg:text-[11px]">
+                  <span className="shrink-0 rounded-md bg-zinc-100 px-2 py-0.5 tabular-nums text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 lg:text-[11px]">
                     {item.durationYears} {t.durationYears}
                   </span>
                 )}
@@ -594,10 +589,10 @@ export function InstitutionDetail({
           </div>
         </section>
 
-        {/* 6. Facilities */}
+        {/* Facilities */}
         {institution.facilities.length > 0 && (
-          <section className="space-y-2 px-4 py-4 sm:px-5">
-            <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+          <section className="space-y-2 rounded-xl border border-zinc-200/85 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800 dark:bg-zinc-900">
+            <h2 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
               {t.facilities}
             </h2>
             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 lg:text-xs">
@@ -606,9 +601,9 @@ export function InstitutionDetail({
           </section>
         )}
 
-        {/* 7. Contact Details */}
-        <section className="space-y-2.5 px-4 py-4 sm:px-5">
-          <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+        {/* Contact Details */}
+        <section className="space-y-2.5 rounded-xl border border-zinc-200/85 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800 dark:bg-zinc-900">
+          <h2 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
             {t.contactDetails}
           </h2>
 
@@ -617,20 +612,20 @@ export function InstitutionDetail({
               institution.contact.phones.map((phone) => (
                 <div
                   key={phone}
-                  className="flex items-center justify-between gap-2 py-0.5"
+                  className="flex items-center justify-between gap-2 rounded-lg bg-zinc-50 px-3 py-2 dark:bg-zinc-800/70"
                 >
                   <a
                     href={`tel:${phone.replace(/\s+/g, '')}`}
-                    className="inline-flex items-center gap-2 font-medium tabular-nums text-zinc-800 hover:text-teal-700 dark:text-zinc-100 dark:hover:text-teal-400"
+                    className="inline-flex items-center gap-2 font-semibold tabular-nums text-zinc-800 hover:text-teal-700 dark:text-zinc-100 dark:hover:text-teal-400"
                     dir="ltr"
                   >
-                    <Phone className="h-3.5 w-3.5 text-zinc-400" />
+                    <Phone className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
                     <span>{phone}</span>
                   </a>
                   <button
                     type="button"
                     onClick={() => handleCopyPhone(phone)}
-                    className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 lg:text-[11px]"
+                    className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-1 text-xs font-medium text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 lg:text-[11px]"
                   >
                     {copiedPhone === phone ? (
                       <>
@@ -649,7 +644,7 @@ export function InstitutionDetail({
                 </div>
               ))
             ) : (
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="rounded-lg bg-zinc-50 px-3 py-2 text-xs text-zinc-500 dark:bg-zinc-800/70 dark:text-zinc-400">
                 {t.noDirectPhone}
               </p>
             )}
@@ -698,17 +693,17 @@ export function InstitutionDetail({
             </div>
 
             {institution.contact.officeHours && (
-              <div className="text-zinc-500 dark:text-zinc-400">
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">
                 {institution.contact.officeHours[language]}
               </div>
             )}
           </div>
         </section>
 
-        {/* 8. Student Ratings & Comments */}
-        <section className="space-y-3 px-4 py-4 sm:px-5">
+        {/* Student Ratings & Comments */}
+        <section className="space-y-3 rounded-xl border border-zinc-200/85 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+            <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-950 dark:text-zinc-100">
               <span>{t.studentReviews}</span>
               {institution.reviewCount > 0 && (
                 <span className="tabular-nums text-xs font-semibold text-zinc-500 dark:text-zinc-400">
@@ -722,7 +717,7 @@ export function InstitutionDetail({
                 type="button"
                 onClick={handleRefresh}
                 disabled={refreshing}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 disabled:opacity-50 dark:text-zinc-400 dark:hover:bg-zinc-800 lg:text-[11px]"
+                className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2 py-1 text-xs font-medium text-zinc-600 transition hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800 lg:text-[11px]"
                 title={t.refreshReviews}
               >
                 <RefreshCw
@@ -741,7 +736,7 @@ export function InstitutionDetail({
             <div className="space-y-3">
               <form
                 onSubmit={handleSubmit}
-                className="space-y-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-900/60"
+                className="space-y-2.5 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/60"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200 lg:text-xs">
@@ -772,7 +767,7 @@ export function InstitutionDetail({
                           className={`h-6 w-6 transition lg:h-5 lg:w-5 ${
                             star <= displayStars
                               ? 'fill-amber-400 text-amber-400'
-                              : 'text-zinc-300 dark:text-zinc-700'
+                              : 'text-zinc-300 dark:text-zinc-600'
                           }`}
                         />
                       </button>
@@ -825,7 +820,7 @@ export function InstitutionDetail({
                       }}
                       onChange={(e) => setCommentInput(e.target.value)}
                       placeholder={t.commentPlaceholder}
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
                     />
 
                     <div className="flex items-center gap-2">
@@ -841,7 +836,7 @@ export function InstitutionDetail({
                         }}
                         onChange={(e) => setAuthorName(e.target.value)}
                         placeholder={authUser?.displayName || t.yourNameOptional}
-                        className="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
+                        className="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 lg:px-2.5 lg:py-1.5 lg:text-xs"
                       />
                       <button
                         type="submit"
@@ -879,11 +874,11 @@ export function InstitutionDetail({
               </form>
 
               {commentedReviews.length > 0 && (
-                <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+                <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
                   {commentedReviews.map((rev) => (
                     <div key={rev.id} className="space-y-1 py-2.5 first:pt-0">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100 lg:text-xs">
+                        <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 lg:text-xs">
                           {rev.authorName || t.anonymousStudent}
                         </span>
                         <span className="inline-flex items-center gap-0.5 tabular-nums text-xs font-semibold text-zinc-700 dark:text-zinc-300">

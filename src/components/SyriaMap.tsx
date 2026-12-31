@@ -175,7 +175,7 @@ export function SyriaMap({
       }
       const h = mapContainerRef.current?.clientHeight || window.innerHeight - 56;
       const effectiveSnap = snap === 'full' ? 'half' : snap;
-      const coveredPx = effectiveSnap === 'peek' ? 64 : Math.round(h * 0.54);
+      const coveredPx = effectiveSnap === 'peek' ? 44 : Math.round(h * 0.54);
       const offsetY = Math.round(coveredPx / 2);
       return map.unproject(map.project(latLng, zoom).add([0, offsetY]), zoom);
     },
@@ -479,7 +479,7 @@ export function SyriaMap({
       <div
         className={`pointer-events-none absolute left-3 z-[1000] flex-wrap items-center gap-2 transition-all duration-300 lg:bottom-4 lg:flex ${
           mobileSheetSnap === 'peek'
-            ? 'bottom-[74px] flex'
+            ? 'bottom-[54px] flex'
             : mobileSheetSnap === 'half'
               ? 'bottom-[calc(54%+10px)] flex'
               : 'hidden'

@@ -226,7 +226,7 @@ export function App() {
     const containerH = mainRef.current?.clientHeight || window.innerHeight - 56;
     const currentH =
       mobileSheetSnap === 'peek'
-        ? 58
+        ? 44
         : mobileSheetSnap === 'half'
           ? containerH * 0.54
           : containerH * 0.9;
@@ -244,7 +244,7 @@ export function App() {
     const deltaY = drag.startY - e.clientY;
     if (Math.abs(deltaY) > 4) drag.moved = true;
     const containerH = mainRef.current?.clientHeight || window.innerHeight - 56;
-    const nextH = Math.max(58, Math.min(containerH * 0.92, drag.startHeight + deltaY));
+    const nextH = Math.max(44, Math.min(containerH * 0.92, drag.startHeight + deltaY));
     setDragHeightPx(Math.round(nextH));
   };
 
@@ -355,59 +355,59 @@ export function App() {
             dragHeightPx === null ? 'transition-[height] duration-300 ease-out' : ''
           } ${
             mobileSheetSnap === 'peek'
-              ? 'h-[58px]'
+              ? 'h-[44px]'
               : mobileSheetSnap === 'half'
                 ? 'h-[54%]'
                 : 'h-[90%]'
           }`}
         >
-          {/* Mobile Google-Maps-style Sheet Handle & Quick Snap Controls */}
+          {/* Sleek single-line Mobile Sheet Handle */}
           <div
             onPointerDown={handleSheetPointerDown}
             onPointerMove={handleSheetPointerMove}
             onPointerUp={handleSheetPointerEnd}
             onPointerCancel={handleSheetPointerEnd}
-            className="flex h-[58px] shrink-0 cursor-grab flex-col items-center justify-center border-b border-zinc-200/70 bg-white px-4 select-none touch-none active:cursor-grabbing dark:border-zinc-800 dark:bg-zinc-950 lg:hidden"
+            className="flex h-[44px] shrink-0 cursor-grab items-center justify-between gap-2 border-b border-zinc-200/70 bg-white px-3.5 select-none touch-none active:cursor-grabbing dark:border-zinc-800 dark:bg-zinc-950 lg:hidden"
           >
-            <div className="h-1 w-9 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-            <div className="mt-1.5 flex w-full items-center justify-between gap-2">
-              <span className="min-w-0 truncate text-xs font-semibold text-zinc-700 dark:text-zinc-200">
-                {selectedInstitution
-                  ? selectedInstitution.name[language]
-                  : `${filteredInstitutions.length} ${t.resultsCount}`}
-              </span>
-              <div className="flex shrink-0 items-center gap-1">
-                {mobileSheetSnap !== 'peek' && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setMobileSheetSnap(
-                        mobileSheetSnap === 'full' ? 'half' : 'peek'
-                      )
-                    }
-                    className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                    aria-label={t.collapseSheet}
-                  >
-                    <ChevronDown className="h-3.5 w-3.5" />
-                    <span>{mobileSheetSnap === 'half' ? t.collapseSheet : ''}</span>
-                  </button>
-                )}
-                {mobileSheetSnap !== 'full' && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setMobileSheetSnap(
-                        mobileSheetSnap === 'peek' ? 'half' : 'full'
-                      )
-                    }
-                    className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-1 text-[11px] font-semibold text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
-                    aria-label={t.expandSheet}
-                  >
-                    <ChevronUp className="h-3.5 w-3.5" />
-                    <span>{mobileSheetSnap === 'half' ? t.expandSheet : ''}</span>
-                  </button>
-                )}
-              </div>
+            <span className="min-w-0 truncate text-xs font-semibold text-zinc-700 dark:text-zinc-200">
+              {selectedInstitution
+                ? selectedInstitution.name[language]
+                : `${filteredInstitutions.length} ${t.resultsCount}`}
+            </span>
+
+            <div className="h-1 w-9 shrink-0 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+
+            <div className="flex shrink-0 items-center gap-1">
+              {mobileSheetSnap !== 'peek' && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobileSheetSnap(
+                      mobileSheetSnap === 'full' ? 'half' : 'peek'
+                    )
+                  }
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  aria-label={t.collapseSheet}
+                  title={t.collapseSheet}
+                >
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+              )}
+              {mobileSheetSnap !== 'full' && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobileSheetSnap(
+                      mobileSheetSnap === 'peek' ? 'half' : 'full'
+                    )
+                  }
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
+                  aria-label={t.expandSheet}
+                  title={t.expandSheet}
+                >
+                  <ChevronUp className="h-4 w-4" />
+                </button>
+              )}
             </div>
           </div>
 

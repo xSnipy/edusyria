@@ -172,7 +172,7 @@
 /* Keep Leaflet bottom controls & attribution clear of the Google-Maps-style mobile bottom sheet */
 @media (max-width: 1023px) {
   .edu-map-snap-peek .leaflet-bottom {
-    bottom: 74px !important;
+    bottom: 54px !important;
     transition: bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .edu-map-snap-half .leaflet-bottom {
