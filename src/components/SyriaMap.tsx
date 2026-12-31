@@ -232,7 +232,11 @@ export const SyriaMap = memo(function SyriaMap({
 
       const entry = markerMapRef.current.get(inst.id);
       if (isDesktop && entry) {
+        entry.marker.closeTooltip();
         entry.marker.openPopup();
+      } else if (entry) {
+        map.closePopup();
+        entry.marker.openTooltip();
       } else {
         map.closePopup();
       }
@@ -326,7 +330,6 @@ export const SyriaMap = memo(function SyriaMap({
     markerMapRef.current.clear();
 
     const currentSelectedId = prevSelectedIdRef.current;
-    const supportsHover = window.matchMedia('(hover: hover)').matches;
 
     for (const inst of institutions) {
       const isSelected = currentSelectedId === inst.id;
@@ -350,14 +353,13 @@ export const SyriaMap = memo(function SyriaMap({
         { closeButton: false, autoPan: false }
       );
 
-      // Only bind hover tooltips on mouse devices so touch screens don't get stuck tooltips
-      if (supportsHover) {
-        marker.bindTooltip(inst.name[language], {
-          direction: 'top',
-          offset: [0, -14],
-          opacity: 0.92,
-        });
-      }
+      // Bind centered top pin label (hover on desktop, selected label on mobile)
+      marker.bindTooltip(inst.name[language], {
+        className: 'edu-pin-tooltip',
+        direction: 'top',
+        offset: [0, -18],
+        opacity: 1,
+      });
 
       marker.on('click', () => {
         onSelectRef.current(inst);
@@ -378,6 +380,7 @@ export const SyriaMap = memo(function SyriaMap({
       if (prevEntry) {
         prevEntry.marker.setIcon(getPinIcon(prevEntry.inst.fundingType, false));
         prevEntry.marker.setZIndexOffset(0);
+        prevEntry.marker.closeTooltip();
       }
     }
 
@@ -394,6 +397,9 @@ export const SyriaMap = memo(function SyriaMap({
     const map = mapInstanceRef.current;
     if (!selectedInstitution) {
       map?.closePopup();
+      if (prevId) {
+        markerMapRef.current.get(prevId)?.marker.closeTooltip();
+      }
       return;
     }
 
@@ -472,7 +478,7 @@ export const SyriaMap = memo(function SyriaMap({
     >
       {/* Floating Governorate Quick-Jump Bar */}
       <div className="edu-no-scrollbar pointer-events-none absolute inset-x-3 top-3 z-[1000] flex items-center gap-1.5 overflow-x-auto pb-1">
-        <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-zinc-200/90 bg-white/95 p-1 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/95">
+        <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-zinc-200/90 bg-white/95 p-1 pe-1.5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/95">
           <button
             type="button"
             onClick={() => handleGovernorateClick('all')}

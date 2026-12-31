@@ -66,9 +66,50 @@
 }
 
 /* Leaflet custom pin styling */
+.leaflet-container {
+  direction: ltr !important;
+  font-family: var(--font-sans);
+}
+
 .edu-pin-wrapper {
   background: transparent !important;
   border: none !important;
+}
+
+.edu-pin-wrapper:focus {
+  outline: none;
+}
+
+.edu-pin-wrapper:focus-visible .edu-pin {
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.45);
+}
+
+.edu-pin-tooltip.leaflet-tooltip {
+  background: #ffffff;
+  color: #09090b;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  box-shadow: 0 4px 14px rgba(9, 9, 11, 0.14);
+  unicode-bidi: plaintext;
+}
+
+.edu-pin-tooltip.leaflet-tooltip-top::before {
+  border-top-color: #ffffff;
+}
+
+.dark .edu-pin-tooltip.leaflet-tooltip {
+  background: #18181b;
+  color: #fafafa;
+  border-color: #27272a;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.dark .edu-pin-tooltip.leaflet-tooltip-top::before {
+  border-top-color: #18181b;
 }
 
 .edu-pin {

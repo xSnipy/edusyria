@@ -301,7 +301,7 @@ export const InstitutionDetail = memo(function InstitutionDetail({
           <button
             type="button"
             onClick={onZoomToPin}
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900"
+            className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 sm:px-2.5"
             title={t.zoomOnMap}
           >
             <LocateFixed className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
@@ -313,7 +313,7 @@ export const InstitutionDetail = memo(function InstitutionDetail({
             href={getGoogleMapsDirectionsUrl(institution, language)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg bg-zinc-950 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+            className="inline-flex items-center gap-1 rounded-lg bg-teal-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-700"
             title={t.openInGoogleMaps}
           >
             <Navigation className="h-3.5 w-3.5" />
@@ -480,7 +480,7 @@ export const InstitutionDetail = memo(function InstitutionDetail({
 
         {/* Tuition & Fees */}
         <section className="space-y-2.5 rounded-xl border border-zinc-200/85 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
             <h2 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
               {t.feesOverview}
             </h2>

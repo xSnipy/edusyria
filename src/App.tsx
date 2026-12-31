@@ -494,17 +494,17 @@ export function App() {
             onPointerMove={handleSheetPointerMove}
             onPointerUp={handleSheetPointerEnd}
             onPointerCancel={handleSheetPointerEnd}
-            className="flex h-[44px] shrink-0 cursor-grab items-center justify-between gap-2 border-b border-zinc-200/70 bg-white px-3.5 select-none touch-none active:cursor-grabbing dark:border-zinc-800 dark:bg-zinc-950 lg:hidden"
+            className="grid h-[44px] shrink-0 cursor-grab grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-zinc-200/70 bg-white px-3.5 select-none touch-none active:cursor-grabbing dark:border-zinc-800 dark:bg-zinc-950 lg:hidden"
           >
-            <span className="min-w-0 truncate text-xs font-semibold text-zinc-700 dark:text-zinc-200">
+            <span className="min-w-0 justify-self-start truncate text-xs font-semibold text-zinc-700 dark:text-zinc-200">
               {selectedInstitution
                 ? selectedInstitution.name[language]
                 : `${filteredInstitutions.length} ${t.resultsCount}`}
             </span>
 
-            <div className="h-1 w-9 shrink-0 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+            <div className="h-1 w-9 shrink-0 justify-self-center rounded-full bg-zinc-300 dark:bg-zinc-600" />
 
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1 justify-self-end">
               {mobileSheetSnap !== 'peek' && (
                 <button
                   type="button"
